@@ -1,4 +1,4 @@
-/* Soranix: Radio Browser (https://www.radio-browser.info/) online radio stations.
+/* Sóng Nhạc: Radio Browser (https://www.radio-browser.info/) online radio stations.
    Zero-auth open API: searches 40,000+ live internet radio stations by name, genre/tag, or country,
    with local favorites stored in radio.json inside userData. */
 const fs = require('fs');
@@ -6,7 +6,7 @@ const path = require('path');
 const dns = require('dns').promises;
 
 const VERSION = (() => { try { return require('./package.json').version; } catch { return '1.0.0'; } })();
-const UA = `Soranix/${VERSION} (https://github.com/mixooo/Soranix)`;
+const UA = `songnhac/${VERSION} (https://github.com/hiepphamdetectcoffee-cmd/songnhac)`;
 const FALLBACK_SERVERS = [
   'https://de1.api.radio-browser.info',
   'https://at1.api.radio-browser.info',

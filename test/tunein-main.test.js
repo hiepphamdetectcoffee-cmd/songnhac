@@ -35,7 +35,7 @@ test.afterEach(() => { globalThis.fetch = realFetch; });
 const titled = (title, body) => Object.assign(body, { title });
 
 function ti(opts) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'soranix-tunein-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'songnhac-tunein-'));
   let handler;
   register({ handle: (name, fn) => { if (name === 'tiapi') handler = fn; } }, { getPath: () => dir }, opts);
   return { call: (fn, ...args) => handler(null, fn, args), dir };
@@ -50,7 +50,7 @@ const folderOf = (text, q) => ({ element: 'outline', type: 'link', text, URL: `h
 
 // ---------------------------------------------------------------- asking TuneIn
 
-test('every question is asked as JSON, with the stream kinds Soranix plays', async () => {
+test('every question is asked as JSON, with the stream kinds Sóng Nhạc plays', async () => {
   const asked = tunein(() => [STATION]);
   await ti().call('findPage', '  jazz ');
   const u = asked[0];
@@ -329,7 +329,7 @@ function icyStation(title, every = 512) {
   return new Promise(r => server.listen(0, '127.0.0.1', () => r({ url: `http://127.0.0.1:${server.address().port}/live`, asked, close: () => { server.closeAllConnections?.(); server.close(); } })));
 }
 
-test('nowPlaying: read from a real stream, the way Radio\'s stations are (as Soranix)', async () => {
+test('nowPlaying: read from a real stream, the way Radio\'s stations are (as Sóng Nhạc)', async () => {
   const s = await icyStation('Miles Davis - So What');
   try {
     const t = ti();
@@ -338,7 +338,7 @@ test('nowPlaying: read from a real stream, the way Radio\'s stations are (as Sor
     await t.call('stream', 's100');
     assert.deepEqual(await t.call('nowPlaying', 's100'), { kind: 'song', artist: 'Miles Davis', title: 'So What' });
     assert.equal(s.asked[0]['icy-metadata'], '1');
-    assert.match(s.asked[0]['user-agent'], /^Soranix\//);
+    assert.match(s.asked[0]['user-agent'], /^songnhac\//);
   } finally { s.close(); }
 });
 

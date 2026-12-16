@@ -1,4 +1,4 @@
-Skins that come with Soranix
+Skins that come with Sóng Nhạc
 
 Classic, Classic Amber, Classic Cherry, Classic Emerald
   MIT License:

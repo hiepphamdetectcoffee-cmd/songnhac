@@ -1,4 +1,4 @@
-// plex-main.js (Plex): which of the server's music libraries Soranix uses (issue #91). A server
+// plex-main.js (Plex): which of the server's music libraries Sóng Nhạc uses (issue #91). A server
 // can have several; the one picked in the library window is used for everything and kept.
 // Plex's answers are stand-ins (fetch); Electron is a stand-in too (no keyring: kept unlocked).
 //   npm test
@@ -42,7 +42,7 @@ function plexServer(libraries) {
   return srv;
 }
 
-function plex(dir = fs.mkdtempSync(path.join(os.tmpdir(), 'soranix-plex-'))) {
+function plex(dir = fs.mkdtempSync(path.join(os.tmpdir(), 'songnhac-plex-'))) {
   let handler;
   register({ handle: (name, fn) => { if (name === 'pxapi') handler = fn; } }, { getPath: () => dir });
   return { call: (fn, ...args) => handler(null, fn, args), dir };
@@ -84,7 +84,7 @@ test('picking another library: everything asks it, and it is kept for next time'
   assert.deepEqual(list.filter(s => s.on).map(s => s.id), ['7']);
   await px.call('findPage', 'bach', 'all', 0);
   assert.deepEqual(searched(srv), ['7']);
-  // Soranix started again: the same library
+  // Sóng Nhạc started again: the same library
   const again = plex(px.dir);
   await again.call('findPage', 'bach', 'all', 0);
   assert.deepEqual(searched(srv), ['7', '7']);

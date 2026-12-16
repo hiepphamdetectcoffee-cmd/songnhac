@@ -1,4 +1,4 @@
-/* Soranix: the local API (Settings > Local API), so scripts, home automation and AI agents on this
+/* Sóng Nhạc: the local API (Settings > Local API), so scripts, home automation and AI agents on this
    computer can see what plays and press the player's buttons. Off until you turn it on.
 
      GET  /api/v1/status                         what plays, the position, the volume

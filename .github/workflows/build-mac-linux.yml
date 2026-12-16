@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(inputs.mac && '[{"os":"macos-latest","target":"--mac","files":"dist/*.dmg","name":"Soranix-macOS"},{"os":"ubuntu-latest","target":"--linux","files":"dist/*.AppImage\ndist/*.deb","name":"Soranix-Linux"}]' || '[{"os":"ubuntu-latest","target":"--linux","files":"dist/*.AppImage\ndist/*.deb","name":"Soranix-Linux"}]') }}
+        include: ${{ fromJSON(inputs.mac && '[{"os":"macos-latest","target":"--mac","files":"dist/*.dmg","name":"songnhac-macOS"},{"os":"ubuntu-latest","target":"--linux","files":"dist/*.AppImage\ndist/*.deb","name":"songnhac-Linux"}]' || '[{"os":"ubuntu-latest","target":"--linux","files":"dist/*.AppImage\ndist/*.deb","name":"songnhac-Linux"}]') }}
     runs-on: ${{ matrix.os }}
     env:
       EVS_ACCOUNT_NAME: ${{ secrets.EVS_ACCOUNT_NAME }}
@@ -71,17 +71,17 @@ jobs:
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=test
           pactl set-default-sink test
-          cat /usr/share/applications/soranix.desktop
+          cat /usr/share/applications/songnhac.desktop
           chmod +x dist/*.AppImage
-          xvfb-run -a -s '-screen 0 1600x900x24' node scripts/smoke-test.js deb soranix --ozone-platform=x11
+          xvfb-run -a -s '-screen 0 1600x900x24' node scripts/smoke-test.js deb songnhac --ozone-platform=x11
           APPIMAGE_EXTRACT_AND_RUN=1 xvfb-run -a -s '-screen 0 1600x900x24' node scripts/smoke-test.js appimage ./dist/*.AppImage --no-sandbox --ozone-platform=x11
           # the updater's install step, with both packages
           cp dist/*.AppImage old.AppImage
           node scripts/update-test.js dist/*.AppImage old.AppImage
           sudo apt-get install -y -qq pkexec || sudo apt-get install -y -qq policykit-1
-          sudo apt-get remove -y -qq soranix
-          sudo mkdir -p /opt/Soranix && sudo cp /bin/true /opt/Soranix/soranix
-          sudo "$(which node)" scripts/update-test.js dist/*.deb /opt/Soranix/soranix
+          sudo apt-get remove -y -qq songnhac
+          sudo mkdir -p "/opt/Sóng Nhạc" && sudo cp /bin/true "/opt/Sóng Nhạc/songnhac"
+          sudo "$(which node)" scripts/update-test.js dist/*.deb "/opt/Sóng Nhạc/songnhac"
 
       - name: Test on Mac
         timeout-minutes: 8
@@ -103,11 +103,11 @@ jobs:
           swiftc fake.swift -o Fake.app/Contents/MacOS/Discord
           Fake.app/Contents/MacOS/Discord "$PWD/voice.wav" &
           (sleep 8 | helpers/voice-mac | head -3) || true
-          node scripts/smoke-test.js mac dist/mac-arm64/Soranix.app/Contents/MacOS/Soranix --disable-audio-output
+          node scripts/smoke-test.js mac dist/mac-arm64/songnhac.app/Contents/MacOS/songnhac --disable-audio-output
           # the updater's install step
-          mkdir apps && ditto dist/mac-arm64/Soranix.app apps/Soranix.app
-          node scripts/update-test.js dist/*-arm64.dmg apps/Soranix.app/Contents/MacOS/Soranix
-          codesign --verify --deep apps/Soranix.app
+          mkdir apps && ditto dist/mac-arm64/songnhac.app apps/songnhac.app
+          node scripts/update-test.js dist/*-arm64.dmg apps/songnhac.app/Contents/MacOS/songnhac
+          codesign --verify --deep apps/songnhac.app
 
       - uses: actions/upload-artifact@v7
         if: always()
@@ -137,7 +137,7 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: node node_modules/electron/install.js
-      # (--gpu-checked: this machine has no graphics card, which would restart Soranix once)
+      # (--gpu-checked: this machine has no graphics card, which would restart Sóng Nhạc once)
       - run: node scripts/smoke-test.js windows node_modules/electron/dist/electron.exe . --gpu-checked
 
   release:
@@ -152,7 +152,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: out
-          pattern: Soranix-*
+          pattern: songnhac-*
           merge-multiple: true
 
       # The release for this version (made by publish.ps1 with the Windows MSI) gets the Mac and
@@ -190,6 +190,6 @@ jobs:
               gh release upload "v$V-mac-linux" out/* --clobber
             else
               gh release create "v$V-mac-linux" out/* --target "$GITHUB_SHA" --prerelease \
-                --title "Soranix $V for Mac & Linux (test build)" --notes-file notes.md
+                --title "Sóng Nhạc $V for Mac & Linux (test build)" --notes-file notes.md
             fi
           fi

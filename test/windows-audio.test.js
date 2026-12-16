@@ -6,7 +6,7 @@ const { isVoice, channels, nextGain, inBand } = require('../windows-audio.js');
 
 test('voice apps are known by their program, whatever the folder or capitals', () => {
   for (const x of ['C:\\Users\\a\\Discord\\Discord.exe', 'C:\\x\\ms-teams.EXE', 'D:\\ts3client_win64.exe']) assert.equal(isVoice(x), true, x);
-  for (const x of ['', null, 'C:\\Discord\\chrome.exe', 'C:\\Soranix\\Soranix.exe']) assert.equal(isVoice(x), false, String(x));
+  for (const x of ['', null, 'C:\\Discord\\chrome.exe', 'C:\\songnhac\\songnhac.exe']) assert.equal(isVoice(x), false, String(x));
 });
 test('balance and ducking: left and right volume', () => {
   assert.deepEqual(channels(0, 1), [1, 1]);

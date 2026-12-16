@@ -1,6 +1,6 @@
-// Soranix desktop shell (castLabs Electron, which can play Spotify's protected audio).
+// Sóng Nhạc desktop shell (castLabs Electron, which can play Spotify's protected audio).
 //
-// One frameless, see-through window spans the displays. Only the Soranix
+// One frameless, see-through window spans the displays. Only the Sóng Nhạc
 // windows drawn by the page are visible; everywhere else the mouse passes straight
 // through to the desktop and other apps, so the player windows float freely like a
 // classic desktop player. The page is served from http://127.0.0.1:8888/ (the Redirect
@@ -19,18 +19,18 @@ const ORIGIN = `http://127.0.0.1:${PORT}`;
 const IS_WIN = process.platform === 'win32';
 const IS_MAC = process.platform === 'darwin';
 const IS_LINUX = process.platform === 'linux';
-// what starts Soranix again (an AppImage runs from a temporary folder that's gone once it closes)
+// what starts Sóng Nhạc again (an AppImage runs from a temporary folder that's gone once it closes)
 const APP_EXE = process.env.APPIMAGE || process.execPath;
-// Portable mode: with a file "portable.txt" next to Soranix (or SORANIX_PORTABLE=1), logins, settings,
+// Portable mode: with a file "portable.txt" next to Sóng Nhạc (or SONGNHAC_PORTABLE=1), logins, settings,
 // cache, logs and temporary files are kept in a "data" folder there, not in this computer's own folders.
 // (a folder called "data" alone isn't enough: it could be anybody's. Before everything that reads a path)
 const IS_PORTABLE = (() => {
   const exeDir = IS_MAC && /\/Contents\/MacOS\/[^/]+$/.test(APP_EXE)
     ? path.resolve(path.dirname(APP_EXE), '../../..')
     : path.dirname(APP_EXE);
-  if (process.env.SORANIX_PORTABLE !== '1' && !fs.existsSync(path.join(exeDir, 'portable.txt'))) return false;
+  if (process.env.SONGNHAC_PORTABLE !== '1' && !fs.existsSync(path.join(exeDir, 'portable.txt'))) return false;
   try {
-    const dataDir = path.join(exeDir, 'data'), tmpDir = path.join(dataDir, 'soranix-tmp');
+    const dataDir = path.join(exeDir, 'data'), tmpDir = path.join(dataDir, 'songnhac-tmp');
     fs.mkdirSync(tmpDir, { recursive: true, mode: 0o700 });
     fs.accessSync(dataDir, fs.constants.W_OK);
     app.setPath('userData', dataDir);
@@ -38,36 +38,36 @@ const IS_PORTABLE = (() => {
     app.setPath('temp', tmpDir);
     app.setPath('logs', path.join(dataDir, 'logs'));
     app.setPath('crashDumps', path.join(dataDir, 'crashDumps'));
-    process.env.SORANIX_PORTABLE = '1';   // (downloads.js looks at it)
+    process.env.SONGNHAC_PORTABLE = '1';   // (downloads.js looks at it)
     return true;
-  } catch (e) {   // (a folder Soranix may not write to: the usual places)
+  } catch (e) {   // (a folder Sóng Nhạc may not write to: the usual places)
     console.warn('[portable] not possible here:', e.message);
-    delete process.env.SORANIX_PORTABLE;
+    delete process.env.SONGNHAC_PORTABLE;
     return false;
   }
 })();
 // its temporary files (a download's cookies can be among them) don't stay behind
 const clearPortableTmp = () => {
   if (!IS_PORTABLE) return;
-  const dir = path.join(app.getPath('userData'), 'soranix-tmp');
+  const dir = path.join(app.getPath('userData'), 'songnhac-tmp');
   try { for (const f of fs.readdirSync(dir)) fs.rmSync(path.join(dir, f), { recursive: true, force: true }); } catch {}
 };
 const LANGUAGE_FILE = path.join(app.getPath('userData'), 'language.json');
+const DEFAULT_LANGUAGE = 'vi';
 const normalizeLanguageCode = code => String(code || 'en').trim().replace(/_/g, '-').toLowerCase();
 const LANGUAGES = (() => { try { return Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, 'locales', 'languages.json'), 'utf8'))).map(([code, name]) => [normalizeLanguageCode(code), name])); } catch { return { en: 'English' }; } })();
 const resolveLanguageCode = code => {
   const full = normalizeLanguageCode(code);
   if (Object.hasOwn(LANGUAGES, full)) return full;
   const base = full.split('-')[0];
-  return Object.hasOwn(LANGUAGES, base) ? base : 'en';
+  return Object.hasOwn(LANGUAGES, base) ? base : Object.hasOwn(LANGUAGES, DEFAULT_LANGUAGE) ? DEFAULT_LANGUAGE : 'en';
 };
-const systemLanguage = resolveLanguageCode(app.getLocale?.() || 'en');
-let APP_LANGUAGE = (() => { try { return resolveLanguageCode(JSON.parse(fs.readFileSync(LANGUAGE_FILE, 'utf8')).language || systemLanguage); } catch { return systemLanguage; } })();
+let APP_LANGUAGE = (() => { try { return resolveLanguageCode(JSON.parse(fs.readFileSync(LANGUAGE_FILE, 'utf8')).language || DEFAULT_LANGUAGE); } catch { return resolveLanguageCode(DEFAULT_LANGUAGE); } })();
 let APP_TRANSLATIONS = (() => { try { return APP_LANGUAGE === 'en' ? {} : JSON.parse(fs.readFileSync(path.join(ROOT, 'locales', APP_LANGUAGE + '.json'), 'utf8')); } catch { APP_LANGUAGE = 'en'; return {}; } })();
 const nativeText = source => APP_LANGUAGE === 'en' ? source : (APP_TRANSLATIONS[source] || source);
 let refreshNativeMenus = () => {};
 let refreshTrayMenu = () => {};
-const ICON = path.join(ROOT, 'icons', IS_WIN ? 'soranix.ico' : 'icon-512.png');
+const ICON = path.join(ROOT, 'icons', IS_WIN ? 'songnhac.ico' : 'icon-512.png');
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.json': 'application/json', '.png': 'image/png', '.ico': 'image/x-icon', '.webp': 'image/webp',
@@ -76,7 +76,8 @@ const TYPES = {
 const PUBLIC = new Set(['index.html', 'i18n.js', 'locales/languages.json', 'app.js', 'search-commands.js', 'ytm.js', 'spf.js', 'local.js', 'chat.js', 'navidrome.js', 'plex.js', 'radio.js', 'pandora.js', 'tunein.js', 'import-dl.js', 'skin.js', 'versions.js', 'style.css', 'manifest.json', 'services.js', 'remote.js', 'api.js']);
 const isPublic = rel => PUBLIC.has(rel) || /^icons\/[\w.-]+\.(png|ico|webp)$/.test(rel) || /^vendor\/[\w.-]+\.js$/.test(rel) || /^locales\/[a-z]{2,3}(?:-[a-z0-9]{2,8})*\.json$/i.test(rel);
 // where updates come from (GitHub releases of this repository, nothing else)
-const REPO = 'mixooo/Soranix';
+const configuredRepo = process.env.SONGNHAC_UPDATE_REPO;
+const REPO = /^[\w.-]+\/[\w.-]+$/.test(configuredRepo || '') ? configuredRepo : 'hiepphamdetectcoffee-cmd/songnhac';
 const fromRepo = u => typeof u === 'string' && u.startsWith(`https://github.com/${REPO}/releases/download/`);
 const isNewer = (a, b) => {
   const p = v => String(v).split('.').map(n => parseInt(n, 10) || 0);
@@ -84,10 +85,10 @@ const isNewer = (a, b) => {
   for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
   return false;
 };
-const ghText = async url => { const r = await fetch(url, { headers: { 'User-Agent': 'Soranix-Updater', Accept: 'application/vnd.github+json' } }); if (!r.ok) throw new Error('GitHub answered ' + r.status); return r.text(); };
+const ghText = async url => { const r = await fetch(url, { headers: { 'User-Agent': 'songnhac-Updater', Accept: 'application/vnd.github+json' } }); if (!r.ok) throw new Error('GitHub answered ' + r.status); return r.text(); };
 const ghJson = async url => JSON.parse(await ghText(url));
-// where the MSI installs Soranix (per-user), started again after an update
-const installedExe = () => path.join(process.env.LOCALAPPDATA || '', 'Programs', 'Soranix', 'Soranix.exe');
+// where the MSI installs Sóng Nhạc (per-user), started again after an update
+const installedExe = () => path.join(process.env.LOCALAPPDATA || '', 'Programs', 'songnhac', 'songnhac.exe');
 // Links clicked in the app open in your browser, but only web and email links: a link from
 // public data (artist pages come from MusicBrainz / Wikipedia, which anyone can edit) must never
 // be able to open a file or start a program on this PC (file:, ms-*:, search-ms: and the like).
@@ -100,7 +101,7 @@ function openLink(url) {
 }
 
 // Spotify's sign-in ends on a bare page of its own, one short line of text, when the developer
-// app doesn't match what Soranix sends: 'redirect' (its Redirect URI isn't exactly Soranix's,
+// app doesn't match what Sóng Nhạc sends: 'redirect' (its Redirect URI isn't exactly Sóng Nhạc's,
 // often the / at the end missing) or 'client' (no app with that Client ID). null: a real page.
 function spotifyLoginProblem(text) {
   const t = String(text || '').trim();
@@ -141,29 +142,29 @@ function startServer() {
     srv.listen(PORT, '127.0.0.1', () => resolve(srv));
   });
 }
-// Port already taken? If it's Soranix's own Python server (start.bat), just use it.
+// Port already taken? If it's Sóng Nhạc's own Python server (start.bat), just use it.
 function isOurServer() {
   return new Promise(resolve => {
     http.get(ORIGIN + '/manifest.json', res => {
       let body = '';
       res.on('data', d => (body += d));
-      res.on('end', () => resolve(res.statusCode === 200 && /"Soranix"/.test(body)));
+      res.on('end', () => resolve(res.statusCode === 200 && /"Sóng Nhạc"/.test(body)));
     }).on('error', () => resolve(false));
   });
 }
 
-// troubleshooting only: set SORANIX_DEBUG=1 to allow a local debugger on port 9229
-if (process.env.SORANIX_DEBUG) app.commandLine.appendSwitch('remote-debugging-port', '9229');
+// troubleshooting only: set SONGNHAC_DEBUG=1 to allow a local debugger on port 9229
+if (process.env.SONGNHAC_DEBUG) app.commandLine.appendSwitch('remote-debugging-port', '9229');
 
 // a music player keeps running at full speed in the background
 // ---------------------------------------------------------------- hardware acceleration
-// Soranix draws every window on one see-through layer, with the graphics card. On old graphics
+// Sóng Nhạc draws every window on one see-through layer, with the graphics card. On old graphics
 // (or a broken driver) that can flash white or crash the graphics part, so it can draw without
 // the graphics card instead (Settings > Hardware acceleration: Automatic / On / Off). Automatic
 // turns it off for: no real graphics driver, a driver from before 2017, Intel graphics older
 // than 2015, or the graphics part crashing twice in 10 minutes (a card Chromium itself blocks is
 // drawn without it anyway)
-// (that one until the driver changes). It has to be decided before Soranix starts drawing, so
+// (that one until the driver changes). It has to be decided before Sóng Nhạc starts drawing, so
 // the choice is kept in gpu.json and a change takes effect at the next start.
 const GPU_FILE = path.join(app.getPath('userData'), 'gpu.json');
 const GPU = (() => { try { return JSON.parse(fs.readFileSync(GPU_FILE, 'utf8')) || {}; } catch { return {}; } })();
@@ -192,8 +193,8 @@ async function gpuJudge() {
   }
   return { off: !!reason, reason, name, gpu: d ? `${d.vendorId}:${d.deviceId}:${d.driverVersion}` : 'none' };
 }
-// at start: (re)judged when the graphics card or driver is new to Soranix; if Automatic now
-// decides otherwise than this start was made with, Soranix restarts once, before any window
+// at start: (re)judged when the graphics card or driver is new to Sóng Nhạc; if Automatic now
+// decides otherwise than this start was made with, Sóng Nhạc restarts once, before any window
 async function gpuStartCheck() {
   const j = await gpuJudge();
   GPU.name = j.name;
@@ -241,7 +242,7 @@ app.commandLine.appendSwitch('disable-background-timer-throttling');
 app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');
 // Chromium keeps an empty page process ready, and old pages alive for the Back button (about
 // 100 MB each), so web pages open faster;
-// Soranix almost never opens a new page, so that memory is saved
+// Sóng Nhạc almost never opens a new page, so that memory is saved
 app.commandLine.appendSwitch('disable-features', 'SpareRendererForSitePerProcess,BackForwardCache');
 
 // Linux: the see-through, click-through layer needs X11 window shapes. Under Wayland,
@@ -267,34 +268,34 @@ if (IS_LINUX && !process.argv.some(a => /^--ozone-platform(=|$)/.test(a)) && pro
 const PREVIEW = { until: 0, keys: false };
 // what Windows does with helpers and the registry, done the Mac / Linux way
 const PORTED = IS_WIN ? null : require('./mac-linux.js');
-// and what Soranix asks Windows itself for
+// and what Sóng Nhạc asks Windows itself for
 const WINDOWS = IS_WIN ? require('./windows-audio.js') : null;
-let win = null;   // the see-through layer that draws every Soranix window
+let win = null;   // the see-through layer that draws every Sóng Nhạc window
 let host = null;  // small player-sized window: the one the taskbar and Alt-Tab show
-if (IS_WIN) app.setAppUserModelId('Soranix');
+if (IS_WIN) app.setAppUserModelId('com.songnhac.app');
 const FIRST_COPY = app.requestSingleInstanceLock();
 if (!FIRST_COPY) app.quit();
 else clearPortableTmp();   // (only the first copy: another one still uses them)
 // (started again while this copy is closing: its windows may be gone already, so they're checked first)
-// a music link Soranix was started with (spotify: links, when Settings > Links sends them here)
+// a music link Sóng Nhạc was started with (spotify: links, when Settings > Links sends them here)
 const linkArg = argv => (argv || []).find(a => /^spotify:/i.test(a) || /^https?:\/\/(open\.spotify\.com|music\.youtube\.com|(www\.)?soundcloud\.com)\//i.test(a)) || '';
 let startLink = linkArg(process.argv);
 // Settings > Close to tray / Open when Windows starts (kept here: needed before the page loads).
-// TRAY.tray = closing the player keeps Soranix running in the tray (on unless turned off);
+// TRAY.tray = closing the player keeps Sóng Nhạc running in the tray (on unless turned off);
 // minimizing is always a normal minimize to the taskbar. (Saved as closeTray: the old "tray"
-// setting meant minimize-to-tray, which hid Soranix from the taskbar.)
+// setting meant minimize-to-tray, which hid Sóng Nhạc from the taskbar.)
 const TRAY_FILE = () => path.join(app.getPath('userData'), 'tray.json');
 let TRAY = { tray: true, startup: false };
 try { const t = JSON.parse(fs.readFileSync(TRAY_FILE(), 'utf8')); TRAY = { tray: t.closeTray ?? true, startup: !!t.startup }; } catch {}
 const traySave = () => { try { fs.writeFileSync(TRAY_FILE(), JSON.stringify({ closeTray: TRAY.tray, startup: TRAY.startup })); } catch {} };
 const FROM_LOGIN = process.argv.includes('--tray');   // started by Windows at sign-in
 let tray = null, shownAt = 0;
-// set by Soranix's own minimize until the player window has gone down (see minimizePlayer)
+// set by Sóng Nhạc's own minimize until the player window has gone down (see minimizePlayer)
 let minimizing = false, minimizingTimer = 0;
 // The player layer comes and goes with the player window. Windows animates showing a window
 // (a fade and zoom), and on this see-through, screen-sized layer that showed as a half-faded,
-// shifted ghost of every Soranix window for a moment after a restore. So on Windows the layer
-// stays shown and only turns see-through (opacity 0, no animation) while Soranix is minimized.
+// shifted ghost of every Sóng Nhạc window for a moment after a restore. So on Windows the layer
+// stays shown and only turns see-through (opacity 0, no animation) while Sóng Nhạc is minimized.
 // (If it was hidden after all, by the tray or by Windows along with the minimized player window,
 //  it's shown see-through and turns solid once the show animation is over.)
 let layerWant = true, layerTimerOn = 0;
@@ -315,13 +316,13 @@ function layerOn(on) {
   if (win.getOpacity() !== 1) win.setOpacity(1);
 }
 const layerShown = () => !!win && !win.isDestroyed() && win.isVisible() && !win.isMinimized() && (!IS_WIN || layerWant);
-// bring Soranix back from the tray (or the taskbar)
+// bring Sóng Nhạc back from the tray (or the taskbar)
 function showPlayer() {
   shownAt = Date.now();   // (the focus moves that follow aren't a "click to minimize")
   if (host && !host.isDestroyed()) { host.show(); if (host.isMinimized()) host.restore(); host.setSkipTaskbar(false); }
   if (win && !win.isDestroyed()) { layerOn(true); win.moveTop(); win.focus(); }
 }
-// Soranix's minimize (its button, or clicking it on the taskbar): a normal minimize, it stays on the taskbar
+// Sóng Nhạc's minimize (its button, or clicking it on the taskbar): a normal minimize, it stays on the taskbar
 function minimizePlayer() {
   if (!host || host.isDestroyed()) return;
   shownAt = 0;
@@ -335,22 +336,22 @@ function minimizePlayer() {
   if (!IS_MAC) layerOn(false);   // (the picture underneath is what animates down)
   host.minimize();
 }
-// Soranix's close (its X, Alt+F4): to the tray when Close to tray is on (keeps playing), else quit
+// Sóng Nhạc's close (its X, Alt+F4): to the tray when Close to tray is on (keeps playing), else quit
 let appQuitting = false;
 app.on('before-quit', () => {
   appQuitting = true;
   if (FIRST_COPY) clearPortableTmp();
 });
 function closePlayer() { if (TRAY.tray && tray) hideToTray(); else quitApp(); }
-// Quit; if something still holds Soranix open a few seconds later, end it anyway, so it never
+// Quit; if something still holds Sóng Nhạc open a few seconds later, end it anyway, so it never
 // stays in Task Manager (or keeps playing) after being closed.
 function quitApp() { app.quit(); setTimeout(() => app.exit(0), 3000); }
 function hideToTray() {
   if (win && !win.isDestroyed()) { layerOn(false); win.hide(); }
   if (host && !host.isDestroyed()) { host.setSkipTaskbar(true); host.hide(); }
 }
-// a "Play in Soranix?" notification clicked later in the notification center: Windows starts
-// Soranix again (with nothing to say which link), so the link of the last notification plays
+// a "Play in Sóng Nhạc?" notification clicked later in the notification center: Windows starts
+// Sóng Nhạc again (with nothing to say which link), so the link of the last notification plays
 let noteLink = null;
 const CMD = argv => (argv.map(a => /^--cmd=(toggle|next|prev)$/.exec(a)).find(Boolean) || [])[1];
 app.on('second-instance', (_e, argv) => {
@@ -377,7 +378,7 @@ app.whenReady().then(async () => {
   // macOS keeps a small menu so Cmd+Q and copy / paste (Spotify login) work; elsewhere none
   Menu.setApplicationMenu(IS_MAC ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }]) : null);
   // Spotify says how long to wait in a "Retry-After" header, but browsers hide it from the
-  // page unless the response allows it. Allow it, so Soranix waits exactly as long as asked.
+  // page unless the response allows it. Allow it, so Sóng Nhạc waits exactly as long as asked.
   // (Electron keeps only one such hook, so it also lets the page read Deezer's public
   // "related artists" lists, used for the mix of similar music after a searched song.)
   // Radio: most stations don't say that another page may read their sound, and the equalizer gets
@@ -404,12 +405,12 @@ app.whenReady().then(async () => {
   setHeaderHook(['https://api.spotify.com/*', 'https://api.deezer.com/*']);
   let radioHook = false;
   const allowRadioSound = () => { if (!radioHook) { radioHook = true; setHeaderHook(['http://*/*', 'https://*/*']); } };
-  // MilkDrop and the visualizer listen only to Soranix's own sound: the player page (Spotify's
+  // MilkDrop and the visualizer listen only to Sóng Nhạc's own sound: the player page (Spotify's
   // player and SoundCloud play there) or the hidden YouTube Music window, each captured on its own
   // (Electron's capture of one window's sound), never what other apps play (a browser, a game...).
   // The page says which one before asking (capture-target); the sound keeps playing as normal
   // (local echo), the picture that comes with it is dropped at once, and no screen is captured.
-  // Only Soranix's own page can ask, it never opens a picker, and the sound stays on this PC.
+  // Only Sóng Nhạc's own page can ask, it never opens a picker, and the sound stays on this PC.
   let capWhich = 'page', capYtm = () => null;
   ipcMain.handle('capture-target', (_e, which) => { capWhich = which === 'ytm' ? 'ytm' : 'page'; return true; });
   session.defaultSession.setDisplayMediaRequestHandler((request, callback) => {
@@ -424,16 +425,16 @@ app.whenReady().then(async () => {
   catch (e) {
     if (e.code !== 'EADDRINUSE' || !(await isOurServer())) {
       const { dialog } = require('electron');
-      dialog.showErrorBox('Soranix', nativeText('Soranix needs port __I18N_0__, but another program is using it. Close that program (or run stop-server.bat) and try again.').replace('__I18N_0__', String(PORT)));
+      dialog.showErrorBox('Sóng Nhạc', nativeText('Sóng Nhạc needs port __I18N_0__, but another program is using it. Close that program (or run stop-server.bat) and try again.').replace('__I18N_0__', String(PORT)));
       return app.quit();
     }
   }
 
   // Keep the layer anchored to full display bounds. Normal windows still use the work areas.
   // macOS: while "Displays have separate Spaces" is on (the default), a window shows on one
-  // display only, so a layer across two displays is drawn on just one of them and the Soranix
+  // display only, so a layer across two displays is drawn on just one of them and the Sóng Nhạc
   // windows over the other one never show (#74). There the layer covers one display: the
-  // player's when Soranix starts or the displays change, and it stays there in between.
+  // player's when Sóng Nhạc starts or the displays change, and it stays there in between.
   // (The setting only changes after a log out, so it's read once, when a second display shows up.)
   let separateSpaces = null, layerDisplay = null;
   const oneDisplay = () => {
@@ -469,7 +470,7 @@ app.whenReady().then(async () => {
   };
   const first = span().bounds;
 
-  // Like the classic player, Soranix has one main window that the taskbar and Alt-Tab know
+  // Like the classic player, Sóng Nhạc has one main window that the taskbar and Alt-Tab know
   // about, sized to just the player. It sits right underneath the player and shows a picture
   // of it (that picture is what Alt-Tab and the taskbar preview display). The full-screen
   // layer is "owned" by it: it stays on top of it, minimizes and restores with it, and is
@@ -478,25 +479,25 @@ app.whenReady().then(async () => {
     x: first.x + 16, y: first.y + 16, width: 275, height: 232,
     frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false,
     resizable: false, maximizable: false, fullscreenable: false,
-    title: 'Soranix', icon: ICON, show: false,
+    title: 'Sóng Nhạc', icon: ICON, show: false,
     webPreferences: { contextIsolation: true, nodeIntegration: false, backgroundThrottling: false },
   });
   host.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(
-    '<!DOCTYPE html><html><head><title>Soranix</title><style>html,body{margin:0;background:transparent;overflow:hidden}' +
+    '<!DOCTYPE html><html><head><title>Sóng Nhạc</title><style>html,body{margin:0;background:transparent;overflow:hidden}' +
     'img{display:block;width:100vw;height:100vh;visibility:hidden}img.on{visibility:visible}</style></head>' +
     "<body><img id=\"i\" alt=\"\" onload=\"this.classList.add('on')\" onerror=\"this.classList.remove('on')\"></body></html>"));
   if (IS_WIN) host.setAppDetails({
-    appId: 'Soranix', appIconPath: ICON, appIconIndex: 0,
-    // packaged Soranix.exe relaunches itself; the dev copy needs the folder path too
-    relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${ROOT}"`, relaunchDisplayName: 'Soranix',
+    appId: 'com.songnhac.app', appIconPath: ICON, appIconIndex: 0,
+    // packaged songnhac.exe relaunches itself; the dev copy needs the folder path too
+    relaunchCommand: app.isPackaged ? `"${process.execPath}"` : `"${process.execPath}" "${ROOT}"`, relaunchDisplayName: 'Sóng Nhạc',
   });
   // picked from the taskbar or Alt-Tab: put the real player in front and give it the keyboard.
   // The taskbar button belongs to this window, but the player you click is the layer, which
-  // Windows doesn't count as "the app in front"; so a taskbar click while Soranix is in front
+  // Windows doesn't count as "the app in front"; so a taskbar click while Sóng Nhạc is in front
   // doesn't minimize by itself: it takes the keyboard from the player (mouse down on the button)
   // and then hands it to this window (mouse up). Seeing exactly that, with the mouse still on the
   // same spot, means "click to minimize", like any other app, however long the click is held.
-  // (Alt-Tab away and then a taskbar click is a different spot: that brings Soranix back. A
+  // (Alt-Tab away and then a taskbar click is a different spot: that brings Sóng Nhạc back. A
   //  switch with the keyboard doesn't count either: the mouse has to be on the taskbar.)
   let playerBlur = null;
   // on a taskbar: outside the screen's work area, or, with a taskbar that hides itself (the work
@@ -525,8 +526,8 @@ app.whenReady().then(async () => {
   app.on('browser-window-blur', (_e, w) => { if (w === win) { const p = screen.getCursorScreenPoint(); playerBlur = { at: Date.now(), x: p.x, y: p.y }; } });
   host.on('closed', () => quitApp());
 
-  // Buttons under the taskbar preview (point at Soranix on the taskbar):
-  // previous, play, pause, stop, next. They work without bringing Soranix to the front.
+  // Buttons under the taskbar preview (point at Sóng Nhạc on the taskbar):
+  // previous, play, pause, stop, next. They work without bringing Sóng Nhạc to the front.
   const thumbIcons = {};
   const drawIcon = shapes => {
     // 32x32 picture (shown at 16x16 on normal screens), white shapes, smoothed edges
@@ -580,7 +581,7 @@ app.whenReady().then(async () => {
     frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false,
     enableLargerThanScreen: IS_MAC,
     resizable: false, movable: false, maximizable: false, fullscreenable: false,
-    title: 'Soranix', icon: ICON, show: false,
+    title: 'Sóng Nhạc', icon: ICON, show: false,
     webPreferences: {
       preload: path.join(ROOT, 'preload.js'), contextIsolation: true, nodeIntegration: false,
       autoplayPolicy: 'no-user-gesture-required', // a music player may start audio without an extra click
@@ -588,7 +589,7 @@ app.whenReady().then(async () => {
       spellcheck: false,                          // (no spelling checker loaded for the search boxes)
     },
   });
-  // Windows / macOS: clicks pass through until the mouse is over a Soranix window (the page
+  // Windows / macOS: clicks pass through until the mouse is over a Sóng Nhạc window (the page
   // reports it). Linux can't forward mouse moves to an ignoring window, so there the layer's
   // X11 shape alone decides what it covers (see setShape below); start with almost nothing.
   if (IS_LINUX) { try { win.setShape([{ x: 0, y: 0, width: 1, height: 1 }]); } catch {} }
@@ -615,7 +616,7 @@ app.whenReady().then(async () => {
   for (const ev of ['show', 'focus', 'restore', 'minimize', 'hide']) host.on(ev, () => setTimeout(syncLayer, 0));
   // Linux (KWin): the window manager may place this screen-sized layer on one screen's corner
   // instead of where it was asked to go (seen after a restart: at the second screen's top left).
-  // The page still draws as if the layer started at the desktop's corner, so every Soranix window
+  // The page still draws as if the layer started at the desktop's corner, so every Sóng Nhạc window
   // landed off screen, leaving only the host's picture, which can't be clicked. Put it back.
   // (macOS with a second display does it too: the one-display layer came up 74 pt too high.)
   let layerFixAt = 0;
@@ -643,17 +644,17 @@ app.whenReady().then(async () => {
     }, 2500);
   });
   // The player layer minimized by itself (Win+Down while it has the keyboard...): minimize
-  // Soranix as a whole instead, so the taskbar button brings both back together
+  // Sóng Nhạc as a whole instead, so the taskbar button brings both back together
   // (layerOn restores the layer with it)
   if (IS_WIN) win.on('minimize', () => { if (host && !host.isDestroyed() && !host.isMinimized()) minimizePlayer(); });
-  // Close to tray: Alt+F4 (or Windows closing the window) hides Soranix to the tray instead of quitting
+  // Close to tray: Alt+F4 (or Windows closing the window) hides Sóng Nhạc to the tray instead of quitting
   for (const w of [host, win]) w.on('close', e => { if (!appQuitting && TRAY.tray && tray) { e.preventDefault(); hideToTray(); } });
   // Windows forgets the buttons when the taskbar restarts or the window is restored: set them again
   host.on('show', setThumbar);
   host.on('restore', () => { shownAt = Date.now(); setThumbar(); });
 
-  // page log, for troubleshooting: %APPDATA%/soranix/soranix.log (kept small)
-  const logFile = path.join(app.getPath('userData'), 'soranix.log');
+  // page log, for troubleshooting: %APPDATA%/songnhac/songnhac.log (kept small)
+  const logFile = path.join(app.getPath('userData'), 'songnhac.log');
   try { if (fs.statSync(logFile).size > 2e6) fs.unlinkSync(logFile); } catch {}
   win.webContents.on('console-message', (e) => {
     const msg = e.message ?? '';
@@ -662,7 +663,7 @@ app.whenReady().then(async () => {
 
   // links that open in a new tab (Wikipedia, artist links, Spotify dashboard) go to the real browser
   win.webContents.setWindowOpenHandler(({ url }) => { openLink(url); return { action: 'deny' }; });
-  // stay on Soranix or Spotify's login page; anything else opens in the browser
+  // stay on Sóng Nhạc or Spotify's login page; anything else opens in the browser
   win.webContents.on('will-navigate', (e, url) => {
     if (url.startsWith(ORIGIN) || url.startsWith('https://accounts.spotify.com/') || url.startsWith('https://challenge.spotify.com/')) return;
     e.preventDefault(); openLink(url);
@@ -686,7 +687,7 @@ app.whenReady().then(async () => {
   // told the settings when they change:
   //   Spotify: the Web Playback SDK's frame (sdk.scdn.co) inside the player page;
   //   YouTube Music: the hidden YouTube Music window (music.youtube.com);
-  //   SoundCloud: the player page itself (Soranix plays SoundCloud's streams there).
+  //   SoundCloud: the player page itself (Sóng Nhạc plays SoundCloud's streams there).
   // The player page can't reach the other sites' frames and windows itself, so it goes through here.
   const EQ_CODE = fs.readFileSync(path.join(ROOT, 'eq-frame.js'), 'utf8');
   const EQ_WHERE = /^(https:\/\/sdk\.scdn\.co\/|https:\/\/music\.youtube\.com\/|http:\/\/127\.0\.0\.1:8888\/)/;
@@ -702,18 +703,18 @@ app.whenReady().then(async () => {
     for (const f of eqFrames()) if (EQ_WHERE.test(f.url)) f.executeJavaScript(`window.__sxEq?.setSink(${JSON.stringify(sinkWant)})`).catch(() => {});
     return true;
   });
-  // Settings > Startup sound: a sound file you pick, copied into Soranix's settings folder (so it
-  // still plays if the original moves) and played once when Soranix starts. None comes with Soranix.
+  // Settings > Startup sound: a sound file you pick, copied into Sóng Nhạc's settings folder (so it
+  // still plays if the original moves) and played once when Sóng Nhạc starts. None comes with Sóng Nhạc.
   const START_SOUND = path.join(app.getPath('userData'), 'startup-sound');
   const SOUND_TYPES = { mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg', oga: 'audio/ogg', opus: 'audio/ogg', m4a: 'audio/mp4', aac: 'audio/aac', flac: 'audio/flac' };
   ipcMain.handle('startup-sound', async (_e, fn) => {
     const meta = () => { try { return JSON.parse(fs.readFileSync(START_SOUND + '.json', 'utf8')); } catch { return null; } };
     if (fn === 'pick') {
-      const r = await dialog.showOpenDialog(win, { title: 'Pick a startup sound', properties: ['openFile'],
-        filters: [{ name: 'Sound files', extensions: Object.keys(SOUND_TYPES) }] });
+      const r = await dialog.showOpenDialog(win, { title: nativeText('Pick a startup sound'), properties: ['openFile'],
+        filters: [{ name: nativeText('Sound files'), extensions: Object.keys(SOUND_TYPES) }] });
       if (r.canceled || !r.filePaths.length) return null;
       const src = r.filePaths[0], ext = path.extname(src).slice(1).toLowerCase();
-      if (!SOUND_TYPES[ext]) throw new Error('not a sound file Soranix can play');
+      if (!SOUND_TYPES[ext]) throw new Error('not a sound file Sóng Nhạc can play');
       if (fs.statSync(src).size > 20 * 1048576) throw new Error('that file is over 20 MB: pick a short sound');
       fs.copyFileSync(src, START_SOUND);
       const m = { name: path.basename(src), mime: SOUND_TYPES[ext] };
@@ -750,7 +751,7 @@ app.whenReady().then(async () => {
   });
 
   // Spotify login pop-up: a small window just for Spotify's sign-in page. When Spotify sends
-  // you back to Soranix's address, the pop-up closes and the player picks up the login.
+  // you back to Sóng Nhạc's address, the pop-up closes and the player picks up the login.
   let loginWin = null;
   ipcMain.on('open-login', (_e, url) => {
     if (!String(url).startsWith('https://accounts.spotify.com/')) return;
@@ -760,13 +761,13 @@ app.whenReady().then(async () => {
     loginWin = new BrowserWindow({
       width: W, height: H, x: Math.round(area.x + (area.width - W) / 2), y: Math.round(area.y + Math.max(0, (area.height - H) / 2)),
       parent: IS_MAC ? undefined : host, modal: false, minimizable: false, maximizable: false, fullscreenable: false,
-      title: 'Soranix - Log in to Spotify', icon: ICON, backgroundColor: '#121212', autoHideMenuBar: true,
+      title: nativeText('Sóng Nhạc - Log in to Spotify'), icon: ICON, backgroundColor: '#121212', autoHideMenuBar: true,
       webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true },
     });
     loginWin.setMenu(null);
     const showSite = () => {
       let site = ''; try { site = new URL(loginWin.webContents.getURL()).host; } catch {}
-      loginWin.setTitle(`Soranix - Log in to Spotify (${site || 'loading'})`);
+      loginWin.setTitle(`${nativeText('Sóng Nhạc - Log in to Spotify')} (${site || nativeText('loading')})`);
     };
     loginWin.webContents.on('did-navigate', showSite);
     // show which site you're on in the title, so you can see it's really Spotify
@@ -780,7 +781,7 @@ app.whenReady().then(async () => {
     loginWin.webContents.on('will-redirect', finish);
     loginWin.webContents.on('will-navigate', finish);
     // A mistake in the developer app ends on a bare page of Spotify's: dark text on this window's
-    // dark background, so it couldn't be read (issue #80). One Soranix knows: the pop-up closes
+    // dark background, so it couldn't be read (issue #80). One Sóng Nhạc knows: the pop-up closes
     // and the library window says what to fix. Any other error page: shown readable.
     let status = 200;
     loginWin.webContents.on('did-navigate', (_e, _u, code) => { status = code || 200; });
@@ -801,9 +802,9 @@ app.whenReady().then(async () => {
     loginWin.loadURL(url);
   });
 
-  // Clicks reach the layer only while the mouse is over a Soranix window. The page reports that
+  // Clicks reach the layer only while the mouse is over a Sóng Nhạc window. The page reports that
   // from its mouse moves, but while another app (a game, say) has the keyboard, Windows sends
-  // the page no mouse moves, so the first click fell through and only brought Soranix forward.
+  // the page no mouse moves, so the first click fell through and only brought Sóng Nhạc forward.
   // So the mouse position is also checked here against the areas the page covers.
   let pageOver = false, polledOver = false, layerQuitting = false;
   const layerVisible = () => !layerQuitting && win && !win.isDestroyed() &&
@@ -915,32 +916,32 @@ app.whenReady().then(async () => {
   });
   app.on('will-quit', () => globalShortcut.unregisterAll());
   // Minimizing / restoring the player made Electron mark both windows always-on-top (WS_EX_TOPMOST),
-  // so after Alt-Tab Soranix stayed above every other app. Put the real setting back each time.
+  // so after Alt-Tab Sóng Nhạc stayed above every other app. Put the real setting back each time.
   const fixTop = () => {
     if (!win || win.isDestroyed() || host.isDestroyed()) return;
     if (host.isAlwaysOnTop()) host.setAlwaysOnTop(false);
     if (!visualizerFullscreen && win.isAlwaysOnTop() !== normalOnTop) win.setAlwaysOnTop(normalOnTop, 'floating');
   };
   for (const ev of ['minimize', 'restore', 'show']) host.on(ev, () => { fixTop(); setTimeout(fixTop, 150); });
-  // Settings > Always on top: keep the Soranix windows above other apps
+  // Settings > Always on top: keep the Sóng Nhạc windows above other apps
   ipcMain.on('on-top', (_e, on) => {
     normalOnTop = !!on;
     if (win && !win.isDestroyed() && !visualizerFullscreen) win.setAlwaysOnTop(normalOnTop, 'floating');
   });
 
   // Settings > Song on the taskbar button: the song as the button's title, and how far it has
-  // played drawn across the button (yellow while paused). null: back to plain Soranix.
+  // played drawn across the button (yellow while paused). null: back to plain Sóng Nhạc.
   ipcMain.on('taskbar-song', (_e, s) => {
     if (!host || host.isDestroyed()) return;
-    if (!s) { host.setTitle('Soranix'); host.setProgressBar(-1); return; }
-    const t = String(s.title || 'Soranix').slice(0, 200);
+    if (!s) { host.setTitle('Sóng Nhạc'); host.setProgressBar(-1); return; }
+    const t = String(s.title || 'Sóng Nhạc').slice(0, 200);
     if (host.getTitle() !== t) host.setTitle(t);
     const f = +s.dur > 0 ? Math.max(0, Math.min(1, +s.pos / +s.dur)) : -1;
     host.setProgressBar(f, { mode: s.paused ? 'paused' : 'normal' });
   });
 
   // Settings > Song popup: when the song changes, its cover and name show for a few seconds in
-  // the corner of the screen Soranix is on. Never takes the keyboard or the mouse.
+  // the corner of the screen Sóng Nhạc is on. Never takes the keyboard or the mouse.
   let osd = null, osdTimer = 0;
   ipcMain.on('song-popup', (_e, s) => {
     if (!s?.title || !host || host.isDestroyed() || visualizerFullscreen) return;
@@ -949,7 +950,7 @@ app.whenReady().then(async () => {
       osd = new BrowserWindow({
         width: W, height: H, frame: false, transparent: true, backgroundColor: '#00000000', hasShadow: false,
         resizable: false, movable: false, minimizable: false, maximizable: false, fullscreenable: false,
-        focusable: false, skipTaskbar: true, alwaysOnTop: true, show: false, title: 'Soranix',
+        focusable: false, skipTaskbar: true, alwaysOnTop: true, show: false, title: 'Sóng Nhạc',
         webPreferences: { contextIsolation: true, nodeIntegration: false, javascript: false, sandbox: true },
       });
       osd.setIgnoreMouseEvents(true);
@@ -987,17 +988,17 @@ app.whenReady().then(async () => {
     const { nativeImage } = require('electron');
     const small = () => nativeImage.createFromPath(path.join(ROOT, 'icons', 'icon-64.png')).resize({ width: 36, height: 36, quality: 'best' }).toPNG();
     tray = new Tray(IS_WIN ? ICON : IS_MAC ? nativeImage.createFromBuffer(small(), { scaleFactor: 2 }) : path.join(ROOT, 'icons', 'icon-32.png'));
-    tray.setToolTip('Soranix');
+    tray.setToolTip('Sóng Nhạc');
     const cmd = c => () => { if (win && !win.isDestroyed()) win.webContents.send('thumb-cmd', c); };
     refreshTrayMenu = () => tray?.setContextMenu(Menu.buildFromTemplate([
-      { label: nativeText('Show Soranix'), click: showPlayer },
+      { label: nativeText('Show Sóng Nhạc'), click: showPlayer },
       { type: 'separator' },
       { label: nativeText('Play / Pause'), click: cmd('toggle') },
       { label: nativeText('Next'), click: cmd('next') },
       { label: nativeText('Previous'), click: cmd('prev') },
       { type: 'separator' },
-      { label: nativeText('Restart Soranix'), click: () => { app.relaunch({ execPath: APP_EXE, args: process.argv.slice(1).filter(a => a !== '--gpu-checked' && a !== '--tray') }); quitApp(); } },
-      { label: nativeText('Quit Soranix (close completely)'), click: () => quitApp() },
+      { label: nativeText('Restart Sóng Nhạc'), click: () => { app.relaunch({ execPath: APP_EXE, args: process.argv.slice(1).filter(a => a !== '--gpu-checked' && a !== '--tray') }); quitApp(); } },
+      { label: nativeText('Quit Sóng Nhạc (close completely)'), click: () => quitApp() },
     ]));
     refreshTrayMenu();
     if (!IS_MAC) tray.on('click', () => { if (host && !host.isDestroyed() && host.isVisible() && !host.isMinimized()) hideToTray(); else showPlayer(); });
@@ -1005,7 +1006,7 @@ app.whenReady().then(async () => {
   const trayDrop = () => { try { tray?.destroy(); } catch {} tray = null; };
   if (TRAY.tray) trayMake();
   // Open when Windows starts: Windows' own list of apps to start at sign-in (Task Manager >
-  // Startup apps shows it too); started that way Soranix waits in the tray if that's on
+  // Startup apps shows it too); started that way Sóng Nhạc waits in the tray if that's on
   // (Linux: a file in ~/.config/autostart, mac-linux.js)
   const setLogin = on => (IS_PORTABLE ? undefined : IS_LINUX ? PORTED.setLogin(on) : app.setLoginItemSettings({ openAtLogin: on, path: process.execPath, args: loginArgs() }));
   const loginOn = () => (IS_PORTABLE ? false : IS_LINUX ? PORTED.loginOn() : !!app.getLoginItemSettings({ path: process.execPath, args: loginArgs() }).openAtLogin);
@@ -1018,6 +1019,7 @@ app.whenReady().then(async () => {
     refreshTrayMenu(); refreshNativeMenus();
     return APP_LANGUAGE;
   });
+  ipcMain.handle('update-repo', () => REPO);
 
   ipcMain.handle('tray', (_e, change) => {
     if (change && typeof change === 'object') {
@@ -1042,7 +1044,7 @@ app.whenReady().then(async () => {
   capYtm = () => ytm;   // (the visualizers can listen to it: see capture-target)
   // A page can refuse to be closed ("Leave site?"): YouTube Music does while it plays, which
   // silently cancelled quitting and left it playing in the background. So these hidden
-  // windows are destroyed outright (no asking) when Soranix quits.
+  // windows are destroyed outright (no asking) when Sóng Nhạc quits.
   app.on('before-quit', () => {
     quitting = true;
     try { for (const w of [ytm, scw]) if (w && !w.isDestroyed()) w.destroy(); } catch {}
@@ -1058,7 +1060,7 @@ app.whenReady().then(async () => {
     // name), like the SoundCloud window. (It used to pose as Firefox 133: Google now turns that
     // away, as the page underneath is plainly Chrome.)
     ses.setUserAgent(CHROME_UA);
-    // Nobody looks at this window, so it doesn't load pictures (thumbnails, avatars; Soranix shows
+    // Nobody looks at this window, so it doesn't load pictures (thumbnails, avatars; Sóng Nhạc shows
     // covers itself) or ad and tracking requests: less memory, processor and network for music.
     // (While its sign-in page is shown, everything loads as normal.)
     const NOT_NEEDED = /doubleclick\.net|googlesyndication\.com|googleadservices\.com|google-analytics\.com|googletagmanager\.com|\/pagead\/|\/ptracking|\/api\/stats\/(ads|qoe|atr)|\/youtubei\/v1\/log_event|play\.google\.com\/log/;
@@ -1082,7 +1084,7 @@ app.whenReady().then(async () => {
       cb({ requestHeaders: h });
     });
     ytm = new BrowserWindow({
-      width: 1100, height: 760, show: false, title: 'Soranix - YouTube Music', icon: ICON, autoHideMenuBar: true,
+      width: 1100, height: 760, show: false, title: 'Sóng Nhạc - YouTube Music', icon: ICON, autoHideMenuBar: true,
       webPreferences: { session: ses, preload: path.join(ROOT, 'ytm-preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, autoplayPolicy: 'no-user-gesture-required' },
     });
     ytm.on('close', e => { if (!quitting) { e.preventDefault(); ytm.hide(); } }); // closing just hides it
@@ -1124,7 +1126,7 @@ app.whenReady().then(async () => {
     if (!/^[\w-]{11}$/.test(String(id))) return null;
     try {
       const r = await fetch(`https://lyrics.limusic.app/v1/lyrics/${id}`, {
-        headers: { 'User-Agent': 'Soranix (https://github.com/mixooo/Soranix)' }, signal: AbortSignal.timeout(4000),
+        headers: { 'User-Agent': 'songnhac (https://github.com/hiepphamdetectcoffee-cmd/songnhac)' }, signal: AbortSignal.timeout(4000),
       });
       if (r.status === 404) return { none: true };
       if (!r.ok) return null;
@@ -1519,7 +1521,7 @@ app.whenReady().then(async () => {
   // ---------------------------------------------------------------- Spotify web session
   // Like spotifast's librespot session: a hidden Spotify web player (open.spotify.com) whose own
   // internal requests (Pathfinder queries) read playlists, artists, albums and search without
-  // counting against the Web API's per-app limits. It shares the Spotify sign-in Soranix already
+  // counting against the Web API's per-app limits. It shares the Spotify sign-in Sóng Nhạc already
   // has (the login pop-up's cookies); if there is none, "show" opens it to sign in once. Muted:
   // it never plays. Its access stays inside that page (spw-preload.js).
   let spw = null, spwIdle = null, spwFresh = false, spwLoggingIn = false;
@@ -1533,12 +1535,12 @@ app.whenReady().then(async () => {
   // Memory: the web player is a big page. It only answers questions, so while hidden it gets no
   // pictures, fonts or video (and no DRM, see spw-preload.js), and after a minute without a
   // question it's closed; the next question opens it again (a few seconds, no Web API requests).
-  const SPW_IDLE = +process.env.SORANIX_SPW_IDLE || 60000;   // (memory first: ~165 MB back a minute after the last question)
+  const SPW_IDLE = +process.env.SONGNHAC_SPW_IDLE || 60000;   // (memory first: ~165 MB back a minute after the last question)
   const spwRest = () => { clearTimeout(spwIdle); spwIdle = setTimeout(() => { if (spw && !spw.isDestroyed() && !spw.isVisible()) { spw.destroy(); spw = null; } }, SPW_IDLE); };
   function spwWindow() {
     if (spw && !spw.isDestroyed()) return spw;
     spw = new BrowserWindow({
-      width: 1100, height: 760, show: false, title: 'Soranix - Spotify (sign in)', icon: ICON, autoHideMenuBar: true, paintWhenInitiallyHidden: false,
+      width: 1100, height: 760, show: false, title: nativeText('Sóng Nhạc - Spotify (sign in)'), icon: ICON, autoHideMenuBar: true, paintWhenInitiallyHidden: false,
       webPreferences: { preload: path.join(ROOT, 'spw-preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: false, spellcheck: false },
     });
     spwFresh = true;
@@ -1641,7 +1643,7 @@ app.whenReady().then(async () => {
   });
 
   // ---------------------------------------------------------------- SoundCloud (test)
-  // Like Aurora: Soranix asks SoundCloud's web API itself (api-v2.soundcloud.com, the API the
+  // Like Aurora: Sóng Nhạc asks SoundCloud's web API itself (api-v2.soundcloud.com, the API the
   // site's own player uses), with the site's public client id, and plays SoundCloud's own stream
   // links in its player (see ytm.js). You sign in with an authorized token from your own browser
   // (library > Sign in with authorized token): SoundCloud's own sign-in refuses browsers built
@@ -1673,24 +1675,24 @@ app.whenReady().then(async () => {
       if (!ok) { openLink(url); return { action: 'deny' }; }
       const parent = BrowserWindow.fromWebContents(wc);
       return { action: 'allow', overrideBrowserWindowOptions: {
-        width: 520, height: 720, icon: ICON, autoHideMenuBar: true, title: 'Soranix - Sign in', parent: parent || undefined,
+        width: 520, height: 720, icon: ICON, autoHideMenuBar: true, title: nativeText('Sóng Nhạc - Sign in'), parent: parent || undefined,
         webPreferences: { session: ses, contextIsolation: true, nodeIntegration: false, sandbox: true } } };
     });
     // the pop-up's own pop-ups follow the same rule
     wc.on('did-create-window', child => { try { scPopups(child.webContents, ses); } catch {} });
   }
   // The SoundCloud browser gives ONE identity on every request, as Aurora's Chromium does: the
-  // plain Chrome form of the Chromium it is. Electron leaves its own name ("soranix/... Electron")
+  // plain Chrome form of the Chromium it is. Electron leaves its own name ("songnhac/... Electron")
   // on requests the window's setting doesn't reach (SoundCloud's service worker, some frames'
   // files), so one visitor showed two browsers at once, which SoundCloud's bot protection blocks.
   // SoundCloud's service worker isn't installed either (as in the YouTube Music window).
-  // SORANIX_SCLOG=1: every request is also written to sc-requests.log in the app's data folder:
+  // SONGNHAC_SCLOG=1: every request is also written to sc-requests.log in the app's data folder:
   // address without its query (no email or tokens), status and a few headers.
   {
     const ses = session.fromPartition('persist:sc');
     ses.setUserAgent(CHROME_UA);
     ses.clearStorageData({ storages: ['serviceworkers'] }).catch(() => {});
-    const LOG = process.env.SORANIX_SCLOG === '1', file = path.join(app.getPath('userData'), 'sc-requests.log');
+    const LOG = process.env.SONGNHAC_SCLOG === '1', file = path.join(app.getPath('userData'), 'sc-requests.log');
     if (LOG) try { fs.writeFileSync(file, ''); } catch {}
     const line = t => { try { fs.appendFileSync(file, new Date().toISOString().slice(11, 23) + ' ' + t + '\n'); } catch {} };
     const short = u => { try { const x = new URL(u); return x.origin + x.pathname; } catch { return String(u).slice(0, 80); } };
@@ -1717,7 +1719,7 @@ app.whenReady().then(async () => {
     // a plain Chrome, which is what this is (only the app's name is left out)
     ses.setUserAgent(CHROME_UA);
     scw = new BrowserWindow({
-      width: 1000, height: 780, show: false, title: 'Soranix - SoundCloud', icon: ICON, autoHideMenuBar: true,
+      width: 1000, height: 780, show: false, title: 'Sóng Nhạc - SoundCloud', icon: ICON, autoHideMenuBar: true,
       webPreferences: { session: ses, contextIsolation: true, nodeIntegration: false, sandbox: true },
     });
     scw.on('close', e => { if (!quitting) { e.preventDefault(); scw.hide(); } }); // closing just hides it
@@ -1839,17 +1841,17 @@ app.whenReady().then(async () => {
     if (!r?.status) throw new Error('Could not connect to SoundCloud. Please retry.');
     return r;
   }
-  // SoundCloud's check, when it asks: shown in that page for you to pass yourself (Soranix never
+  // SoundCloud's check, when it asks: shown in that page for you to pass yourself (Sóng Nhạc never
   // answers it). Its frame hands the page the cookie it earned, as the site's own script does.
   function scCheckUrl(status, text) {
     if (status !== 403) return null;
     try { const u = new URL(JSON.parse(text).url); return u.protocol === 'https:' && /(^|\.)captcha-delivery\.com$/.test(u.hostname) ? u.href : null; } catch { return null; }
   }
   async function scPageCheck(w, url) {
-    const shown = () => { w.setTitle('Soranix - SoundCloud check (pass it to continue)'); w.show(); w.focus(); };
+    const shown = () => { w.setTitle(nativeText('Sóng Nhạc - SoundCloud check (pass it to continue)')); w.show(); w.focus(); };
     shown();
     const js = `new Promise(res => {
-      const f = document.createElement('iframe'); f.id = 'soranix-check'; f.src = ${JSON.stringify(url)};
+      const f = document.createElement('iframe'); f.id = 'songnhac-check'; f.src = ${JSON.stringify(url)};
       f.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;border:0;z-index:2147483647;background:#fff';
       const h = e => {
         let host = ''; try { host = new URL(e.origin).hostname; } catch (x) { return; }
@@ -1934,7 +1936,7 @@ app.whenReady().then(async () => {
     if (!r.ok) throw new Error(`SoundCloud request failed (${r.status}). Try again later.`);
     return text ? JSON.parse(text) : null;
   }
-  // what Soranix gets: songs in the same shape as from YouTube Music
+  // what Sóng Nhạc gets: songs in the same shape as from YouTube Music
   const scPath = url => { try { return new URL(url).pathname.replace(/\/$/, ''); } catch { return ''; } };
   const scArt = (u, size) => String(u || '').replace(/-(large|t\d+x\d+|crop|original)\.(jpg|png)/, `-${size}.$2`);
   const scList = j => (Array.isArray(j) ? j : j?.collection || []);
@@ -1998,7 +2000,7 @@ app.whenReady().then(async () => {
   const SC_FN = {
     async signedIn() { return !!(await scCookies()).oauth_token; },
     // your login, pasted from your own browser (Firefox / Chrome: the soundcloud.com cookie
-    // "oauth_token"), for when SoundCloud's sign-in refuses Soranix's built-in browser. Kept in the
+    // "oauth_token"), for when SoundCloud's sign-in refuses Sóng Nhạc's built-in browser. Kept in the
     // SoundCloud session like a sign-in there, and checked with SoundCloud right away.
     async setLogin(value) {
       let v = String(value || '').trim().replace(/^oauth_token\s*[=:]\s*/i, '').replace(/^["']|["']$/g, '');
@@ -2046,7 +2048,7 @@ app.whenReady().then(async () => {
       if (x?.kind === 'track') { const s = scSong(x); if (!s) throw new Error('SoundCloud doesn\'t play this song here'); return { kind: 'song', title: s.title, sub: s.artists.join(', '), songs: [s] }; }
       if (x?.kind === 'playlist' || x?.kind === 'system-playlist') return { kind: 'playlist', title: x.title || '', sub: x.user?.username || 'SoundCloud', img: scArt(x.artwork_url || '', 't67x67'), songs: await scFullTracks(x.tracks || []) };
       if (x?.kind === 'user') return { kind: 'artist', title: x.username || '', sub: 'Popular songs', img: scArt(x.avatar_url || '', 't67x67'), songs: scList(await scGet(`/users/${x.id}/toptracks?limit=50`)).map(scSong).filter(Boolean) };
-      throw new Error('Soranix can\'t play this kind of SoundCloud link');
+      throw new Error('Sóng Nhạc can\'t play this kind of SoundCloud link');
     },
     // Download a SoundCloud link (My lists > SoundCloud link...): its songs, with what a download
     // needs too: genre, year, the biggest artwork, and whether the artist lets people download the
@@ -2093,7 +2095,7 @@ app.whenReady().then(async () => {
         return { kind: 'playlist', title: x.title || x.short_title || 'SoundCloud playlist', songs: tracks.map(t => have.get(String(t?.id))).map(song).filter(Boolean).slice(0, 500) };
       }
       if (x?.kind === 'user') return { kind: 'tracks', title: x.username || '', songs: await pages(`/users/${x.id}/tracks?limit=50`, song) };
-      throw new Error('Soranix can\'t download this kind of SoundCloud link');
+      throw new Error('Sóng Nhạc can\'t download this kind of SoundCloud link');
     },
     async artist(p) { const u = await scResolve(p); return scList(await scGet(`/users/${u.id}/toptracks?limit=50`)).map(scSong).filter(Boolean); },
     async liked() { const me = await scGet('/me'); return scList(await scGet(`/users/${me.id}/track_likes?limit=200`)).map(x => scSong(x.track)).filter(Boolean); },
@@ -2272,7 +2274,7 @@ app.whenReady().then(async () => {
       const j = JSON.parse(fs.readFileSync(path.join(app.getPath('userData'), 'downloads.json'), 'utf8'));
       if (j?.folder) return lfNorm(j.folder);
     } catch {}
-    return IS_PORTABLE ? path.join(app.getPath('userData'), 'Downloads') : path.join(app.getPath('music'), 'Soranix Downloads');
+    return IS_PORTABLE ? path.join(app.getPath('userData'), 'Downloads') : path.join(app.getPath('music'), 'Sóng Nhạc Downloads');
   };
   const lfWalkDir = (dir, out) => {
     let entries;
@@ -2353,7 +2355,7 @@ app.whenReady().then(async () => {
   lfLoadCfg();
   // Not read at start: the saved list's ids are enough to play a file of yours (a mixed playlist,
   // Up Next) right away. The folders are read, and watched for changes, the first time the Local
-  // player asks, so starting Soranix never waits on a big music folder (and nothing is watched
+  // player asks, so starting Sóng Nhạc never waits on a big music folder (and nothing is watched
   // for people who don't use the Local player).
   for (const [fp, c] of Object.entries(LF.cache)) if (c?.id) LF.byId.set(String(c.id), fp);
   let lfStarted = false;
@@ -2476,9 +2478,9 @@ app.whenReady().then(async () => {
     throw new Error('unknown local music call');
   });
 
-  // ---- Skins: classic Winamp 2 skins (.wsz files) in the Skins folder (%APPDATA%/Soranix/Skins).
+  // ---- Skins: classic Winamp 2 skins (.wsz files) in the Skins folder (%APPDATA%/songnhac/Skins).
   // list / builtin / read(name) -> bytes / add(name, bytes) / remove(name) / folder (opens it)
-  // The skins that come with Soranix sit in the app's own skins folder (skins/CREDITS.txt):
+  // The skins that come with Sóng Nhạc sit in the app's own skins folder (skins/CREDITS.txt):
   // read-only, and a skin of yours with the same name wins.
   const SKIN_DIR = path.join(app.getPath('userData'), 'Skins');
   const SKIN_BUILTIN = path.join(__dirname, 'skins');
@@ -2502,7 +2504,7 @@ app.whenReady().then(async () => {
   });
 
   // ---- MilkDrop presets you added (Butterchurn .json presets) in the Presets folder
-  // (%APPDATA%/Soranix/Presets). list -> names / read(name) -> text / add(name, text) / remove(name) /
+  // (%APPDATA%/songnhac/Presets). list -> names / read(name) -> text / add(name, text) / remove(name) /
   // folder (opens it). The page checks and rebuilds each preset before MilkDrop uses it (mdClean).
   const PRESET_DIR = path.join(app.getPath('userData'), 'Presets');
   const presetFile = n => {
@@ -2525,7 +2527,7 @@ app.whenReady().then(async () => {
     throw new Error('unknown presets call');
   });
 
-  // ---- Links: play a Spotify / YouTube Music / SoundCloud link in Soranix
+  // ---- Links: play a Spotify / YouTube Music / SoundCloud link in Sóng Nhạc
   // short links (spotify.link, on.soundcloud.com) are followed to the real page (one request)
   ipcMain.handle('resolve-link', async (_e, url) => {
     const u = new URL(String(url));
@@ -2537,10 +2539,10 @@ app.whenReady().then(async () => {
   });
   // Search lyrics > Upload lyrics: lyrics go to LRCLIB (lrclib.net), which takes anonymous
   // uploads after a small proof of work (find a number that makes SHA-256(prefix + number) fall
-  // under the target: about 16 million tries). It's solved on a few worker threads so Soranix
+  // under the target: about 16 million tries). It's solved on a few worker threads so Sóng Nhạc
   // keeps running, then the lyrics are sent once with the answer. Sent from here, not the page,
   // because LRCLIB's upload isn't open to web pages (CORS).
-  const LRCLIB_UA = 'Soranix (https://github.com/mixooo/Soranix)';
+  const LRCLIB_UA = 'songnhac (https://github.com/hiepphamdetectcoffee-cmd/songnhac)';
   const solveLrclib = (prefix, targetHex) => new Promise((resolve, reject) => {
     const { Worker } = require('worker_threads');
     const n = Math.max(1, Math.min(8, require('os').cpus().length - 1));
@@ -2590,7 +2592,7 @@ app.whenReady().then(async () => {
     return t && !(scTokenExp(t) && scTokenExp(t) < Date.now() / 1000) ? t : null;
   };
   require('./downloads.js')({ ipcMain, app, shell, getWin: () => win, scLogin: scLoginForDownloads });
-  // the link Soranix was started with (asked for once, when the player is ready)
+  // the link Sóng Nhạc was started with (asked for once, when the player is ready)
   ipcMain.handle('start-link', () => { const l = startLink; startLink = ''; return l; });
   // Settings > Links > Play copied links: a new music link copied in another app (Discord,
   // Telegram, a browser...) shows a Windows notification, and clicking it plays the link.
@@ -2612,10 +2614,10 @@ app.whenReady().then(async () => {
     clipNote.show();
     return true;
   });
-  // Settings > Links > Open spotify: links in Soranix: Windows sends spotify: links (from Discord,
-  // browsers, the "Open in app" buttons) to Soranix instead of the Spotify app. What was there
+  // Settings > Links > Open spotify: links in Sóng Nhạc: Windows sends spotify: links (from Discord,
+  // browsers, the "Open in app" buttons) to Sóng Nhạc instead of the Spotify app. What was there
   // before is kept and put back when it's turned off. (The Spotify app takes them back each time
-  // it starts, so Soranix sets this again at each start while it's on.)
+  // it starts, so Sóng Nhạc sets this again at each start while it's on.)
   const SP_KEY = 'HKCU\\Software\\Classes\\spotify', SP_CMD = SP_KEY + '\\shell\\open\\command';
   const SP_SAVE = path.join(app.getPath('userData'), 'spotify-links.json');
   const reg = args => new Promise(res => execFile('reg', args, { windowsHide: true }, (err, out) => res(err ? null : String(out))));
@@ -2665,15 +2667,15 @@ app.whenReady().then(async () => {
   // for everything: the sign-in page, SoundCloud's check and the hidden pages that send changes
   // share the same saved profile, so your login and any check you pass stay with the pages that
   // use them (nothing is copied between browsers). You sign in on SoundCloud's own page
-  // yourself; when SoundCloud gives the page your login, Soranix checks it and hides the window.
+  // yourself; when SoundCloud gives the page your login, Sóng Nhạc checks it and hides the window.
   // The old separate sign-in browser (persist:sc-login) and its saved data are removed.
-  // (the bookmark sign-in of a test build registered soranix:// links: that's undone)
-  try { app.removeAsDefaultProtocolClient('soranix', process.execPath, app.isPackaged ? [] : [ROOT]); } catch {}
+  // (the bookmark sign-in of a test build registered songnhac:// links: that's undone)
+  try { app.removeAsDefaultProtocolClient('songnhac', process.execPath, app.isPackaged ? [] : [ROOT]); } catch {}
   for (const old of ['sc-login', 'sc-signin']) try { fs.rmSync(path.join(app.getPath('userData'), 'Partitions', old), { recursive: true, force: true }); } catch {}
   let scSigning = null;
   function scSignIn() {
     const w = scWindow();
-    w.setTitle('Soranix - Sign in to SoundCloud');
+    w.setTitle(nativeText('Sóng Nhạc - Sign in to SoundCloud'));
     w.show(); w.focus();
     if (scSigning) return true;
     const ses = scSes();
@@ -2702,7 +2704,7 @@ app.whenReady().then(async () => {
     return true;
   }
   // ---------------------------------------------------------------- Discord activity
-  // "Listening to YouTube Music / SoundCloud / Spotify" on your Discord profile: Soranix talks to
+  // "Listening to YouTube Music / SoundCloud / Spotify" on your Discord profile: Sóng Nhạc talks to
   // the Discord app on this PC the way games do (its local connection, nothing over the internet
   // from here). The title is the name of the Discord application whose id the page sends (one per
   // service, made by you in Discord's Developer Portal); the song, artist, cover and progress bar
@@ -2768,8 +2770,8 @@ app.whenReady().then(async () => {
       p.format = 'json';   // (not part of the signature)
       const body = new URLSearchParams(p);
       const r = await fetch(post ? LFM_API : LFM_API + '?' + body, post
-        ? { method: 'POST', body, headers: { 'User-Agent': 'Soranix/' + app.getVersion() } }
-        : { headers: { 'User-Agent': 'Soranix/' + app.getVersion() } });
+        ? { method: 'POST', body, headers: { 'User-Agent': 'songnhac/' + app.getVersion() } }
+        : { headers: { 'User-Agent': 'songnhac/' + app.getVersion() } });
       const j = await r.json().catch(() => null);
       if (!j) return { error: 'net', message: 'HTTP ' + r.status };
       return j.error ? { error: j.error, message: j.message || '' } : j;
@@ -2823,11 +2825,11 @@ app.whenReady().then(async () => {
   });
 
   // ---------------------------------------------------------------- updates
-  // Twice a day Soranix asks GitHub whether a newer release exists. If so, the page asks you
+  // Twice a day Sóng Nhạc asks GitHub whether a newer release exists. If so, the page asks you
   // first; only when you press Install is the new MSI downloaded, checked against the SHA-256
-  // fingerprint published with the release, and installed (Soranix closes, updates, restarts).
+  // fingerprint published with the release, and installed (Sóng Nhạc closes, updates, restarts).
   // (Not in a copy a Linux distribution packaged: a file named "package-manager" next to main.js
-  // says that its package manager brings the updates, so Soranix doesn't look for any.)
+  // says that its package manager brings the updates, so Sóng Nhạc doesn't look for any.)
   const MANAGED = fs.existsSync(path.join(ROOT, 'package-manager'));
   const UPD = { latest: null, busy: false };
   const say = m => { if (win && !win.isDestroyed()) win.webContents.send('update', m); };
@@ -2864,14 +2866,14 @@ app.whenReady().then(async () => {
     }
     UPD.busy = true;
     try {
-      const dir = path.join(app.getPath(PORTED ? 'userData' : 'temp'), 'Soranix-update');
+      const dir = path.join(app.getPath(PORTED ? 'userData' : 'temp'), 'songnhac-update');
       fs.mkdirSync(dir, { recursive: true });
       const file = path.join(dir, u.name.replace(/[^\w.-]/g, '_'));
       // the fingerprint published next to the MSI
       const expect = (u.sha || await ghText(u.sumUrl)).trim().split(/\s+/)[0].toLowerCase();
       if (!/^[0-9a-f]{64}$/.test(expect)) throw new Error('the release has no valid fingerprint');
       // download, hashing as it arrives
-      const r = await fetch(u.msiUrl, { headers: { 'User-Agent': 'Soranix-Updater' } });
+      const r = await fetch(u.msiUrl, { headers: { 'User-Agent': 'songnhac-Updater' } });
       if (!r.ok || !r.body) throw new Error('download failed (' + r.status + ')');
       const hash = require('crypto').createHash('sha256'), out = fs.createWriteStream(file);
       const total = +r.headers.get('content-length') || u.size || 0;
@@ -2891,7 +2893,7 @@ app.whenReady().then(async () => {
         app.relaunch({ execPath: APP_EXE, args: process.argv.slice(1).filter(a => a !== '--gpu-checked') });
         return quitApp();
       }
-      // after Soranix has closed: install quietly (progress bar only), then start the new version
+      // after Sóng Nhạc has closed: install quietly (progress bar only), then start the new version
       const exe = installedExe();
       const cmd = `ping -n 4 127.0.0.1 >nul & msiexec /i "${file}" /passive /norestart /l*v "${path.join(dir, 'install.log')}" & start "" "${exe}"`;
       spawn('cmd.exe', ['/d', '/s', '/c', `"${cmd}"`], { detached: true, stdio: 'ignore', windowsHide: true, windowsVerbatimArguments: true }).unref();
@@ -2903,7 +2905,7 @@ app.whenReady().then(async () => {
     }
   }
   if (app.isPackaged && !MANAGED) {
-    // 8 s after Soranix starts: asked every launch (even after "Later"), once the page is there
+    // 8 s after Sóng Nhạc starts: asked every launch (even after "Later"), once the page is there
     setTimeout(() => {
       if (!win || win.isDestroyed()) return;
       if (win.webContents.isLoading()) win.webContents.once('did-finish-load', () => setTimeout(() => checkForUpdate(false, true), 1500));

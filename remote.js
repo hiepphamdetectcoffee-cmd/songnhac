@@ -1,4 +1,4 @@
-/* Soranix: the commands a remote control gives the player (the car, with Android Auto; later the
+/* Sóng Nhạc: the commands a remote control gives the player (the car, with Android Auto; later the
    local API): the services, Recent, Favorites, playing a list or a station (switching service
    first when it's another one's, then playing it once that service is ready), the queue.
    command(name, value) answers with an object, or { error } with a reason: nothing pops up in

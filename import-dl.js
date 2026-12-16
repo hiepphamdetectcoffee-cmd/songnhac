@@ -1,4 +1,4 @@
-/* Soranix: Import playlist and Download songs. Loaded after app.js (uses its helpers).
+/* Sóng Nhạc: Import playlist and Download songs. Loaded after app.js (uses its helpers).
 
    Import playlist (My lists > Import...): a playlist file (CSV from TuneMyMusic, Exportify and the
    like) is read here, and each song is looked up on YouTube Music (its "Songs" search, through the
@@ -127,7 +127,7 @@ async function idlFind(want) {
   DB.set(key, { at: Date.now(), v });
   return v;
 }
-// a found song as a Soranix row (YouTube Music), for My lists and the playlist window
+// a found song as a Sóng Nhạc row (YouTube Music), for My lists and the playlist window
 const idlRow = m => ({ type: 'track', uri: 'ytm:' + m.videoId, id: m.videoId, url: '', name: m.title, artist: (m.artists || []).join(', '),
   artists: (m.artists || []).map(n => ({ id: '', name: n })), album: m.album || '', dur: m.dur || 0, img: m.img || '', imgLarge: m.imgLarge || '', mvt: m.type || '' });
 
@@ -316,7 +316,7 @@ async function downloadSongs(tracks, name = '') {
     `<label><input type="radio" name="idlfmt" value="mp3"> MP3 (plays everywhere)</label>` +
     `<label ${name ? '' : 'hidden'}><input type="checkbox" data-m3u> Make a .m3u8 playlist</label></div>` +
     // SoundCloud: the artist's own file, when they allow downloads (kept exactly as they uploaded it)
-    `<div class="idl-opts" ${anySc ? '' : 'hidden'}><label title="When the artist allows downloads on SoundCloud, their own file (often WAV, FLAC or a 320 kbps MP3) is saved exactly as they uploaded it, instead of SoundCloud's stream"><input type="checkbox" data-orig> SoundCloud: the artist's original file when they allow downloads (needs your SoundCloud sign-in in Soranix)</label></div>` +
+    `<div class="idl-opts" ${anySc ? '' : 'hidden'}><label title="When the artist allows downloads on SoundCloud, their own file (often WAV, FLAC or a 320 kbps MP3) is saved exactly as they uploaded it, instead of SoundCloud's stream"><input type="checkbox" data-orig> SoundCloud: the artist's original file when they allow downloads (needs your SoundCloud sign-in in Sóng Nhạc)</label></div>` +
     `<div class="idl-opts"><span>Cover:</span><label title="The album's cover, found on Spotify (for songs not from Spotify: one search each, kept for 30 days)"><input type="radio" name="idlcov" value="spotify"> Album cover from Spotify</label>` +
     `<label title="The video's thumbnail picture (its middle square); for SoundCloud songs, their SoundCloud artwork"><input type="radio" name="idlcov" value="youtube"> YouTube / SoundCloud picture</label></div>` +
     `<div class="dlg-note idl-tool"></div>` +
@@ -339,7 +339,7 @@ async function downloadSongs(tracks, name = '') {
     const need = [st.need.ytdlp > 0 && `yt-dlp (about ${st.need.ytdlp} MB)`, st.need.ffmpeg > 0 && `ffmpeg (about ${st.need.ffmpeg} MB)`].filter(Boolean);
     tool.textContent = st.need.ffmpeg < 0 ? 'ffmpeg is needed: install it with Homebrew (brew install ffmpeg), then open this window again.'
       : need.length ? `The first download gets ${need.join(' and ')} once, from their official GitHub releases, checked against their published fingerprints.`
-      : `yt-dlp ${st.ytdlp}, ffmpeg ${st.ffmpegOwn ? '(Soranix\'s copy)' : '(already on this computer)'}`;
+      : `yt-dlp ${st.ytdlp}, ffmpeg ${st.ffmpegOwn ? '(Sóng Nhạc\'s copy)' : '(already on this computer)'}`;
     upBtn.hidden = !st.ytdlp;
   };
   const STATE = { '': '', find: 'looking up...', cover: 'finding cover...', nf: 'not on YouTube Music', queued: 'waiting', waiting: 'waiting', downloading: '', tagging: 'tagging...', done: 'saved', exists: 'already there', error: 'failed', cancelled: 'cancelled' };
@@ -442,7 +442,7 @@ async function downloadSongs(tracks, name = '') {
       }
       // 4. the download itself (downloads.js); "already there" songs are skipped quickly
       go.forEach(it => { it.state = 'queued'; it.err = ''; it.pct = 0; }); render();
-      if (noSpotify) say("Spotify covers need Soranix's Spotify web session (Spotify sign-in): YouTube Music's pictures are used.");
+      if (noSpotify) say("Spotify covers need Sóng Nhạc's Spotify web session (Spotify sign-in): YouTube Music's pictures are used.");
       else if (notFound) say(`${notFound} not found on Spotify: YouTube Music's picture is used for ${notFound === 1 ? 'it' : 'those'}.`);
       const r = await window.desktop.dl('start', { name, items: go.map(it => ({ id: it.id, sc: it.sc, nd: it.nd, title: it.title, artist: it.artist, album: it.album, dur: it.dur, n: it.i + 1,
         cover: it.cover || idlCover(it.t), genre: it.genre, year: it.year, orig: !!it.t.scOriginal })),
@@ -479,14 +479,14 @@ async function downloadView() {
     }
     const rows = v.rows.filter(r => r?.type === 'track');
     if (!rows.length) return showMsg('NO SONGS IN THIS LIST', 1500);
-    downloadSongs(rows, v.title || 'Soranix');
+    downloadSongs(rows, v.title || 'Sóng Nhạc');
   } finally { if (btn) btn.disabled = false; }
 }
 
 /* ------------------------------------------------------------------ Download a SoundCloud link
    My lists > SoundCloud link...: paste a song, playlist, album, someone's page (all their tracks),
    their popular tracks or their likes (also secret links and on.soundcloud.com short links). The
-   songs are read through Soranix's SoundCloud connection (works in every mode, no sign-in
+   songs are read through Sóng Nhạc's SoundCloud connection (works in every mode, no sign-in
    needed), then the usual Download window opens with them all ticked. */
 async function downloadScLink(url) {
   if (!window.desktop?.dl || !window.desktop?.scapi) return showMsg('DOWNLOADING NEEDS THE DESKTOP APP', 2000);

@@ -273,7 +273,7 @@ function lfRenderTree() {
     ['lf:artists', 'Artists'],
     ['grp', 'Folders' + (LF_STATE.folders.length ? ` (${LF_STATE.folders.length})` : '')],
     ...folderNodes,
-    ...(!dlAdded ? [['grp', 'Shortcuts'], ['lf:add-dl', '+ Add Soranix downloads']] : []),
+    ...(!dlAdded ? [['grp', 'Shortcuts'], ['lf:add-dl', '+ Add Sóng Nhạc downloads']] : []),
   ];
   $('#tree').innerHTML = nodes.map(([id, label, lvl]) => id === 'grp'
     ? `<div class="node grp">${esc(label)}</div>`
@@ -343,7 +343,7 @@ function lfOpenNode(id, push = true) {
       node: id, kind: 'track', title: 'All songs',
       sub: `${LF_STATE.tracks.length} local songs`,
       rows: lfSortRows(LF_STATE.tracks),
-      empty: 'No local music yet. Click "+ Add folder..." or "+ Open file(s)...", or drop audio files onto Soranix.',
+      empty: 'No local music yet. Click "+ Add folder..." or "+ Open file(s)...", or drop audio files onto Sóng Nhạc.',
     }, push);
   }
   if (id === 'lf:albums') {
@@ -414,7 +414,7 @@ async function lfAddDownloads() {
   const res = await window.desktop.lf('add-dl-folder').catch(() => null);
   if (!res) return;
   lfApplyList(res);
-  showMsg('ADDED SORANIX DOWNLOADS FOLDER', 2000);
+  showMsg('ADDED SÓNG NHẠC DOWNLOADS FOLDER', 2000);
   if (locOn()) { lfRenderTree(); lfOpenNode('lf:all', false); }
 }
 
@@ -431,7 +431,7 @@ async function lfOpenFiles(addToPlaylistOnly = false) {
     return;
   }
   if (locOn()) return playList(added, 0);
-  // In another mode: add to Soranix playlist window (mixed playlists!)
+  // In another mode: add to Sóng Nhạc playlist window (mixed playlists!)
   S.pl.push(...added); savePL(); renderPL(); showWin('pl', true);
   showMsg(`ADDED ${added.length} LOCAL SONG${added.length === 1 ? '' : 'S'} (SWITCH TO LOCAL TO PLAY)`, 2800);
 }
@@ -499,7 +499,7 @@ function setupLocalMusic() {
       ['Remove folder from My music', () => lfRemoveFolder(dir)],
     ]);
   });
-  // Drop audio files or folders onto Soranix
+  // Drop audio files or folders onto Sóng Nhạc
   addEventListener('dragover', e => {
     if (e.dataTransfer?.types?.includes('Files')) e.preventDefault();
   }, true);

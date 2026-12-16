@@ -69,7 +69,7 @@ module.exports = async call => {
   await sleep(3000);
   await check('copied music links are noticed', 'return window.__link || null', g => g?.type === 'copied' && g.text === link);
 
-  await check('spotify: links can open in Soranix', 'return window.desktop.spotifyLinks(true)', g => g?.on === true);
+  await check('spotify: links can open in Sóng Nhạc', 'return window.desktop.spotifyLinks(true)', g => g?.on === true);
   if (LINUX) {
     await js('window.__link = null');
     try { execFileSync('xdg-open', ['spotify:track:4uLU6hMCjMI75M1A2tKUQC'], { timeout: 8000, stdio: 'ignore' }); } catch (e) { console.log('xdg-open:', e.message); }

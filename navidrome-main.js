@@ -1,17 +1,17 @@
-/* Soranix: Navidrome (and other Subsonic / OpenSubsonic servers), the background part.
+/* Sóng Nhạc: Navidrome (and other Subsonic / OpenSubsonic servers), the background part.
    Your own music server, asked through its Subsonic API (https://www.subsonic.org/pages/api.jsp,
    https://opensubsonic.netlify.app). Answers come back in the same shapes as from SoundCloud
    (see SC_FN in main.js), so the player treats every web service alike.
    Login: the Subsonic token way. Your password is used once, to make the token
    (md5(password + salt)); only the server address, user name, salt and token are kept, in
-   navidrome.json in Soranix's settings folder (encrypted with the system keyring where there is
+   navidrome.json in Sóng Nhạc's settings folder (encrypted with the system keyring where there is
    one). The password itself is never saved. */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { safeStorage } = require('electron');
 
-const API_VERSION = '1.16.1', CLIENT = 'Soranix';
+const API_VERSION = '1.16.1', CLIENT = 'Sóng Nhạc';
 let fileFor = async () => { throw new Error('Navidrome is not connected'); };   // (set by register)
 
 function register(ipcMain, app) {
@@ -74,7 +74,7 @@ function register(ipcMain, app) {
     return j;
   }
 
-  // ---- what Soranix gets: the same shapes as from SoundCloud / YouTube Music
+  // ---- what Sóng Nhạc gets: the same shapes as from SoundCloud / YouTube Music
   const cover = (l, id, size) => (id ? link(l, 'getCoverArt', { id, size }) : '');
   const year = y => (y ? String(y) : '');
   const songCount = n => (n === 1 ? '1 song' : `${n || 0} songs`);

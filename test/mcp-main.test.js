@@ -60,7 +60,7 @@ test('2026-07-28: server/discover says who we are, with no handshake', async t =
   assert.equal(res.resultType, 'complete');
   assert.ok(res.supportedVersions.includes(NOW) && res.supportedVersions.includes('2025-11-25'));
   assert.deepEqual(res.capabilities, { tools: {} });
-  assert.deepEqual(res._meta[META + 'serverInfo'], { name: 'soranix', title: 'Soranix', version: '1.2.3' });
+  assert.deepEqual(res._meta[META + 'serverInfo'], { name: 'songnhac', title: 'Sóng Nhạc', version: '1.2.3' });
   assert.equal(typeof res.ttlMs, 'number'); assert.equal(res.cacheScope, 'private');
 });
 
@@ -96,7 +96,7 @@ test('older clients: initialize, then the same tools without a session', async t
   const init = await legacy(srv, 0, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'old', version: '1' } }, null);
   assert.equal(init.status, 200);
   assert.equal(init.body.result.protocolVersion, '2025-06-18', 'its own version, when we speak it');
-  assert.deepEqual(init.body.result.serverInfo, { name: 'soranix', title: 'Soranix', version: '1.2.3' });
+  assert.deepEqual(init.body.result.serverInfo, { name: 'songnhac', title: 'Sóng Nhạc', version: '1.2.3' });
   assert.deepEqual(init.body.result.capabilities, { tools: {} });
   assert.equal(init.headers['mcp-session-id'], undefined);
   const older = await legacy(srv, 0, 'initialize', { protocolVersion: '2024-11-05' }, null);
@@ -187,10 +187,10 @@ test('not JSON-RPC, or a method we don\'t have', async t => {
 
 test('the setups: valid JSON and TOML, the address and the token where each agent reads them', () => {
   const url = 'http://127.0.0.1:8889/mcp';
-  const json = JSON.parse('{' + setup('json', url, TOKEN) + '}').soranix;
+  const json = JSON.parse('{' + setup('json', url, TOKEN) + '}').songnhac;
   assert.deepEqual(json, { type: 'http', url, headers: { Authorization: 'Bearer ' + TOKEN } });
-  assert.equal(setup('codex', url, TOKEN), `[mcp_servers.soranix]\nurl = "${url}"\nhttp_headers = { "Authorization" = "Bearer ${TOKEN}" }\n`);
-  assert.match(setup('copilot', url, TOKEN), /^copilot mcp add --transport http --header "Authorization: Bearer a{64}" soranix http:\/\/127\.0\.0\.1:8889\/mcp$/);
-  assert.match(setup('gemini', url, TOKEN), /^gemini mcp add --scope user --transport http --header "Authorization: Bearer a{64}" soranix http/);
+  assert.equal(setup('codex', url, TOKEN), `[mcp_servers.songnhac]\nurl = "${url}"\nhttp_headers = { "Authorization" = "Bearer ${TOKEN}" }\n`);
+  assert.match(setup('copilot', url, TOKEN), /^copilot mcp add --transport http --header "Authorization: Bearer a{64}" songnhac http:\/\/127\.0\.0\.1:8889\/mcp$/);
+  assert.match(setup('gemini', url, TOKEN), /^gemini mcp add --scope user --transport http --header "Authorization: Bearer a{64}" songnhac http/);
   assert.equal(setup('claude', url, ''), '', 'no token: nothing');
 });

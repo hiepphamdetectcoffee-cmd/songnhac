@@ -1,4 +1,4 @@
-/* Soranix: Pandora, the background part.
+/* Sóng Nhạc: Pandora, the background part.
    Pandora's own JSON API (the one its Android app uses; documented by the open-source players
    that talk to it, such as pianobar, pydora and Pithos). Pandora is radio: you play stations,
    not songs you pick, and it only works from the USA.
@@ -6,8 +6,8 @@
    Android app ("partner"), then as you; every request after the first is Blowfish-encrypted
    (ECB, hex) and carries Pandora's clock (syncTime).
    Login: Pandora's tokens run out after a few hours, so your e-mail and password are kept, in
-   pandora.json in Soranix's settings folder, only encrypted with the system keyring. Where there
-   is no keyring (some Linux desktops) nothing is kept: you sign in again each time Soranix starts.
+   pandora.json in Sóng Nhạc's settings folder, only encrypted with the system keyring. Where there
+   is no keyring (some Linux desktops) nothing is kept: you sign in again each time Sóng Nhạc starts.
    Answers come back in the same shapes as Navidrome's and SoundCloud's, so the player treats
    every service alike. */
 const fs = require('fs');
@@ -123,7 +123,7 @@ function register(ipcMain, app, { onStream = () => {} } = {}) {
     }
   }
 
-  // ---- what Soranix gets: the same shapes as from Navidrome / SoundCloud
+  // ---- what Sóng Nhạc gets: the same shapes as from Navidrome / SoundCloud
   function station(st) {
     return { id: String(st.stationToken), name: st.stationName || '', sub: st.isQuickMix ? 'Shuffle • all your stations' : 'Station',
       img: st.artUrl || '', own: false, quickMix: !!st.isQuickMix };

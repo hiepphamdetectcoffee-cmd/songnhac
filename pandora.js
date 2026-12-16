@@ -1,5 +1,5 @@
-/* Soranix: Pandora as one more service, in blue. Pandora is radio: you play stations (yours,
-   one started from a search, or a genre), and Pandora picks the songs, a few at a time. Soranix
+/* Sóng Nhạc: Pandora as one more service, in blue. Pandora is radio: you play stations (yours,
+   one started from a search, or a genre), and Pandora picks the songs, a few at a time. Sóng Nhạc
    asks for more as the list runs low, so a station plays on and on. Songs play in SoundCloud's
    audio element (like Navidrome), so the equalizer, visualizer and MilkDrop hear them;
    pandora-main.js asks Pandora for everything else. Pandora only works from the USA.
@@ -59,7 +59,7 @@ const PD_LOCAL = {
   },
   async cue() { return true; },
 };
-/* Your stations' order in the library: recently played first (Soranix keeps when each one last
+/* Your stations' order in the library: recently played first (Sóng Nhạc keeps when each one last
    played: Pandora's list doesn't say), A to Z, or Pandora's own. Shuffle stays on top (Liked). */
 function pdSorted(list, how, playedAt) {
   if (how === 'az') return list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), undefined, { sensitivity: 'base', numeric: true }));

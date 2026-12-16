@@ -48,7 +48,7 @@ test('a list without a cover of its own: its songs\' covers, else the service\'s
   assert.equal(sxColor('spotify'), '#1DB954'); assert.equal(sxColor('zz'), '#33FF33');
 });
 
-test('the service\'s logo: Soranix\'s badge in its colour (drawn once), Spotify\'s as it is', async () => {
+test('the service\'s logo: Sóng Nhạc\'s badge in its colour (drawn once), Spotify\'s as it is', async () => {
   const drawn = [];
   const sxLogo = take(/^const sxLogo = .*;$/m, 'sxLogo', { WEB: { pd: {} }, redLogoUrl: (use, svc) => { drawn.push(svc); use('drawn-' + svc); } });
   assert.equal(await sxLogo('pd'), 'drawn-pd');

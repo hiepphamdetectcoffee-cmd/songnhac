@@ -67,7 +67,7 @@ async function setApi(fn) {
   showMsg(APIS.on ? 'LOCAL API ON' : 'LOCAL API OFF', 2000);
 }
 const apiItems = () => [
-  { label: 'On: programs on this computer that have the token can control Soranix', check: APIS.on, fn: () => setApi('on') },
+  { label: 'On: programs on this computer that have the token can control Sóng Nhạc', check: APIS.on, fn: () => setApi('on') },
   { label: 'Off', check: !APIS.on, fn: () => setApi('off') },
   '-',
   { label: 'Copy the address', disabled: !APIS.running, fn: () => copyText(APIS.url, 'ADDRESS') },

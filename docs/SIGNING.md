@@ -1,6 +1,6 @@
-# Signing Soranix for Spotify playback (castLabs VMP)
+# Signing Sóng Nhạc for Spotify playback (castLabs VMP)
 
-Spotify's songs are protected with Google's **Widevine** DRM. Soranix uses the
+Spotify's songs are protected with Google's **Widevine** DRM. Sóng Nhạc uses the
 [castLabs build of Electron](https://github.com/castlabs/electron-releases), which includes Widevine,
 but Widevine only plays in an app that carries a **VMP signature** (Verified Media Path). castLabs
 signs apps for free through its **EVS** service (Electron VMP Signing).
@@ -40,7 +40,7 @@ EVS -m castlabs_evs.account signup
 ```
 
 It asks for an account name, a password, your e-mail, first and last name, and an organization
-(anything is fine, for example `Soranix`). castLabs then e-mails you a confirmation code:
+(anything is fine, for example `Sóng Nhạc`). castLabs then e-mails you a confirmation code:
 
 ```bash
 EVS -m castlabs_evs.account confirm-signup
@@ -64,7 +64,7 @@ sign without asking again. When the login runs out, signing asks for the passwor
 
 ```powershell
 npm install
-node build.js     # builds release\Soranix\Soranix.exe and signs it as its last step
+node build.js     # builds release\songnhac\songnhac.exe and signs it as its last step
 ```
 
 `build.js` signs without asking questions, so log in first (step 3). The signature must come last:
@@ -81,7 +81,7 @@ VMP_SIGN=1 PYTHON=~/.evs/bin/python npx electron-builder@26.18.0 --mac --publish
 Run it in a Terminal window: if the saved login has run out, the tool asks for your password.
 `scripts/vmp-sign.js` signs each app before the Mac code signature that electron-builder adds right
 after it (that order matters). The build log shows `Signature request successful` for each app, and
-the files land in `dist/` (`Soranix-<version>-x64.dmg` for Intel Macs, `-arm64.dmg` for Apple
+the files land in `dist/` (`songnhac-<version>-x64.dmg` for Intel Macs, `-arm64.dmg` for Apple
 Silicon).
 
 Without `VMP_SIGN=1` (and without `EVS_ACCOUNT_NAME`), the build skips signing and says
@@ -101,17 +101,17 @@ with the secrets and signs without asking questions.
 
 ```bash
 EVS -m castlabs_evs.vmp verify-pkg dist/mac            # Mac (Intel); dist/mac-arm64 for Apple Silicon
-EVS -m castlabs_evs.vmp verify-pkg release\Soranix     # Windows
+EVS -m castlabs_evs.vmp verify-pkg release\songnhac     # Windows
 ```
 
 A good result says `Signature is valid: streaming, <n> days left`. On a Mac, also check the code
-signature with `codesign --verify --deep dist/mac/Soranix.app`.
+signature with `codesign --verify --deep dist/mac/songnhac.app`.
 
 ## Notes
 
 - A signature lasts a few years (the tool shows how many days are left). Sign again before it runs
   out, or just whenever you build a release.
-- Apple's own signing is separate. Soranix's Mac builds use an ad-hoc signature (no Apple Developer
-  ID), so people who download them run `xattr -cr /Applications/Soranix.app` once. A build you made
+- Apple's own signing is separate. Sóng Nhạc's Mac builds use an ad-hoc signature (no Apple Developer
+  ID), so people who download them run `xattr -cr /Applications/songnhac.app` once. A build you made
   on your own Mac doesn't need that.
 - More about EVS: <https://github.com/castlabs/electron-releases/wiki/EVS>.

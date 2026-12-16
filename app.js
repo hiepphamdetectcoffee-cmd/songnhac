@@ -1,5 +1,5 @@
 'use strict';
-/* Soranix — a classic-style desktop player for your Spotify account.
+/* Sóng Nhạc — a classic-style desktop player for your Spotify account.
    Auth: Authorization Code + PKCE (no server secret). Audio: Spotify Web Playback SDK. */
 
 if (location.hostname === 'localhost') location.replace(location.href.replace('//localhost', '//127.0.0.1'));
@@ -75,7 +75,7 @@ async function login() {
     code_challenge_method: 'S256', code_challenge: challenge, state,
   });
   // desktop app: Spotify's login opens in a small pop-up window; when you're done it closes and
-  // Soranix finishes connecting. In a browser the page itself goes to Spotify and comes back.
+  // Sóng Nhạc finishes connecting. In a browser the page itself goes to Spotify and comes back.
   if (window.desktop?.openLogin) { showMsg('LOG IN TO SPOTIFY IN THE POP-UP WINDOW', 4000); window.desktop.openLogin(url); }
   else location.href = url;
 }
@@ -127,7 +127,7 @@ const REQ = { active: 0, last: 0, pauseUntil: 0, keyPause: LS.get('reqPause', {}
    (Spotify's quotas are per kind, so one pause covers every artist) */
 const reqKey = path => String(path).replace(API, '').split('?')[0].replace(/\/[0-9A-Za-z]{22}(?=\/|$)/g, '/x');
 /* Safe limits: Spotify blocks some kinds of request for an hour or more once an app asks too
-   often. Soranix counts those kinds and, past a safe number per half hour, uses another way
+   often. Sóng Nhạc counts those kinds and, past a safe number per half hour, uses another way
    (Search) before Spotify ever has to block. The counts survive restarts. */
 const BUDGET = { '/artists/x/albums': 20, '/artists/x': 30, '/me/playlists': 6, '/playlists/x/items': 60 };
 REQ.hist = LS.get('reqHist', {});
@@ -257,9 +257,9 @@ function loadSDK() {
 }
 function initPlayer() {
   if (S.player) return;
-  const p = new Spotify.Player({ name: 'Soranix', getOAuthToken: cb => getToken().then(cb).catch(() => {}), volume: S.vol / 100 });
+  const p = new Spotify.Player({ name: 'Sóng Nhạc', getOAuthToken: cb => getToken().then(cb).catch(() => {}), volume: S.vol / 100 });
   S.player = p;
-  p.addListener('ready', ({ device_id }) => { S.deviceId = device_id; showMsg('SORANIX READY - PRESS PLAY', 2500); switchDone('Spotify'); mixResume(); if (typeof remoteResume === 'function') remoteResume(); });
+  p.addListener('ready', ({ device_id }) => { S.deviceId = device_id; showMsg('SÓNG NHẠC READY - PRESS PLAY', 2500); switchDone('Spotify'); mixResume(); if (typeof remoteResume === 'function') remoteResume(); });
   p.addListener('not_ready', () => { S.deviceId = null; showMsg('PLAYER WENT OFFLINE', 2500); });
   p.addListener('initialization_error', ({ message }) => playerError('This browser cannot play Spotify audio (' + message + '). Use Chrome, Edge or Firefox.'));
   p.addListener('authentication_error', ({ message }) => playerError('Spotify rejected the login: ' + message));
@@ -343,7 +343,7 @@ function playIndex(i) {
   const t = S.now[i]; if (!t) return;
   if (typeof spfOn === 'function' && spfOn()) return spfPlayIndex(i);
   if (typeof locOn === 'function' && locOn()) return lfPlayIndex(i);
-  // a mixed playlist: a song from the other service is played there (Soranix switches over)
+  // a mixed playlist: a song from the other service is played there (Sóng Nhạc switches over)
   if (svcOfRow(t) !== curRow()) return mixHandoff(i);
   if (YT.on) return ytPlayIndex(i);
   S.plCur = i;
@@ -512,7 +512,7 @@ function setVol(v, quiet, fromRemote) {
    a few times a second and move the slider to match. */
 setInterval(() => {
   // only while a song is loaded on this player: before that, the player reports 0 and that
-  // would wrongly mute Soranix
+  // would wrongly mute Sóng Nhạc
   if (!S.player || !S.deviceId || !S.track || Date.now() - (S.volSetAt || 0) < 1000) return;
   S.player.getVolume().then(v => {
     if (typeof v !== 'number' || Date.now() - (S.volSetAt || 0) < 1000) return;
@@ -522,16 +522,16 @@ setInterval(() => {
 }, 300);
 function setBal(b) {
   LS.set('bal', b);
-  window.desktop?.setBalance?.(b); // pans Soranix's sound in Windows
+  window.desktop?.setBalance?.(b); // pans Sóng Nhạc's sound in Windows
   placeH($('#bal'), (b + 100) / 200);
   $('#bal').style.setProperty('--h', Math.round(120 - Math.abs(b) * 1.2));
   skinSliders();
 }
-/* a text of Soranix's own in the language picked in Settings (i18n.js) */
+/* a text of Sóng Nhạc's own in the language picked in Settings (i18n.js) */
 const tr = s => window.I18n?.t(s) || s;
 const byOwner = o => `${tr('by')} ${o || tr('someone else')}`;
 // (the scrolling line is kept ready-made: made again when the language changes)
-document.addEventListener('soranix-language-change', () => {
+document.addEventListener('songnhac-language-change', () => {
   renderStatus(); setupPixelText(); renderUpNext(); renderQueue();
   setPx($('#vz-name'), tr(VZ_STYLES[VZ.style][1].toUpperCase()));
 });
@@ -553,7 +553,7 @@ function renderStatus() {
     const idx = S.now.findIndex(x => x.uri === S.track.uri || x.id === S.track.id);
     S.marqBase = `${idx >= 0 ? idx + 1 + '. ' : ''}${S.track.artists.map(a => a.name).join(', ')} - ${S.track.name} (${fmtLen(S.dur, S.track.uri)})`;
   } else {
-    S.marqBase = tr(YT.on ? `SORANIX - ${W().up} - PRESS EJECT TO PICK SOMETHING` : S.me ? 'SORANIX - PRESS EJECT OR PL TO PICK SOMETHING' : 'SORANIX - CONNECT YOUR SPOTIFY ACCOUNT IN THE LIBRARY WINDOW');
+    S.marqBase = tr(YT.on ? `SÓNG NHẠC - ${W().up} - PRESS EJECT TO PICK SOMETHING` : S.me ? 'SÓNG NHẠC - PRESS EJECT OR PL TO PICK SOMETHING' : 'SÓNG NHẠC - CONNECT YOUR SPOTIFY ACCOUNT IN THE LIBRARY WINDOW');
   }
 }
 
@@ -590,7 +590,7 @@ const vis = { bars: new Array(19).fill(0), peaks: new Array(19).fill(0), phase: 
 let visIdle = false;
 // The player's analyser in the skin's own colours when it has them (viscolor.txt, 24 colours as
 // in Winamp: 0 the background, 1 its dots, 2-17 the bars from the top row down, 18-22 the
-// oscilloscope, brightest in the middle, 23 the peaks); otherwise Soranix's green / yellow / red
+// oscilloscope, brightest in the middle, 23 the peaks); otherwise Sóng Nhạc's green / yellow / red
 const visSkin = () => (SKIN.on && SKIN.vis?.length >= 24 ? SKIN.vis : null);
 const OSC_ROW = [3, 3, 2, 2, 1, 1, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4];
 function visBg(c, W, H) {
@@ -661,13 +661,13 @@ function drawMarquee(now) {
   if (now - S.marqT > 140) { S.marqT = now; S.marqX = (S.marqX + 2) % half; span.style.transform = `translateX(${-S.marqX}px)`; }
 }
 let lastFrame = 0;
-/* nobody can see Soranix (minimized, in the tray): nothing is drawn. The desktop app says so
+/* nobody can see Sóng Nhạc (minimized, in the tray): nothing is drawn. The desktop app says so
    (the browser doesn't: background throttling is off so playback keeps going). */
 S.layerHidden = false;
 const unseen = () => document.visibilityState === 'hidden' || S.layerHidden;
 window.desktop?.onLayerShown?.(v => { S.layerHidden = !v; if (v) { lastTimeKey = ''; visIdle = false; VZ.idle = false; } });
 /* While nothing moves (paused or stopped, the visualizer settled, no Visualizer window), and
-   while nobody can see Soranix, the next look comes from a light timer instead of every screen
+   while nobody can see Sóng Nhạc, the next look comes from a light timer instead of every screen
    refresh, so Chromium's drawing (and the graphics process) can rest. Playing is unchanged. */
 const frameCalm = () => unseen() || (!(S.track && !S.paused && !S.stopped) && visIdle && !isShown('vz') && !S.seeking);
 function frame(now) {
@@ -763,7 +763,7 @@ function plAdd(tracks, replace) {
 /* ------------------------------------------------------------------ mixed playlists
    Your own lists, kept on this PC, that can hold Spotify and YouTube Music songs together. Each
    song shows in its service's colour (Spotify green, YouTube Music red). Only one service runs
-   at a time: when the next song is from the other one, Soranix switches over (about a second)
+   at a time: when the next song is from the other one, Sóng Nhạc switches over (about a second)
    and goes on playing there. Opening or editing a list costs no requests. */
 const MIX = { lists: LS.get('mixLists', []), handing: false };
 // (svcOfRow, the service of a row, is in ytm.js)
@@ -1108,12 +1108,12 @@ async function onConnected() {
   const cachedAt = LS.get('playlistsCacheAt', 0);
   try { if (!S.playlists.length || Date.now() - cachedAt > PL_REFRESH) await syncPlaylists(true); }
   catch (e) {
-    libStatus('Spotify is busy, showing your saved playlist list. Soranix will try again later.');
+    libStatus('Spotify is busy, showing your saved playlist list. Sóng Nhạc will try again later.');
   }
   renderTree();
   if (!L.node) openNode('discover');   // opens with Discover new music (its kept mix: no requests)
   // keep the playlist list in step with Spotify: changes made in the Spotify app (or on a
-  // phone) show up within half a minute, or as soon as you come back to Soranix
+  // phone) show up within half a minute, or as soon as you come back to Sóng Nhạc
   // refresh the playlist list every 30 minutes (or press the refresh button in the library)
   // (skipped while you're away: nothing playing and no clicks or keys for 20 minutes;
   //  it catches up as soon as you're back)
@@ -1153,7 +1153,7 @@ function syncPlaylists(first = false, full = false) {
     LS.set('playlistsCacheAt', Date.now());
     if (first || sig(fresh) !== sig(S.playlists)) {
       const old = new Map(S.playlists.map(p => [p.id, p]));
-      // keep details only Soranix knows (like an edited description) for playlists that still exist
+      // keep details only Sóng Nhạc knows (like an edited description) for playlists that still exist
       S.playlists = fresh.map(p => (old.has(p.id) ? Object.assign(old.get(p.id), p) : p));
       savePlaylistList();
       renderTree();
@@ -1210,7 +1210,7 @@ function thTogglesWire() {
     const r = await winDialog({ title: 'SPOTIFY', ok: 'Switch',
       message: free ? 'Switch to Spotify Free? No Premium needed: the sound comes from YouTube Music.'
                     : 'Switch to Spotify Premium? It plays through your Spotify Client ID.',
-      note: 'Soranix restarts its player, and you may need to sign in again.' });
+      note: 'Sóng Nhạc restarts its player, and you may need to sign in again.' });
     if (r) setSpotifyFreeMode(free);
   };
 }
@@ -1245,10 +1245,10 @@ const mapShow = s => s && { type: 'show', uri: s.uri, id: s.id, name: s.name, ow
 const mapEpisode = (e, show) => e && e.uri ? { type: 'track', uri: e.uri, id: e.id, name: e.name, artist: show?.name || e.show?.name || '', album: e.release_date || '', dur: e.duration_ms, episode: true } : null;
 async function createPlaylist() {
   if (!S.me) return;
-  const name = await winPrompt('Name for the new playlist:', 'My Soranix playlist', { title: 'CREATE PLAYLIST', ok: 'Create' });
+  const name = await winPrompt('Name for the new playlist:', 'My Sóng Nhạc playlist', { title: 'CREATE PLAYLIST', ok: 'Create' });
   if (!name) return;
   act('Create playlist', async () => {
-    const p = mapPlaylist(await api('/me/playlists', { method: 'POST', body: { name, public: false, description: 'Made with Soranix' } }));
+    const p = mapPlaylist(await api('/me/playlists', { method: 'POST', body: { name, public: false, description: 'Made with Sóng Nhạc' } }));
     S.playlists.unshift(p); renderTree(); openPlaylist(p); showMsg('CREATED ' + name.toUpperCase(), 2000); setTimeout(() => syncPlaylists().catch(() => {}), 3000);
   });
 }
@@ -1256,7 +1256,7 @@ function filteredNodes() {
   const f = LIBX.filter;
   const list = (key, items, prefix) => {
     const e = LIBX.err[key];
-    if (e) return [[e.status === 403 ? 'reconnect' : 'retry:' + key, e.status === 403 ? 'Click to give Soranix permission' : 'Could not load (click to retry)']];
+    if (e) return [[e.status === 403 ? 'reconnect' : 'retry:' + key, e.status === 403 ? 'Click to give Sóng Nhạc permission' : 'Could not load (click to retry)']];
     if (items == null) return [['none', 'Loading...']];
     if (!items.length) return [['none', 'Nothing saved yet']];
     return items.map(x => [prefix + x.id, x.name, 0]);
@@ -1389,8 +1389,8 @@ async function loadPaged(v, url, map, pick = j => j) {
   if (L.view === view) renderView();
 }
 /* Liked Songs: shown from the saved copy when it's under 30 minutes old (the whole list, or its
-   first page), so opening it, also right after Soranix (re)starts, costs no request. Liking or
-   unliking a song in Soranix updates the whole copy and drops the first-page one. */
+   first page), so opening it, also right after Sóng Nhạc (re)starts, costs no request. Liking or
+   unliking a song in Sóng Nhạc updates the whole copy and drops the first-page one. */
 /* Settings > Song covers in the library lists: on by default (they cost no requests) */
 const rowArt = () => LS.get('rowArt', true);
 function setRowArt(on) {
@@ -1427,7 +1427,7 @@ async function openNode(id) {
   if (id.startsWith('mix:')) { L.node = id; renderTree(); return mixOpen(id.slice(4)); }
   if (typeof locOn === 'function' && locOn()) return lfOpenNode(id);
   if (YT.on) return ytOpenNode(id);
-  if (id === 'logout') { if (await winConfirm('Log out of Spotify in Soranix?', { title: 'LOG OUT', ok: 'Log out' })) logout('Logged out.'); return; }
+  if (id === 'logout') { if (await winConfirm('Log out of Spotify in Sóng Nhạc?', { title: 'LOG OUT', ok: 'Log out' })) logout('Logged out.'); return; }
   L.node = id; renderTree();
   if (id === 'search') {
     $('#q').focus();
@@ -1952,7 +1952,7 @@ function reportPlayer(dragging = false) {
   const R = Math.max(...rs.map(r => r.right)), B = Math.max(...rs.map(r => r.bottom));
   window.desktop.playerRect({ x: L, y: T, w: R - L, h: B - T, dragging });
 }
-/* Desktop app: tell the shell which parts of the screen Soranix actually covers (its visible
+/* Desktop app: tell the shell which parts of the screen Sóng Nhạc actually covers (its visible
    windows, open menus and pop-ups), so the see-through layer is shaped like the windows and
    screenshot tools / window pickers see what's behind everywhere else. */
 let lastShape = '';
@@ -2198,7 +2198,7 @@ function menuKey(e) {
 }
 
 /* ------------------------------------------------------------------ song actions (right-click) */
-const NEED_SCOPE = 'Soranix needs one more permission from Spotify for this. Reconnect now? (You will come right back.)';
+const NEED_SCOPE = 'Sóng Nhạc needs one more permission from Spotify for this. Reconnect now? (You will come right back.)';
 async function act(label, fn) {
   try { await fn(); }
   catch (e) {
@@ -2214,7 +2214,7 @@ function addToQueue(tracks) {
   return act('Add to queue', async () => {
     if (!ready()) return;
     for (const t of tracks) {
-      // YouTube Music / Spotify Free: Soranix plays the queue itself, Spotify isn't asked
+      // YouTube Music / Spotify Free: Sóng Nhạc plays the queue itself, Spotify isn't asked
       if (!YT.on && !(typeof spfOn === 'function' && spfOn())) await api(`/me/player/queue?uri=${encodeURIComponent(t.uri)}&device_id=${S.deviceId}`, { method: 'POST' });
       QU.items.push({ type: 'track', uri: t.uri, id: t.id, name: t.name, artist: t.artist, album: t.album, albumId: t.albumId, artists: t.artists, dur: t.dur, img: t.img || t.imgMid, imgLarge: t.imgLarge, mvt: t.mvt, added: Date.now() });
     }
@@ -2233,10 +2233,10 @@ function addToPlaylist(tracks, p) {
 }
 async function newPlaylistWith(tracks) {
   const name = await winPrompt(`Name for the new playlist (${songs(tracks.length)} will be added):`,
-    tracks.length === 1 ? tracks[0].name + ' mix' : 'Soranix mix', { title: 'CREATE PLAYLIST', ok: 'Create' });
+    tracks.length === 1 ? tracks[0].name + ' mix' : 'Sóng Nhạc mix', { title: 'CREATE PLAYLIST', ok: 'Create' });
   if (!name) return;
   return act('New playlist', async () => {
-    const p = mapPlaylist(await api('/me/playlists', { method: 'POST', body: { name, public: false, description: 'Made with Soranix' } }));
+    const p = mapPlaylist(await api('/me/playlists', { method: 'POST', body: { name, public: false, description: 'Made with Sóng Nhạc' } }));
     S.playlists.unshift(p); savePlaylistList(); renderTree();
     await addToPlaylist(tracks, p);
   });
@@ -2355,7 +2355,7 @@ async function songMenu(e, tracks, src) {
       playList(tracks, 0);
     } },
     { label: 'Add to queue', key: 'Q', fn: () => addToQueue(tracks) },
-    src.from !== 'pl' && { label: 'Add to Soranix playlist', key: 'E', fn: () => { const n = plAdd(tracks, false); showMsg(`ADDED ${songs(n).toUpperCase()} TO PLAYLIST`); } },
+    src.from !== 'pl' && { label: 'Add to Sóng Nhạc playlist', key: 'E', fn: () => { const n = plAdd(tracks, false); showMsg(`ADDED ${songs(n).toUpperCase()} TO PLAYLIST`); } },
     { label: 'Add to My playlists', key: 'M', sub: () => mixMenu(tracks) },
     // (a radio station: kept as one; the song playing: the list or station it's playing from)
     one && sxItemOf(one) ? { label: 'Add station to Favorites', fn: () => sxFavorite(sxItemOf(one)) }
@@ -2370,7 +2370,7 @@ async function songMenu(e, tracks, src) {
       ...mine.map(p => ({ label: p.name, fn: () => addToPlaylist(tracks, p) })),
     ] },
     ownPl && { label: 'Remove from this playlist', key: 'Del', fn: () => removeFromSpotifyPlaylist(tracks, ownPl) },
-    src.from === 'pl' && { label: 'Remove from Soranix playlist', key: 'Del', fn: plRemove },
+    src.from === 'pl' && { label: 'Remove from Sóng Nhạc playlist', key: 'Del', fn: plRemove },
     likeItem,
     // YouTube Music / SoundCloud: their own Liked music / Likes and your playlists there
     ...(YT.on ? webSongMenuItems(tracks, src) : []),
@@ -2406,7 +2406,7 @@ function containerMenu(e, r) {
   const items = [
     { label: 'Open', key: 'Enter', fn: () => activateRow(L.view.rows.indexOf(r)) },
     r.type !== 'artist' && { label: 'Play', fn: () => { L.sel = new Set([L.view.rows.indexOf(r)]); libSend(true); } },
-    r.type !== 'artist' && { label: 'Add to Soranix playlist', key: 'E', fn: () => { L.sel = new Set([L.view.rows.indexOf(r)]); libSend(false); } },
+    r.type !== 'artist' && { label: 'Add to Sóng Nhạc playlist', key: 'E', fn: () => { L.sel = new Set([L.view.rows.indexOf(r)]); libSend(false); } },
     sxFavItem(sxItemOf(r)),
     '-',
     { label: 'Share', key: 'S', sub: [
@@ -2481,7 +2481,7 @@ function mainMenu(e) {
     '-',
     ['Time: elapsed / remaining', () => { S.remaining = !S.remaining; LS.set('remaining', S.remaining); }],
     ...(!(typeof locOn === 'function' && locOn()) ? [['Log out of Spotify', () => openNode('logout')]] : []),
-    ['About Soranix', () => showAbout()],
+    ['About Sóng Nhạc', () => showAbout()],
   ]);
 }
 
@@ -2527,11 +2527,11 @@ function settingsItems() {
     ] },
     { label: 'Hardware acceleration: ' + (!GPUS ? '?' : GPUS.active ? 'on' : 'off') + (GPUS && GPUS.next !== GPUS.active ? ' (changes at restart)' : ''), disabled: !window.desktop?.gpu, sub: gpuItems },
     '-',
-    { label: 'Close to tray (X keeps Soranix playing; right-click its icon to quit)', check: !!TRAYS?.tray, disabled: !window.desktop?.tray, fn: () => setTray({ tray: !TRAYS?.tray }) },
-    { label: 'Open Soranix when ' + OS_NAME + ' starts' + (TRAYS?.tray ? ' (waits in the tray)' : ''), check: !!TRAYS?.startup, disabled: !window.desktop?.tray, fn: () => setTray({ startup: !TRAYS?.startup }) },
+    { label: 'Close to tray (X keeps Sóng Nhạc playing; right-click its icon to quit)', check: !!TRAYS?.tray, disabled: !window.desktop?.tray, fn: () => setTray({ tray: !TRAYS?.tray }) },
+    { label: 'Open Sóng Nhạc when ' + OS_NAME + ' starts' + (TRAYS?.tray ? ' (waits in the tray)' : ''), check: !!TRAYS?.startup, disabled: !window.desktop?.tray, fn: () => setTray({ startup: !TRAYS?.startup }) },
     { label: 'Links (play Spotify, YouTube Music and SoundCloud links)', sub: linkItems },
     { label: 'Always on top', check: LS.get('onTop', false), disabled: !window.desktop?.setOnTop, fn: () => setOnTop(!LS.get('onTop', false)) },
-    { label: 'Song on the taskbar button (its name, and how far it has played)', check: LS.get('taskbarSong', false), disabled: !window.desktop?.taskbarSong, fn: () => setSongExtra('taskbarSong', !LS.get('taskbarSong', false), LS.get('taskbarSong', false) ? 'TASKBAR: PLAIN SORANIX' : 'TASKBAR: SONG AND PROGRESS') },
+    { label: 'Song on the taskbar button (its name, and how far it has played)', check: LS.get('taskbarSong', false), disabled: !window.desktop?.taskbarSong, fn: () => setSongExtra('taskbarSong', !LS.get('taskbarSong', false), LS.get('taskbarSong', false) ? 'TASKBAR: PLAIN SÓNG NHẠC' : 'TASKBAR: SONG AND PROGRESS') },
     { label: 'Song popup (cover and name in the screen corner when the song changes)', check: LS.get('songPopup', false), disabled: !window.desktop?.songPopup, fn: () => setSongExtra('songPopup', !LS.get('songPopup', false), LS.get('songPopup', false) ? 'SONG POPUP: OFF' : 'SONG POPUP: ON') },
     { label: 'Resume where you left off (Play picks up the last song at the same second)', check: LS.get('resume', false), fn: () => { const on = !LS.get('resume', false); LS.set('resume', on); if (!on) { LS.del('resumeAt'); S.cue = null; } else resumeTick(true); showMsg(on ? 'RESUME: ON' : 'RESUME: OFF', 2000); } },
     { label: 'Sound output' + (LS.get('audioOut', '') ? ': ' + LS.get('audioOut', '') : ': system default'), disabled: !window.desktop?.audioOut, sub: audioOutItems },
@@ -2539,7 +2539,7 @@ function settingsItems() {
     { label: `Global hotkeys (${keyName(GK.got.toggle) || 'Ctrl+Alt+Space'}, Ctrl+Alt+arrows), also in games`, check: LS.get('globalKeys', false), disabled: !window.desktop?.globalKeys, fn: () => setGlobalKeys(!LS.get('globalKeys', false)) },
     { label: 'Local API (for scripts and home automation)', disabled: !window.desktop?.api, sub: apiItems },
     { label: 'Song covers in the library lists', check: rowArt(), fn: () => setRowArt(!rowArt()) },
-    { label: "Soranix's logo on skins (off: the skin's own logo)", check: LS.get('skinBadge', false), disabled: !SKIN.on, fn: () => setSkinBadge(!LS.get('skinBadge', false)) },
+    { label: "Sóng Nhạc's logo on skins (off: the skin's own logo)", check: LS.get('skinBadge', false), disabled: !SKIN.on, fn: () => setSkinBadge(!LS.get('skinBadge', false)) },
     { label: 'Lyrics on the MilkDrop visualizer', check: VL.on, fn: () => setVisLyrics(!VL.on) },
     ...(YT.on ? [{ label: 'Comments on the MilkDrop visualizer', check: typeof CHAT !== 'undefined' && CHAT.mdOn, fn: () => typeof setMdComments === 'function' && setMdComments(!CHAT.mdOn) }] : []),
     { label: 'Lower music while someone talks (Discord, TeamSpeak...)', disabled: !window.desktop?.setDuck, sub: () =>
@@ -2908,7 +2908,7 @@ function setupLyrics() {
    plays, video titles already cleaned) and LRCLIB's matches listed right under them (synced and
    the closest length first; pointing at one shows its first lines). It searches as it opens;
    change the words and press Search (or Enter) to look again. Clicking a result shows it at once
-   and keeps it for that song (Soranix uses it from then on); "Automatic lyrics" forgets the pick.
+   and keeps it for that song (Sóng Nhạc uses it from then on); "Automatic lyrics" forgets the pick.
    One LRCLIB search per press, no Spotify requests. */
 /* Smart lyrics (toggle in the Search window; Spotify, YouTube Music and SoundCloud).
    1. What plays is read like a person would read it:
@@ -3310,8 +3310,8 @@ function searchLyrics() {
     `<label class="dlg-f"><span>Artist</span><input data-who value="${esc(artist)}" placeholder="optional" spellcheck="false" autocomplete="off"></label>` +
     `<button class="btn yellow" data-go>Search</button></div>` +
     `<div class="lyrs-list" role="listbox"></div>` +
-    `<div class="dlg-btns"><button class="btn lyrs-smart${lyrSmartOn() ? ' on' : ''}" data-smart title="Smart lyrics: for every song, Soranix searches the lyrics itself, picks the best match and sets the timing (videos with an intro get shifted; your corrections are kept per song)"><i></i>Smart lyrics</button>` +
-    `<span class="lyrs-gap"></span><button class="btn" data-up title="Upload lyrics for this song to LRCLIB (lrclib.net) for everyone: paste them or open an .lrc file">Upload lyrics</button><button class="btn" data-auto title="Forget your pick for this song and use the lyrics Soranix finds by itself">Automatic lyrics</button><button class="btn" data-c>Close</button></div>` +
+    `<div class="dlg-btns"><button class="btn lyrs-smart${lyrSmartOn() ? ' on' : ''}" data-smart title="Smart lyrics: for every song, Sóng Nhạc searches the lyrics itself, picks the best match and sets the timing (videos with an intro get shifted; your corrections are kept per song)"><i></i>Smart lyrics</button>` +
+    `<span class="lyrs-gap"></span><button class="btn" data-up title="Upload lyrics for this song to LRCLIB (lrclib.net) for everyone: paste them or open an .lrc file">Upload lyrics</button><button class="btn" data-auto title="Forget your pick for this song and use the lyrics Sóng Nhạc finds by itself">Automatic lyrics</button><button class="btn" data-c>Close</button></div>` +
     `</div></div>`;
   $('#desktop').appendChild(back);
   const active = floatDlg(back);
@@ -3368,7 +3368,7 @@ function searchLyrics() {
   go();
 }
 /* Upload lyrics (Search lyrics > Upload lyrics): lyrics for the playing song go to LRCLIB, the
-   free lyrics database Soranix reads from, so everyone gets them. Paste them, open an .lrc /
+   free lyrics database Sóng Nhạc reads from, so everyone gets them. Paste them, open an .lrc /
    .txt file (or drop it on the window), or take the lyrics showing now (with your Sync timing).
    Synced lines look like [01:23.45] text; anything else is sent as plain lyrics. LRCLIB matches
    lyrics to a song by its title, artist, album and length, so those come from the playing song.
@@ -3420,7 +3420,7 @@ function uploadLyrics() {
     `<div class="win dlg wide active lyru-dlg" role="dialog" aria-label="Upload lyrics">` +
     `<div class="title"><span class="ridge"></span><span class="tname">UPLOAD LYRICS</span><span class="ridge"></span><span class="tbtn" data-x title="Close">&times;</span></div>` +
     `<div class="dlg-body">` +
-    `<div class="dlg-note">For LRCLIB (lrclib.net), the free lyrics database Soranix uses. Uploads are public for everyone and can't be edited or deleted afterwards.</div>` +
+    `<div class="dlg-note">For LRCLIB (lrclib.net), the free lyrics database Sóng Nhạc uses. Uploads are public for everyone and can't be edited or deleted afterwards.</div>` +
     `<div class="lyru-meta"><label class="dlg-f"><span>Song</span><input data-k="trackName" value="${esc(w.name)}" spellcheck="false"></label>` +
     `<label class="dlg-f"><span>Artist</span><input data-k="artistName" value="${esc(w.artist)}" spellcheck="false"></label>` +
     `<label class="dlg-f"><span>Album</span><input data-k="albumName" value="${esc(w.album || '')}" spellcheck="false"></label>` +
@@ -3675,7 +3675,7 @@ function playlistMenu(e, p) {
       const t = await playlistTracks(p); if (t.length) playList(t, 0);
     } },
     { label: 'Add to queue', key: 'Q', disabled: !canList, fn: async () => { const t = await playlistTracks(p); if (t.length) addToQueue(t); } },
-    { label: 'Add to Soranix playlist', key: 'E', disabled: !canList, fn: async () => { const t = await playlistTracks(p); const n = plAdd(t, false); showMsg(`ADDED ${songs(n).toUpperCase()}`); } },
+    { label: 'Add to Sóng Nhạc playlist', key: 'E', disabled: !canList, fn: async () => { const t = await playlistTracks(p); const n = plAdd(t, false); showMsg(`ADDED ${songs(n).toUpperCase()}`); } },
     '-',
     mine && { label: 'Edit details', fn: () => editPlaylist(p) },
     inLib
@@ -3714,12 +3714,12 @@ const SX_KIND = { liked: 'liked list', playlist: 'playlist', album: 'album', sta
 const sxOn = () => typeof remoteCommand === 'function';
 const sxSvcName = k => window.SxServices?.serviceInfo(k)?.name || k;
 const sxTreeNodes = () => (sxOn() ? [['grp', 'Across your services'], ['sxfav', 'Favorites'], ['sxrecent', 'Recent']] : []);
-// no cover of its own (a liked list) and no songs' covers yet: Soranix's badge in the service's
+// no cover of its own (a liked list) and no songs' covers yet: Sóng Nhạc's badge in the service's
 // colour (as the player's logo; drawn once and kept: redLogoUrl), Spotify's in its own green
 const sxLogo = svc => new Promise(res => (svc !== 'spotify' && typeof WEB === 'object' && WEB[svc] && typeof redLogoUrl === 'function' ? redLogoUrl(res, svc) : res('icons/badge.png')));
 const sxColor = svc => (svc === 'spotify' ? '#1DB954' : (typeof WEB === 'object' && WEB[svc]?.logoColor) || '#33FF33');
 // what's kept, as library cards: its own cover, else its songs' covers (four: a 2x2 collage; fewer:
-// the first), else a tile: a small Soranix icon in the service's colour and its name (logos:
+// the first), else a tile: a small Sóng Nhạc icon in the service's colour and its name (logos:
 // service -> the icon)
 const sxCards = (items, logos = {}) => items.map(it => {
   const covers = it.covers || [], img = it.img || (covers.length && covers.length < 4 ? covers[0] : '');
@@ -3815,7 +3815,7 @@ function sxSettingsItems() {
     i.onchange = async () => {
       const f = i.files?.[0]; if (!f) return;
       const r = await remoteCommand('importFavorites', { text: await f.text(), replace });
-      showMsg(r.error ? 'THAT IS NOT A SORANIX FAVORITES FILE' : `FAVORITES: ${r.count} NOW`, 3000);
+      showMsg(r.error ? 'THAT IS NOT A SÓNG NHẠC FAVORITES FILE' : `FAVORITES: ${r.count} NOW`, 3000);
       if (L.view?.node === 'sxfav') openSxList('sxfav', false);
     };
     i.click();
@@ -3826,7 +3826,7 @@ function sxSettingsItems() {
     { label: 'Save Favorites to a file...', fn: async () => {
       const { text } = await remoteCommand('exportFavorites');
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = 'Soranix favorites.json';
+      a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = 'Sóng Nhạc favorites.json';
       a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     } },
     { label: 'Add Favorites from a file...', fn: () => load(false) },
@@ -3844,7 +3844,7 @@ function setupPlaylistMenus() {
    winDialog resolves true/false for a question, or the list of field values (null if cancelled). */
 /* A pop-up as a normal window: it opens where it always did (in the middle of the player's
    monitor), moves by its title bar, comes to the front when you click it and goes behind when
-   you click another window, and the rest of Soranix stays usable while it's open. Its keys
+   you click another window, and the rest of Sóng Nhạc stays usable while it's open. Its keys
    (Enter, Esc...) only count while it's the active window. Returns "is it active?". */
 function floatDlg(back) {
   const dlg = $('.dlg', back);
@@ -3864,7 +3864,7 @@ function floatDlg(back) {
   });
   return () => back.isConnected && dlg.classList.contains('active');
 }
-function winDialog({ title = 'SORANIX', message = '', fields = [], ok = 'OK', cancel = 'Cancel', danger = false, image = null, note = '', wide = false, cover = '' }) {
+function winDialog({ title = 'SÓNG NHẠC', message = '', fields = [], ok = 'OK', cancel = 'Cancel', danger = false, image = null, note = '', wide = false, cover = '' }) {
   return new Promise(resolve => {
     closeMenus();
     const back = document.createElement('div');
@@ -4064,7 +4064,7 @@ async function openArtistInfo(id) {
   try { a = await artistProfile(id); }
   catch (e) { if (ART.cur === id) body.innerHTML = `<div class="art-msg">Could not load this artist.<br>${esc(e.message)}</div>`; return; }
   if (ART.cur !== id) return;
-  $('#art-title').textContent = 'SORANIX ARTIST: ' + a.name.toUpperCase();
+  $('#art-title').textContent = 'SÓNG NHẠC ARTIST: ' + a.name.toUpperCase();
   const img = a.images?.[0]?.url;
   body.innerHTML =
     `<div class="art-hero"${img ? ` style="background-image:url('${esc(img)}')"` : ''}><div class="art-shade"></div>` +
@@ -4197,7 +4197,7 @@ function placeFree(el) {
 }
 
 /* ------------------------------------------------------------------ pixel font
-   A small hand-drawn 5-pixel-high font (Soranix's own), drawn as crisp squares so labels
+   A small hand-drawn 5-pixel-high font (Sóng Nhạc's own), drawn as crisp squares so labels
    look like classic pixel art. Lowercase is shown as small capitals. Text with characters it
    doesn't have (Japanese, Arabic, emoji...) falls back to the normal font. */
 const PXF = (() => {
@@ -4339,7 +4339,7 @@ function setupResizing() {
   };
   pmv.start = () => { pw0 = z.offsetWidth; ph0 = list.offsetHeight; pow0 = winEl('pl').offsetWidth; poh0 = winEl('pl').offsetHeight; };
   dragResize(grip, pmv, () => saveSize('pl', z.offsetWidth, list.offsetHeight));
-  // the player: the same grip in its corner scales Soranix (like Size in the menu, but any size):
+  // the player: the same grip in its corner scales Sóng Nhạc (like Size in the menu, but any size):
   // every window grows with it and keeps its place next to the player, so docked windows stay
   // docked. Let go near Normal / Medium / Large / 4x and it snaps to that crisp size.
   const mz = $('#w-main .zoom');
@@ -4469,14 +4469,14 @@ function dockedGroup(start) {
 }
 
 /* ------------------------------------------------------------------ About box */
-/* About Soranix: tabs like the classic About box. Soranix (what it is, tips), Credits, Keyboard
+/* About Sóng Nhạc: tabs like the classic About box. Sóng Nhạc (what it is, tips), Credits, Keyboard
    shortcuts, and Version history (every release's notes, from versions.js; pick a version, or
    search all of them). */
 const ABOUT_TEXT = [
   'A classic-style desktop music player for Spotify, YouTube Music and SoundCloud.',
   '',
   'UNOFFICIAL SOFTWARE',
-  'Soranix is an unofficial, fan-made project for personal use. It is not made, endorsed or supported by Spotify, YouTube or SoundCloud. "Spotify" is a trademark of Spotify AB.',
+  'Sóng Nhạc is an unofficial, fan-made project for personal use. It is not made, endorsed or supported by Spotify, YouTube or SoundCloud. "Spotify" is a trademark of Spotify AB.',
   '',
   'WHAT YOU NEED',
   '- Spotify: a Spotify Premium account (needed for playback through Spotify\'s Web Playback SDK), and your own Spotify developer app (Client ID), since Spotify only allows a handful of users per app in development mode',
@@ -4489,16 +4489,16 @@ const ABOUT_TEXT = [
   '- Click the time display to switch elapsed / remaining; click the visualizer to change its style',
   '- Library, Now Playing, Artist and Playlist windows can be resized; columns too',
   '- Main menu > Skins: classic Winamp skins (.wsz)',
-  '- More MilkDrop presets: right-click MilkDrop > MilkDrop presets > Get more presets (or drop a Butterchurn .json preset on Soranix)',
+  '- More MilkDrop presets: right-click MilkDrop > MilkDrop presets > Get more presets (or drop a Butterchurn .json preset on Sóng Nhạc)',
   '- Menu > Settings resets window positions, sizes and column widths',
   '',
   'GOOD TO KNOW',
-  '- Balance really pans Soranix\'s sound (left / right) through Windows',
+  '- Balance really pans Sóng Nhạc\'s sound (left / right) through Windows',
   '- Up Next (the UP button in the library) shows what plays next: double-click a song to jump to it',
-  '- Spotify limits how many requests an app may make, so Soranix keeps copies of your playlists and lists on this PC and asks Spotify as rarely as it can. If Spotify asks to wait, saved copies keep working',
-  '- Updates: Soranix checks for new versions and asks before installing (Settings > Check for updates)',
-  '- Windows media controls, media keys and the taskbar preview buttons control Soranix too',
-  '- Your login and settings are stored only on this PC. Troubleshooting log: %APPDATA%\\Soranix\\soranix.log',
+  '- Spotify limits how many requests an app may make, so Sóng Nhạc keeps copies of your playlists and lists on this PC and asks Spotify as rarely as it can. If Spotify asks to wait, saved copies keep working',
+  '- Updates: Sóng Nhạc checks for new versions and asks before installing (Settings > Check for updates)',
+  '- Windows media controls, media keys and the taskbar preview buttons control Sóng Nhạc too',
+  '- Your login and settings are stored only on this PC. Troubleshooting log: %APPDATA%\\songnhac\\songnhac.log',
 ].join('\n');
 const ABOUT_CREDITS = [
   'MUSIC',
@@ -4519,7 +4519,7 @@ const ABOUT_CREDITS = [
   'CONTRIBUTORS',
   'nowimhere3: MilkDrop fullscreen across two screens',
   '',
-  'github.com/mixooo/Soranix',
+  'github.com/hiepphamdetectcoffee-cmd/songnhac',
 ].join('\n');
 // [keys, what they do]; a string alone is a heading
 const ABOUT_KEYS = [
@@ -4588,17 +4588,17 @@ async function showAbout(tab = 'about') {
   const day = s => new Date(s + 'T12:00:00').toLocaleDateString(window.I18n?.language || navigator.language || 'en', { month: 'short', day: 'numeric', year: 'numeric' });
   const textBox = t => t.split('\n').map(l => /^[A-Z][A-Z ]+$/.test(l) ? `<h4>${esc(l)}</h4>` : l ? `<p>${esc(l)}</p>` : '').join('');
   back.innerHTML =
-    `<div class="win dlg wide active about-dlg" role="dialog" aria-label="About Soranix">` +
-    `<div class="title"><span class="ridge"></span><span class="tname">ABOUT SORANIX</span><span class="ridge"></span><span class="tbtn" data-x title="Close">&times;</span></div>` +
+    `<div class="win dlg wide active about-dlg" role="dialog" aria-label="About Sóng Nhạc">` +
+    `<div class="title"><span class="ridge"></span><span class="tname">ABOUT SÓNG NHẠC</span><span class="ridge"></span><span class="tbtn" data-x title="Close">&times;</span></div>` +
     `<div class="dlg-body">` +
-    `<div class="about-tabs" role="tablist">${[['about', 'Soranix'], ['credits', 'Credits'], ['keys', 'Keyboard shortcuts'], ['history', 'Version history']]
+    `<div class="about-tabs" role="tablist">${[['about', 'Sóng Nhạc'], ['credits', 'Credits'], ['keys', 'Keyboard shortcuts'], ['history', 'Version history']]
       .map(([k, n]) => `<button class="about-tab" role="tab" data-tab="${k}">${n}</button>`).join('')}</div>` +
-    `<div class="about-page" data-page="about"><div class="about-ver">SORANIX ${esc(ver)}</div><div class="about-box">${textBox(ABOUT_TEXT)}</div></div>` +
+    `<div class="about-page" data-page="about"><div class="about-ver">SÓNG NHẠC ${esc(ver)}</div><div class="about-box">${textBox(ABOUT_TEXT)}</div></div>` +
     `<div class="about-page" data-page="credits"><div class="about-box">${textBox(ABOUT_CREDITS)}</div></div>` +
     `<div class="about-page" data-page="keys"><div class="about-box about-keys"><table>${ABOUT_KEYS.map(k => typeof k === 'string'
       ? `<tr class="kh"><td colspan="2">${esc(k)}</td></tr>` : `<tr><td>${esc(k[0])}</td><td>${esc(k[1])}</td></tr>`).join('')}</table></div></div>` +
     `<div class="about-page" data-page="history">` +
-    `<div class="about-hbar"><select data-v>${vers.map((x, i) => `<option value="${i}">Soranix ${esc(x.v)}${x.v === ver ? ' (this one)' : ''}</option>`).join('')}</select>` +
+    `<div class="about-hbar"><select data-v>${vers.map((x, i) => `<option value="${i}">Sóng Nhạc ${esc(x.v)}${x.v === ver ? ' (this one)' : ''}</option>`).join('')}</select>` +
     `<span class="about-date"></span><span class="lyrs-gap"></span><input data-find placeholder="Search..." spellcheck="false"><button class="btn" data-findgo>Search</button></div>` +
     `<div class="about-box about-notes"></div></div>` +
     `<div class="dlg-btns"><button class="btn" data-gh title="All releases on GitHub">Releases on GitHub</button><span class="lyrs-gap"></span><button class="btn" data-c>Close</button></div>` +
@@ -4637,7 +4637,7 @@ async function showAbout(tab = 'about') {
   };
   $('[data-findgo]', back).onclick = search;
   find.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); search(); } };
-  $('[data-gh]', back).onclick = () => window.open('https://github.com/mixooo/Soranix/releases', '_blank');
+  $('[data-gh]', back).onclick = async () => window.open(`https://github.com/${await updateRepo()}/releases`, '_blank');
   $('[data-c]', back).onclick = close;
   $('[data-x]', back).onclick = close;
   pick(Math.max(0, vers.findIndex(x => x.v === ver)));
@@ -4645,12 +4645,12 @@ async function showAbout(tab = 'about') {
 }
 
 /* ------------------------------------------------------------------ real sound for the visualizers
-   The desktop app listens only to Soranix's own sound, never to other apps: this page (Spotify's
+   The desktop app listens only to Sóng Nhạc's own sound, never to other apps: this page (Spotify's
    player and SoundCloud play here) and, while YouTube Music plays, the hidden YouTube Music
    window (see capture-target in main.js). Both go into one analyser, locally. If nothing can be
    heard, the visualizers fall back to the simulated beat. */
 const AUD = { ctx: null, src: null, mix: null, an: null, freq: null, time: null, start: null, ok: false, heardAt: 0, srcs: {}, busy: {} };
-// listen to one of Soranix's windows: 'page' or 'ytm'
+// listen to one of Sóng Nhạc's windows: 'page' or 'ytm'
 async function audioListen(which) {
   if (AUD.srcs[which] || AUD.busy[which]) return !!AUD.srcs[which];
   AUD.busy[which] = true;
@@ -4669,7 +4669,7 @@ async function audioListen(which) {
     AUD.srcs[which] = src;
     // the window closed (YouTube Music's is closed when not needed): listened to again when it's back
     tracks[0].addEventListener('ended', () => { if (AUD.srcs[which] === src) { src.disconnect(); delete AUD.srcs[which]; } });
-    console.log('[audio] listening to Soranix sound only:', which);
+    console.log('[audio] listening to Sóng Nhạc sound only:', which);
   } catch (e) { console.log(`[audio] could not listen to ${which}:`, e.message); }
   AUD.busy[which] = false;
   return !!AUD.srcs[which];
@@ -4730,7 +4730,7 @@ if (window.desktop) setTimeout(() => startAudioCapture(), 1500);
 const MD = {
   vis: null, presets: null, names: [], idx: 0, auto: LS.get('mdAuto', true), autoAt: 0,
   raf: 0, size: '', maxTexture: 0, fake: null, fullscreen: null, spanPair: null, hintTimer: 0,
-  builtin: null, mine: new Set(), onlyMine: LS.get('mdOnlyMine', false), onlyFavs: LS.get('mdOnlyFavs', false),   // (presets: Soranix's own / yours, see mdNames)
+  builtin: null, mine: new Set(), onlyMine: LS.get('mdOnlyMine', false), onlyFavs: LS.get('mdOnlyFavs', false),   // (presets: Sóng Nhạc's own / yours, see mdNames)
 };
 function loadScript(src) {
   return new Promise((res, rej) => {
@@ -4754,15 +4754,15 @@ function fakeAudio(ctx) {
   }, 30);
   return g;
 }
-/* ---- More MilkDrop presets: your own, in the Presets folder (%APPDATA%/Soranix/Presets).
+/* ---- More MilkDrop presets: your own, in the Presets folder (%APPDATA%/songnhac/Presets).
    Get presets downloads them from Butterchurn's preset collection (butterchurn-presets on npm, MIT,
-   through the jsDelivr CDN; Soranix ships 245 of its presets, the collection has about 1,750); or
-   load a Butterchurn .json preset file, or drop one on Soranix. Classic .milk files need converting
+   through the jsDelivr CDN; Sóng Nhạc ships 245 of its presets, the collection has about 1,750); or
+   load a Butterchurn .json preset file, or drop one on Sóng Nhạc. Classic .milk files need converting
    to .json first. */
 const MD_PACK = 'butterchurn-presets@2.4.7';
 const MD_CDN = `https://cdn.jsdelivr.net/npm/${MD_PACK}/presets/converted/`;
 /* Butterchurn runs a preset's equations as JavaScript, so every preset that didn't come with
-   Soranix is rebuilt before it's used: only numbers in its settings, its shaders as text (they run
+   Sóng Nhạc is rebuilt before it's used: only numbers in its settings, its shaders as text (they run
    on the graphics card, not as JavaScript), and its equations checked word by word: MilkDrop math
    only (a.<variable>, numbers, operators, Math and Butterchurn's own functions, called right away),
    with every [index] made a number, so an equation can't reach anything but the visualizer's own
@@ -4882,7 +4882,7 @@ function mdClean(p) {
     })),
   };
 }
-// the presets MilkDrop goes through: Soranix's own and yours, only yours, or only your favorites
+// the presets MilkDrop goes through: Sóng Nhạc's own and yours, only yours, or only your favorites
 function mdNames() {
   const cur = MD.names[MD.idx];
   const mine = [...MD.mine], all = [...new Set([...Object.keys(MD.presets || {}), ...mine])];
@@ -4892,7 +4892,7 @@ function mdNames() {
 }
 /* Favorite presets: the ★ button in the MilkDrop bar (or F, or right-click > MilkDrop presets)
    marks the preset that's showing. Kept by name on this PC (LS mdFavs), so they last across
-   restarts and updates; Soranix's own presets and yours alike. "Only my favorites" makes ◀ ▶,
+   restarts and updates; Sóng Nhạc's own presets and yours alike. "Only my favorites" makes ◀ ▶,
    Random and Auto go through them only; the Favorites list jumps straight to one. */
 const mdFavs = () => LS.get('mdFavs', []);
 // (only the ones that are still there: a preset of yours removed from the folder drops out)
@@ -4971,7 +4971,7 @@ async function mdAdd(name, text) {
 async function mdAddFiles(files) {
   const ok = [], bad = [];
   for (const f of files) {
-    if (/\.milk$/i.test(f.name)) { bad.push(`${f.name}: a classic .milk file (Soranix plays Butterchurn .json presets; .milk needs converting first)`); continue; }
+    if (/\.milk$/i.test(f.name)) { bad.push(`${f.name}: a classic .milk file (Sóng Nhạc plays Butterchurn .json presets; .milk needs converting first)`); continue; }
     try { ok.push(await mdAdd(f.name.replace(/\.json$/i, ''), await f.text())); } catch (e) { bad.push(`${f.name}: ${e.message}`); }
   }
   if (ok.length) {
@@ -5003,7 +5003,7 @@ function mdOnlyMine(on) {
   showMsg(on ? 'MILKDROP: ONLY YOUR PRESETS' : 'MILKDROP: ALL PRESETS', 1500);
 }
 
-/* Get presets: the collection's list (one request, kept for a week), the ones Soranix doesn't
+/* Get presets: the collection's list (one request, kept for a week), the ones Sóng Nhạc doesn't
    have yet. Click one to try it in MilkDrop (it isn't kept); Add keeps the picked one, Add all
    keeps every one in the list (with the search, every one that matches). */
 async function mdCatalog() {
@@ -5072,7 +5072,7 @@ async function getPresets() {
     add.disabled = !pick || have(pick) || busy;
     if (!shown.length) { list.innerHTML = `<div class="lyrs-msg">No presets match "${esc(q.value)}".</div>`; return; }
     list.innerHTML = shown.map((n, i) => `<button class="lyrs-row mdg-row${n === pick ? ' on' : ''}${have(n) ? ' have' : ''}" data-i="${i}" title="${esc(n)}">` +
-      `<span class="lyrs-t">${esc(n)}</span><span class="lyrs-k">${MD.builtin?.has(n) ? 'in Soranix' : MD.mine.has(n) ? 'added' : 'new'}</span></button>`).join('');
+      `<span class="lyrs-t">${esc(n)}</span><span class="lyrs-k">${MD.builtin?.has(n) ? 'in Sóng Nhạc' : MD.mine.has(n) ? 'added' : 'new'}</span></button>`).join('');
   };
   const tryIt = async n => {
     pick = n; render();
@@ -5123,13 +5123,13 @@ async function getPresets() {
     if (!MD.builtin) await mdBuiltin();
     names = await mdCatalog();
     if (!back.isConnected) return;
-    // what Soranix and you don't have yet first, then the rest
+    // what Sóng Nhạc and you don't have yet first, then the rest
     names.sort((a, b) => (have(a) - have(b)) || a.localeCompare(b));
     status.textContent = `${names.filter(n => !have(n)).length} presets you don't have yet, of ${names.length}.`;
     render();
   } catch (e) { list.innerHTML = `<div class="lyrs-msg">Could not get the preset list.<br>${esc(e.message)}</div>`; }
 }
-// the names of the presets that come with Soranix (without starting MilkDrop)
+// the names of the presets that come with Sóng Nhạc (without starting MilkDrop)
 async function mdBuiltin() {
   if (MD.builtin) return MD.builtin;
   await loadScript('vendor/butterchurnPresets.min.js');
@@ -5473,7 +5473,7 @@ function setupMilkdrop() {
   if (isShown('md')) { winEl('md').classList.add('hidden'); toggleMilkdrop(true); }
 }
 
-/* Settings > Always on top: Soranix's windows stay above other apps (clicks elsewhere still
+/* Settings > Always on top: Sóng Nhạc's windows stay above other apps (clicks elsewhere still
    go to the app behind). Remembered after restarts. */
 function setOnTop(on) {
   LS.set('onTop', on);
@@ -5501,7 +5501,7 @@ function upnStartAnim() {
   UPN.loadTimer = setInterval(tick, 450);
 }
 function upNextSoon(ms = 1200) { clearTimeout(UPN.timer); UPN.timer = setTimeout(loadUpNext, ms); }
-/* What plays next, worked out here when the song is from Soranix's playlist (or a mix) and
+/* What plays next, worked out here when the song is from Sóng Nhạc's playlist (or a mix) and
    shuffle is off: your queued songs first, then the rest of the list. No request needed.
    Otherwise (shuffle, or music started elsewhere) Spotify is asked. */
 function localUpNext() {
@@ -5569,7 +5569,7 @@ function renderUpNext() {
     `<span class="t">${i + 1}. ${esc(t.artist)} - ${esc(t.name)}</span><span class="d">${fmtLen(t.dur, t.uri)}</span></div>`).join('');
   setPx($('#upn-count'), tr(`${UPN.items.length} NEXT`));
 }
-/* Jump to a queued song: if it's in the Soranix playlist, play it from there (keeps the
+/* Jump to a queued song: if it's in the Sóng Nhạc playlist, play it from there (keeps the
    order); otherwise skip forward to it. */
 async function jumpUpNext(i) {
   const t = UPN.items[i]; if (!t || !ready()) return;
@@ -5603,7 +5603,7 @@ function setupUpNext() {
 
 /* ------------------------------------------------------------------ Queue (songs you added)
    Spotify's queue mixes the songs you add with the rest of what's playing, and doesn't say which
-   is which, so Soranix remembers what you add here. A song leaves the list once it starts
+   is which, so Sóng Nhạc remembers what you add here. A song leaves the list once it starts
    playing (or once it's no longer in Spotify's queue, e.g. cleared in the Spotify app). */
 const QU = { items: LS.get('myQueue', []) };
 /* same song? Spotify sometimes swaps in another copy of a song (different id), so also
@@ -6155,7 +6155,7 @@ function setupEq() {
    service, that you make in Discord's Developer Portal (Settings > Discord activity takes their
    ids). Nothing is sent while paused or stopped, and only to the Discord app on this PC. */
 const DCA = { on: LS.get('discord', false), last: '', sentAt: 0, warned: '', cleared: false };
-const DC_LOGO = 'https://raw.githubusercontent.com/mixooo/Soranix/main/icons/';
+const DC_LOGO = 'https://raw.githubusercontent.com/hiepphamdetectcoffee-cmd/songnhac/main/icons/';
 const DC_LOGOS = { spotify: DC_LOGO + 'discord-spotify.png', ytm: DC_LOGO + 'discord-ytm.png', sc: DC_LOGO + 'discord-sc.png' };
 const dcSvc = () => (YT.on ? YT.svc : 'spotify');
 // Spotify Free: no Discord activity (its button is off); the setting is kept for Premium and the other services
@@ -6229,7 +6229,7 @@ async function discordSettings() {
 
 /* ------------------------------------------------------------------ hardware acceleration
    Settings > Hardware acceleration: Automatic (off on old graphics, a missing or pre-2017 driver,
-   or after the graphics part crashed twice; main.js decides), Always on, Always off. Soranix
+   or after the graphics part crashed twice; main.js decides), Always on, Always off. Sóng Nhạc
    draws with the graphics card when it's on; off draws without it (slower, no MilkDrop) but fixes
    white flashing on graphics that can't handle the see-through layer. A change needs a restart. */
 let GPUS = null;
@@ -6238,7 +6238,7 @@ gpuRefresh();
 window.desktop?.onGpu?.(async m => {
   if (m?.type !== 'auto-off') return;
   await gpuRefresh();
-  if (await winConfirm(`Soranix's graphics part stopped working twice in a few minutes, which can make the screen flash white.\n\nHardware acceleration is now off from the next start (Settings > Hardware acceleration). Restart Soranix now?`,
+  if (await winConfirm(`Sóng Nhạc's graphics part stopped working twice in a few minutes, which can make the screen flash white.\n\nHardware acceleration is now off from the next start (Settings > Hardware acceleration). Restart Sóng Nhạc now?`,
     { title: 'HARDWARE ACCELERATION', ok: 'Restart now', cancel: 'Later' })) window.desktop.gpu('restart');
 });
 function gpuItems() {
@@ -6247,8 +6247,8 @@ function gpuItems() {
   const set = async mode => {
     await window.desktop.gpu('set', mode); await gpuRefresh();
     if (GPUS.next === GPUS.active) return showMsg('HARDWARE ACCELERATION: ' + ({ auto: 'AUTOMATIC', on: 'ON', off: 'OFF' })[mode], 1800);
-    if (await winConfirm(`Hardware acceleration will be ${GPUS.next ? 'on' : 'off'} after Soranix restarts.\n\n` +
-      (GPUS.next ? 'Soranix draws with the graphics card: smoother, and MilkDrop works.' : 'Soranix draws without the graphics card: fixes white flashing on old graphics, but it uses more of the processor and MilkDrop runs slower.') +
+    if (await winConfirm(`Hardware acceleration will be ${GPUS.next ? 'on' : 'off'} after Sóng Nhạc restarts.\n\n` +
+      (GPUS.next ? 'Sóng Nhạc draws with the graphics card: smoother, and MilkDrop works.' : 'Sóng Nhạc draws without the graphics card: fixes white flashing on old graphics, but it uses more of the processor and MilkDrop runs slower.') +
       '\n\nRestart now?', { title: 'HARDWARE ACCELERATION', ok: 'Restart now', cancel: 'Later' })) window.desktop.gpu('restart');
   };
   return [
@@ -6267,7 +6267,7 @@ function gpuItems() {
    it plays, so seeking doesn't count. Scrobbles Last.fm couldn't take (offline, Last.fm down)
    wait on this PC and go with the next ones (50 at a time). YouTube videos are sent as their song
    (the audio track found for them, or the song read from the title). No Spotify requests.
-   LF_APP: a Last.fm API account built into Soranix (empty: each user makes their own in
+   LF_APP: a Last.fm API account built into Sóng Nhạc (empty: each user makes their own in
    Settings > Last.fm). */
 const LF_APP = { key: '', secret: '' };
 const LF = { cfg: LS.get('lastfm', {}), play: null, busy: false, warned: '', retryAt: 0 };
@@ -6371,9 +6371,9 @@ async function lastfmSettings() {
   let keys = lfKeys();
   if (!LF_APP.key || LF.cfg.key) {
     const r = await winDialog({ title: 'LAST.FM', wide: true, ok: 'Connect',
-      message: 'Soranix can add the songs you play to your Last.fm profile (scrobbling). It needs a Last.fm API account, made once:\n\n' +
+      message: 'Sóng Nhạc can add the songs you play to your Last.fm profile (scrobbling). It needs a Last.fm API account, made once:\n\n' +
         '1. Sign in on last.fm, then open last.fm/api/account/create.\n' +
-        '2. Application name: Soranix. Description: anything. Leave the callback URL empty, then Submit.\n' +
+        '2. Application name: Sóng Nhạc. Description: anything. Leave the callback URL empty, then Submit.\n' +
         '3. Copy the API key and the Shared secret into the boxes below.\n\n' +
         'After Connect, Last.fm opens in your browser: press Yes, allow access, then come back here.',
       fields: [
@@ -6460,14 +6460,14 @@ function drawMini(now) {
 }
 
 /* ------------------------------------------------------------------ listening counts per playlist
-   Spotify doesn't tell apps how much you listen to each playlist, so Soranix counts it here: a
+   Spotify doesn't tell apps how much you listen to each playlist, so Sóng Nhạc counts it here: a
    song that plays 30 seconds or more from one of your playlists adds a play (and the time) to
    it. Playlists > By you can then be sorted by Most listened or Recently listened. Costs no
    requests; once, the last 50 plays from Spotify (Recently Played, 1 request) give it a head start. */
 const PLAYS = { counts: LS.get('plPlays', {}), cur: null };
 const PL_SORTS = [['', 'Spotify order'], ['most', 'Most listened'], ['recent', 'Recently listened']];
 function notePlayContext(s, t) {
-  // Spotify names the playlist when it plays one itself; when Soranix hands it the songs (its
+  // Spotify names the playlist when it plays one itself; when Sóng Nhạc hands it the songs (its
   // playlist window, a mix) the context is "webapi", and the songs remember their playlist instead
   PLAYS.cur = t ? { uri: t.uri, ctx: /^spotify:playlist:/.test(s?.context?.uri || '') ? s.context.uri : '', counted: false } : null;
 }
@@ -6503,7 +6503,7 @@ function sortByListening(pls) {
   const mode = LS.get('plSort', '');
   if (!mode) return pls;
   const k = p => PLAYS.counts[p.id] || { n: 0, last: 0 };
-  // never played from Soranix: below the rest, in Spotify's order
+  // never played from Sóng Nhạc: below the rest, in Spotify's order
   return pls.map((p, i) => [p, i]).sort(([a, i], [b, j]) => {
     const x = k(a), y = k(b);
     const d = mode === 'most' ? (y.n - x.n) || (y.last - x.last) : (y.last - x.last) || (y.n - x.n);
@@ -6653,7 +6653,7 @@ function setupClutter() {
 
 /* ------------------------------------------------------------------ drag to reorder
    Press on a song and drag up or down: a green line shows where it will land. Works in the
-   Soranix playlist window, in Spotify playlists you made and in your SoundCloud playlists (saved
+   Sóng Nhạc playlist window, in Spotify playlists you made and in your SoundCloud playlists (saved
    there). native: the rows are draggable (library songs can also be dropped on other windows),
    so the browser's own drag is followed instead of the mouse. */
 function enableReorder(box, rowSel, { canDrag = () => true, selected = () => [], onDrop, scroller = box, native = false }) {
@@ -6737,7 +6737,7 @@ function moveBlock(list, idx, gap) {
   return { list: rest, at };
 }
 function setupReorder() {
-  // Soranix playlist window
+  // Sóng Nhạc playlist window
   enableReorder($('#pllist'), '.plrow', {
     selected: () => [...S.plSel],
     onDrop: (idx, gap) => {
@@ -6893,7 +6893,7 @@ const DB = (() => {
     r.onsuccess = () => res({ db: r.result, fresh }); r.onerror = () => rej(r.error);
   });
   const open = () => (opening ??= (async () => {
-    const { db } = await openDb('soranix');
+    const { db } = await openDb('songnhac');
     return db;
   })());
   const run = async (mode, fn) => {
@@ -7126,12 +7126,12 @@ function radioTick(changed, paused) {
    Like spotifast's librespot session: the heavy reads go through a hidden Spotify web player
    (main.js, spw-preload.js) with the same internal requests Spotify's own player makes, which
    don't count against this app's Web API limits. They're answered here in the Web API's own
-   shape, so the rest of Soranix doesn't know the difference:
+   shape, so the rest of Sóng Nhạc doesn't know the difference:
      /playlists/{id}/items   (anyone's playlist, Spotify's own too, every song)
      /artists/{id}, /artists/{id}/albums, /albums/{id}, /albums/{id}/tracks
      /search (songs, artists, albums, playlists)
    Anything else, or any failure, goes to the Web API as before. It uses the Spotify sign-in
-   Soranix already has; Settings > Spotify web session turns it off. */
+   Sóng Nhạc already has; Settings > Spotify web session turns it off. */
 const SPW = { on: LS.get('spwOn', true), ok: false, checked: 0, n: 0, fails: 0, plName: {} };
 const SPW_PATHS = /^\/(playlists\/[0-9A-Za-z]{22}\/items|artists\/[0-9A-Za-z]{22}(\/albums)?|albums\/[0-9A-Za-z]{22}(\/tracks)?|search)$/;
 async function spwReady() {
@@ -7253,9 +7253,9 @@ function saveAnswer(path, j) {
 }
 /* ------------------------------------------------------------------ Windows media controls
    The song, artist and cover show in Windows' media flyout (volume / lock screen), and its
-   buttons and your keyboard's media keys control Soranix.
+   buttons and your keyboard's media keys control Sóng Nhạc.
    The music itself plays inside Spotify's player frame, which Windows would describe only as
-   "Soranix", so this page plays a silent sound alongside it: that makes Windows read the
+   "Sóng Nhạc", so this page plays a silent sound alongside it: that makes Windows read the
    details from here. No Spotify requests: everything comes from the player. */
 const OSM = { el: null, key: '', playing: null, posAt: 0 };
 function silentTrack() {
@@ -7310,10 +7310,10 @@ function setupOsMedia() {
 setupOsMedia();
 
 /* ------------------------------------------------------------------ updates
-   Soranix checks GitHub for a newer release twice a day and asks before installing it. "Later"
+   Sóng Nhạc checks GitHub for a newer release twice a day and asks before installing it. "Later"
    hides that version for a day; Settings > Check for updates asks right away. */
 let APP_VERSION = '';
-// a Linux distribution's package: its package manager updates Soranix
+// a Linux distribution's package: its package manager updates Sóng Nhạc
 let UPD_MANAGED = false;
 window.desktop?.updateManaged?.().then(v => { UPD_MANAGED = !!v; }).catch(() => {});
 /* While an update downloads, the player's display takes turns: 5 seconds of the download's
@@ -7337,10 +7337,11 @@ const notesText = md => String(md || '').replace(/\r/g, '')
   .split('\n').map(l => l.trim()).filter(l => l && !/^what'?s new:?$/i.test(l))
   // bullets as dots, and a gap above each heading
   .map((l, i) => (/^[-*]\s/.test(l) ? '• ' + l.slice(2) : (i ? '\n' : '') + l.toUpperCase())).join('\n');
+const updateRepo = async () => await window.desktop?.updateRepo?.() || 'hiepphamdetectcoffee-cmd/songnhac';
 async function notesFor(version) {
   const saved = LS.get('notes:' + version);
   if (saved) return saved;
-  const r = await fetch(`https://api.github.com/repos/mixooo/Soranix/releases/tags/v${version}`, { headers: { Accept: 'application/vnd.github+json' } });
+  const r = await fetch(`https://api.github.com/repos/${await updateRepo()}/releases/tags/v${version}`, { headers: { Accept: 'application/vnd.github+json' } });
   if (!r.ok) throw new Error('GitHub answered ' + r.status);
   const text = notesText((await r.json()).body);
   if (text) LS.set('notes:' + version, text);
@@ -7351,9 +7352,9 @@ async function showWhatsNew(manual = false) {
   if (!v) return;
   let text = '';
   try { text = await notesFor(v); }
-  catch (e) { if (manual) return winAlert(`The notes for Soranix ${v} couldn't be loaded (${e.message}).\n\nThey're also on github.com/mixooo/Soranix/releases`, { title: "WHAT'S NEW" }); return; }
-  if (!text) { if (manual) winAlert(`No notes were published for Soranix ${v}.`, { title: "WHAT'S NEW" }); return; }
-  winAlert(text, { title: `WHAT'S NEW IN SORANIX ${v}`, ok: 'Close', wide: true });
+  catch (e) { if (manual) return winAlert(`The notes for Sóng Nhạc ${v} couldn't be loaded (${e.message}).\n\nThey're also on github.com/${await updateRepo()}/releases`, { title: "WHAT'S NEW" }); return; }
+  if (!text) { if (manual) winAlert(`No notes were published for Sóng Nhạc ${v}.`, { title: "WHAT'S NEW" }); return; }
+  winAlert(text, { title: `WHAT'S NEW IN SÓNG NHẠC ${v}`, ok: 'Close', wide: true });
 }
 function whatsNewAfterUpdate() {
   const v = APP_VERSION, seen = LS.get('seenVersion');
@@ -7375,19 +7376,22 @@ window.desktop?.onUpdate?.(async m => {
     if (!m.manual && !m.launch && later?.version === m.version && Date.now() - later.at < DAY) return;
     const notes = plainNotes(m.notes);
     const yes = await winConfirm(
-      `Soranix ${m.version} is available (you have ${m.current}).\n\n` +
+      `Sóng Nhạc ${m.version} is available (you have ${m.current}).\n\n` +
       (notes ? `What's new:\n${notes}\n\n` : '') +
-      `Install it now? Soranix downloads it (${m.sizeMB} MB), checks it, closes, updates and starts again.`,
+      `Install it now? Sóng Nhạc downloads it (${m.sizeMB} MB), checks it, closes, updates and starts again.`,
       { title: 'UPDATE AVAILABLE', ok: 'Install', cancel: 'Later', wide: true });
     if (yes) { LS.set('notes:' + m.version, notesText(m.notes)); Object.assign(UPDL,{ on: true, version: m.version, pct: 0, t0: performance.now() }); window.desktop.installUpdate(); }
     else LS.set('updLater', { version: m.version, at: Date.now() });
   } else if (m.state === 'downloading') { UPDL.pct = m.pct; if (m.version) UPDL.version = m.version; if (!UPDL.on) Object.assign(UPDL, { on: true, t0: performance.now() }); }
-  else if (m.state === 'installing') { UPDL.on = false; showMsg(`INSTALLING SORANIX ${m.version} - BACK IN A FEW SECONDS`, 8000); }
-  else if (m.state === 'none') showMsg(`SORANIX ${m.version} IS THE LATEST VERSION`, 2500);
-  else if (m.state === 'error') (UPDL.on = false), winAlert('The update could not be installed:\n' + m.message + '\n\nYou can also download it from github.com/mixooo/Soranix/releases', { title: 'UPDATE' });
+  else if (m.state === 'installing') { UPDL.on = false; showMsg(`INSTALLING SÓNG NHẠC ${m.version} - BACK IN A FEW SECONDS`, 8000); }
+  else if (m.state === 'none') showMsg(`SÓNG NHẠC ${m.version} IS THE LATEST VERSION`, 2500);
+  else if (m.state === 'error') {
+    UPDL.on = false;
+    updateRepo().then(repo => winAlert(`The update could not be installed:\n${m.message}\n\nYou can also download it from github.com/${repo}/releases`, { title: 'UPDATE' }));
+  }
 });
 
-/* buttons under the taskbar preview (point at Soranix on the taskbar) */
+/* buttons under the taskbar preview (point at Sóng Nhạc on the taskbar) */
 window.desktop?.onThumbCmd?.(cmd => {
   S.activeAt = Date.now();
   if (cmd === 'play') { if (S.track && !S.paused) return; return T.play(); }   // already playing: don't restart the song
@@ -7397,7 +7401,7 @@ window.desktop?.onThumbCmd?.(cmd => {
   if (T[cmd]) T[cmd]();
 });
 /* Settings > Lower music while someone talks: the desktop app's sound helper watches voice chat
-   apps (Discord, TeamSpeak, Mumble, Teams...) and turns Soranix down while one plays sound, then
+   apps (Discord, TeamSpeak, Mumble, Teams...) and turns Sóng Nhạc down while one plays sound, then
    back up. Off by default. (A game's own voice chat is part of the game's sound, so it can't be
    told apart from the game.) */
 function setDuck(v, quiet = false) {
@@ -7428,7 +7432,7 @@ if (LS.get('globalKeys', false)) setGlobalKeys(true, true);
 const away = () => S.paused !== false && Date.now() - (S.activeAt || Date.now()) > 20 * 60000;
 
 /* ------------------------------------------------------------------ cleanup of saved copies
-   Once a day: anything not opened for 60 days is deleted, and if Soranix's storage ever goes
+   Once a day: anything not opened for 60 days is deleted, and if Sóng Nhạc's storage ever goes
    over 50 MB, the least recently used quarter goes too. */
 async function cleanSaved() {
   if (Date.now() - LS.get('dbCleanAt', 0) < DAY) return;
@@ -7480,8 +7484,8 @@ const OS_NAME = { darwin: 'your Mac', linux: 'your computer' }[window.desktop?.p
 window.desktop?.tray?.().then(r => { TRAYS = r; }).catch(() => {});
 async function setTray(change) {
   try { TRAYS = await window.desktop.tray(change); } catch (e) { return showMsg('COULD NOT CHANGE IT: ' + e.message.toUpperCase(), 3000); }
-  if ('tray' in change) showMsg(TRAYS.tray ? 'CLOSE KEEPS SORANIX IN THE TRAY' : 'CLOSE QUITS SORANIX', 2500);
-  if ('startup' in change) showMsg(TRAYS.startup ? `SORANIX OPENS WHEN ${OS_NAME.toUpperCase()} STARTS` : `SORANIX NO LONGER OPENS WITH ${OS_NAME.toUpperCase()}`, 2500);
+  if ('tray' in change) showMsg(TRAYS.tray ? 'CLOSE KEEPS SÓNG NHẠC IN THE TRAY' : 'CLOSE QUITS SÓNG NHẠC', 2500);
+  if ('startup' in change) showMsg(TRAYS.startup ? `SÓNG NHẠC OPENS WHEN ${OS_NAME.toUpperCase()} STARTS` : `SÓNG NHẠC NO LONGER OPENS WITH ${OS_NAME.toUpperCase()}`, 2500);
 }
 /* Settings > Song on the taskbar button and Song popup (both off until turned on). One check a
    second of what plays, whatever the service: S.track / S.pos / S.dur are kept by each of them. */
@@ -7490,7 +7494,7 @@ function songExtrasTick() {
   const t = S.track, on = !!t && !S.stopped;
   const artist = t ? (t.artists || []).map(a => a.name).join(', ') : '';
   if (window.desktop?.taskbarSong) {
-    if (LS.get('taskbarSong', false) && on) window.desktop.taskbarSong({ title: `${artist ? artist + ' - ' : ''}${t.name} - Soranix`, pos: curPos(), dur: S.dur, paused: !!S.paused });
+    if (LS.get('taskbarSong', false) && on) window.desktop.taskbarSong({ title: `${artist ? artist + ' - ' : ''}${t.name} - Sóng Nhạc`, pos: curPos(), dur: S.dur, paused: !!S.paused });
     else if (songExtrasLast) window.desktop.taskbarSong(null);
     songExtrasLast = LS.get('taskbarSong', false) && on ? 'on' : '';
   }
@@ -7547,10 +7551,10 @@ function resumeCuePlay() {
   return true;
 }
 
-/* Settings > Sound output: which speakers or headphones Soranix plays to. Kept by name: each
+/* Settings > Sound output: which speakers or headphones Sóng Nhạc plays to. Kept by name: each
    frame that plays (Spotify's player, YouTube Music, this page) finds that device itself. */
-/* Settings > Startup sound: a sound file of your own (none comes with Soranix), played once when
-   Soranix starts, at the player's volume and on Settings > Sound output. Not when the player
+/* Settings > Startup sound: a sound file of your own (none comes with Sóng Nhạc), played once when
+   Sóng Nhạc starts, at the player's volume and on Settings > Sound output. Not when the player
    restarts to switch services (sessionStorage lasts through those reloads, not a new start). */
 async function startupSound(test = false) {
   if (!window.desktop?.startupSound) return;

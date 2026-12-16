@@ -1,16 +1,16 @@
-/* Soranix: TuneIn radio (live stations and podcasts), the background part.
+/* Sóng Nhạc: TuneIn radio (live stations and podcasts), the background part.
    Uses TuneIn's public RadioTime OPML API (opml.radiotime.com, JSON with render=json): no account
    and no key. It is not an official, documented API, so TuneIn may change it.
    Answers come back in the same shapes as Navidrome / Plex / SoundCloud, so the player, equalizer,
    visualizer and playlists treat a station like any other song (a live one, with no length).
-   Favorite stations are kept on this PC in tunein.json in Soranix's settings folder. */
+   Favorite stations are kept on this PC in tunein.json in Sóng Nhạc's settings folder. */
 const fs = require('fs');
 const path = require('path');
 // the song on air: read from the stream as Radio's stations are (radio-main.js)
 const { songOnAir, icyTitleFetch } = require('./radio-main');
 
 const API = 'https://opml.radiotime.com';
-// the stream kinds Soranix can play (without this TuneIn answers some stations with a
+// the stream kinds Sóng Nhạc can play (without this TuneIn answers some stations with a
 // "not compatible" message instead of their stream)
 const FORMATS = 'mp3,aac,ogg,hls';
 
@@ -40,7 +40,7 @@ function register(ipcMain, app, { icyTitle = icyTitleFetch, onStream = () => {} 
     catch { throw new Error('Could not reach TuneIn. Check your internet.'); }
     if (!r.ok) throw new Error(`TuneIn answered ${r.status}.`);
     const j = await r.json().catch(() => null);
-    if (!j) throw new Error('TuneIn sent an answer Soranix could not read.');
+    if (!j) throw new Error('TuneIn sent an answer Sóng Nhạc could not read.');
     const st = String(j.head?.status || '200');
     if (st !== '200') throw new Error(j.head?.fault || `TuneIn answered ${st}.`);
     const body = Array.isArray(j.body) ? j.body : [];

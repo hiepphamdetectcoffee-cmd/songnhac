@@ -1,7 +1,7 @@
-/* Soranix: the local API as an MCP server (POST /mcp), so AI agents (Claude Code and others) can
+/* Sóng Nhạc: the local API as an MCP server (POST /mcp), so AI agents (Claude Code and others) can
    see what plays and press the player's buttons:
 
-     claude mcp add --transport http soranix http://127.0.0.1:8889/mcp --header "Authorization: Bearer <token>"
+     claude mcp add --transport http songnhac http://127.0.0.1:8889/mcp --header "Authorization: Bearer <token>"
 
    Same door as the rest of the API: api-main.js lets a request in here only from this computer,
    with the token and without an Origin. Tools only, nothing kept between requests, no dependency.
@@ -13,22 +13,22 @@
 const MODERN = ['2026-07-28'];
 const LEGACY = ['2025-11-25', '2025-06-18', '2025-03-26'];
 const META = 'io.modelcontextprotocol/';
-const INSTRUCTIONS = 'Soranix is the music player on this computer (Spotify, YouTube Music, local files, radio and more). '
+const INSTRUCTIONS = 'Sóng Nhạc is the music player on this computer (Spotify, YouTube Music, local files, radio and more). '
   + 'get_status says what plays; control presses its buttons; set_volume sets its volume.';
 
 // why the player said no, for the agent (api.js's refusals)
 const REASONS = {
-  player_not_ready: 'The player is not ready: a service has to be open and signed in, in Soranix.',
-  nothing_to_play: 'Nothing to play: start a song in Soranix first.',
-  page_not_ready: 'Soranix did not answer (it may be switching services). Try again in a few seconds.',
-  timeout: 'Soranix did not answer (it may be switching services). Try again in a few seconds.',
+  player_not_ready: 'The player is not ready: a service has to be open and signed in, in Sóng Nhạc.',
+  nothing_to_play: 'Nothing to play: start a song in Sóng Nhạc first.',
+  page_not_ready: 'Sóng Nhạc did not answer (it may be switching services). Try again in a few seconds.',
+  timeout: 'Sóng Nhạc did not answer (it may be switching services). Try again in a few seconds.',
   player_error: 'The player could not do it.',
 };
 
 const tools = buttons => [
   {
     name: 'get_status', title: 'What plays',
-    description: 'What Soranix plays now: state (playing, paused or stopped), service, track (title, artists, album, cover URL), '
+    description: 'What Sóng Nhạc plays now: state (playing, paused or stopped), service, track (title, artists, album, cover URL), '
       + 'position_ms and duration_ms (0 for a live station), volume (0-100), shuffle and repeat. '
       + 'After a stop, track is still the last song: go by state.',
     inputSchema: { type: 'object', additionalProperties: false },
@@ -83,7 +83,7 @@ const headerValue = v => {
 };
 
 /* One JSON-RPC message, already read. Answers { status, body }; no body: 202, nothing to say.
-   ask(command, value) puts it to the player; buttons: the commands it takes; version: Soranix's. */
+   ask(command, value) puts it to the player; buttons: the commands it takes; version: Sóng Nhạc's. */
 async function answer(msg, headers, { ask, buttons, version }) {
   const reply = (status, id, result) => ({ status, body: { jsonrpc: '2.0', id, result } });
   const error = (status, id, code, message, data) => ({ status, body: { jsonrpc: '2.0', id: id ?? null, error: { code, message, ...(data ? { data } : {}) } } });
@@ -91,7 +91,7 @@ async function answer(msg, headers, { ask, buttons, version }) {
   const { id, method } = msg;
   const params = msg.params && typeof msg.params === 'object' ? msg.params : {};
   if (id === undefined) return { status: 202 };   // a notification (initialized, cancelled): nothing to answer
-  const info = { name: 'soranix', title: 'Soranix', version: version || '' };
+  const info = { name: 'songnhac', title: 'Sóng Nhạc', version: version || '' };
 
   // the old way in: initialize, once (nothing to remember: every request after it is answered alone)
   if (method === 'initialize') {
@@ -133,13 +133,13 @@ async function answer(msg, headers, { ask, buttons, version }) {
 /* Settings > Local API > MCP: what to paste, for the agents most people use. Each one holds the
    token. (One line where the agent takes the header on its command line; else its config.) */
 const SETUPS = {
-  claude: (url, auth) => `claude mcp add --transport http soranix ${url} --header "Authorization: ${auth}"`,
-  copilot: (url, auth) => `copilot mcp add --transport http --header "Authorization: ${auth}" soranix ${url}`,
-  gemini: (url, auth) => `gemini mcp add --scope user --transport http --header "Authorization: ${auth}" soranix ${url}`,
+  claude: (url, auth) => `claude mcp add --transport http songnhac ${url} --header "Authorization: ${auth}"`,
+  copilot: (url, auth) => `copilot mcp add --transport http --header "Authorization: ${auth}" songnhac ${url}`,
+  gemini: (url, auth) => `gemini mcp add --scope user --transport http --header "Authorization: ${auth}" songnhac ${url}`,
   // ~/.codex/config.toml
-  codex: (url, auth) => `[mcp_servers.soranix]\nurl = "${url}"\nhttp_headers = { "Authorization" = "${auth}" }\n`,
+  codex: (url, auth) => `[mcp_servers.songnhac]\nurl = "${url}"\nhttp_headers = { "Authorization" = "${auth}" }\n`,
   // one entry, for "servers" (VS Code) or "mcpServers" (Cursor and most others)
-  json: (url, auth) => `"soranix": {\n  "type": "http",\n  "url": "${url}",\n  "headers": { "Authorization": "${auth}" }\n}`,
+  json: (url, auth) => `"songnhac": {\n  "type": "http",\n  "url": "${url}",\n  "headers": { "Authorization": "${auth}" }\n}`,
 };
 const setup = (client, url, token) => (Object.hasOwn(SETUPS, client) && token ? SETUPS[client](url, `Bearer ${token}`) : '');
 

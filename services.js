@@ -1,4 +1,4 @@
-/* Soranix: what kind of service each one is, for whatever shows them outside the player's own
+/* Sóng Nhạc: what kind of service each one is, for whatever shows them outside the player's own
    windows (remote.js: the car with Android Auto, later the local API).
    kind: ondemand (songs and lists you pick), library (your own music: a server or files), live
    (radio stations, live), stations (Pandora: stations that pick the songs).

@@ -1,10 +1,10 @@
 /* ---------- Skins: classic Winamp 2 skins (.wsz) ----------
-   A .wsz is a ZIP of pictures (BMP) and a few text files. Soranix's player, equalizer and playlist
+   A .wsz is a ZIP of pictures (BMP) and a few text files. Sóng Nhạc's player, equalizer and playlist
    copy Winamp 2's layout, so a skin's pictures go straight onto them, at Winamp's own positions
    (the same sprite map Winamp, Webamp and spotifast use). The other windows (library, lyrics,
    queue...) wear the skin's general window frame (gen.bmp) and colours (genex.bmp, pledit.txt),
-   as Winamp's own extra windows did; a skin without those keeps Soranix's frame, in its colours.
-   Skins live in the Skins folder (main menu > Skins > Open the skins folder), or drop a .wsz on Soranix.
+   as Winamp's own extra windows did; a skin without those keeps Sóng Nhạc's frame, in its colours.
+   Skins live in the Skins folder (main menu > Skins > Open the skins folder), or drop a .wsz on Sóng Nhạc.
    Loaded before app.js; started from boot (skinStart). */
 const SKIN = { on: false, name: '', img: {}, url: {}, cut: {}, colors: {}, vis: [], ready: null };
 
@@ -80,12 +80,12 @@ function skinColors(bm, x, y, w, h) {
 }
 // the colour of the skin's own LCD letters (text.bmp): in its top row of letters the background is
 // the most common colour, the letters the most common of the rest that stands apart from it (not a
-// second background shade). Soranix draws the title on main.bmp's display, so it has to read there
+// second background shade). Sóng Nhạc draws the title on main.bmp's display, so it has to read there
 // too: if it doesn't, another of text.bmp's colours, or green, white or black, that does.
 function skinTextColor(bm, main) {
   const n = skinColors(bm, 0, 0, 155, 6);
   const rgb = ([k]) => `rgb(${k})`, rest = n.slice(1).map(rgb);
-  // (no text.bmp, or one without letters: Soranix's green, checked the same way)
+  // (no text.bmp, or one without letters: Sóng Nhạc's green, checked the same way)
   let col = n.length ? rest.find(c => skinContrast(c, rgb(n[0])) >= 2) || rest[0] || '#00e000' : '#00e000';
   const under = skinColors(main, 111, 27, 154, 6)[0];
   if (under && !(skinContrast(col, rgb(under)) >= 2))
@@ -130,7 +130,7 @@ async function skinApply(name) {
   };
   // without genex.bmp: the playlist's colours stand in
   if (!gx) Object.assign(col, { itemBg: col.plBg, itemFg: col.plNormal, winBg: col.plBg, btnText: col.plNormal, winText: col.plNormal, divider: col.plNormal, selBg: col.plSel, headBg: col.plBg, headText: col.plNormal, scrollFg: col.plNormal, scrollBg: col.plBg });
-  // a skin's button text is meant for its own button picture; Soranix draws buttons in the list
+  // a skin's button text is meant for its own button picture; Sóng Nhạc draws buttons in the list
   // header's colour, so text that can't be read on it becomes the header's own text colour (or white / black)
   if (col.headBg && !(skinContrast(col.btnText, col.headBg) >= 3))
     col.btnText = [col.headText, '#ffffff', '#000000'].find(t => t && skinContrast(t, col.headBg) >= 4.5) || col.headText;
@@ -168,12 +168,12 @@ async function skinApply(name) {
   if (typeof setLyricsTheme === 'function') { const t = LS.get('lyrTheme', 'green'); setLyricsTheme(t === 'green' ? 'skin' : t, true); }
   if (typeof setChatTheme === 'function') { const t = LS.get('chatTheme') || LS.get('lyrTheme', 'green'); setChatTheme(t === 'green' ? 'skin' : t, true); }
 }
-// Settings > Soranix's logo on skins (off: the skin shows its own). Only the picture changes: a
+// Settings > Sóng Nhạc's logo on skins (off: the skin shows its own). Only the picture changes: a
 // click in that corner still switches the music service
 function setSkinBadge(on) {
   LS.set('skinBadge', on);
   document.body.classList.toggle('sk-ownlogo', SKIN.on && !on);
-  showMsg(on ? 'LOGO: SORANIX' : "LOGO: THE SKIN'S OWN", 1500);
+  showMsg(on ? 'LOGO: SÓNG NHẠC' : "LOGO: THE SKIN'S OWN", 1500);
 }
 function skinOff(keepName) {
   if (!SKIN.on && !$('#skin-css')) return;
@@ -209,7 +209,7 @@ function skinEqSliders() {
     s.style.backgroundPosition = `${-(13 + (n % 14) * 15)}px ${-(164 + Math.floor(n / 14) * 65)}px`;
   });
 }
-// the time in the skin's digits (numbers.bmp, or nums_ex.bmp); false = no digits: Soranix's own
+// the time in the skin's digits (numbers.bmp, or nums_ex.bmp); false = no digits: Sóng Nhạc's own
 function skinTime(c, m, s, lit, minus) {
   const bm = SKIN.img.nums_ex || SKIN.img.numbers; if (!SKIN.on || !bm) return false;
   c.clearRect(0, 0, c.canvas.width, c.canvas.height);
@@ -237,9 +237,9 @@ function skinEqCurve(c, W, H, pts) {
   return true;
 }
 
-/* ---- main menu > Skins, and dropping a .wsz on Soranix */
+/* ---- main menu > Skins, and dropping a .wsz on Sóng Nhạc */
 let SKIN_LIST = [], SKIN_BUILTIN = [];
-// the skin Soranix wears until you pick another (one of the skins that come with it)
+// the skin Sóng Nhạc wears until you pick another (one of the skins that come with it)
 const SKIN_DEFAULT = 'Classic.wsz';
 async function skinItems() {
   try { SKIN_LIST = await window.desktop.skins('list'); } catch { SKIN_LIST = []; }
@@ -247,8 +247,8 @@ async function skinItems() {
   const item = n => ({ label: n.replace(/\.(wsz|zip)$/i, '').replace(/_/g, ' '), check: SKIN.name === n, fn: () => skinUse(n) });
   const mine = SKIN_LIST.filter(n => !SKIN_BUILTIN.includes(n));
   return [
-    { label: 'Soranix (no skin)', check: !SKIN.on, fn: () => { skinOff(); showMsg('SKIN: SORANIX', 1500); } },
-    // the classic one and its colours first, then the rest that come with Soranix
+    { label: 'Sóng Nhạc (no skin)', check: !SKIN.on, fn: () => { skinOff(); showMsg('SKIN: SÓNG NHẠC', 1500); } },
+    // the classic one and its colours first, then the rest that come with Sóng Nhạc
     ...SKIN_BUILTIN.filter(n => /^Classic\b/i.test(n)).sort((a, b) => (b === SKIN_DEFAULT) - (a === SKIN_DEFAULT)).map(item),
     ...SKIN_BUILTIN.filter(n => !/^Classic\b/i.test(n)).map(item),
     ...(mine.length ? ['-', ...mine.map(item)] : []),
@@ -274,20 +274,20 @@ function skinPickFile() {
 }
 async function skinRemove() {
   const n = SKIN.name; if (!n) return;
-  if (!await winConfirm(`Remove the skin "${n}" from Soranix's skins folder?`, { title: 'SKIN', ok: 'Remove' })) return;
+  if (!await winConfirm(`Remove the skin "${n}" from Sóng Nhạc's skins folder?`, { title: 'SKIN', ok: 'Remove' })) return;
   skinOff(); await window.desktop.skins('remove', n).catch(() => {}); showMsg('SKIN REMOVED', 1500);
 }
 function skinStart() {
   if (!window.desktop?.skins) return;
-  // a .wsz dropped on Soranix: installed and worn
+  // a .wsz dropped on Sóng Nhạc: installed and worn
   addEventListener('dragover', e => { if ([...(e.dataTransfer?.types || [])].includes('Files')) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
   addEventListener('drop', e => {
     const f = [...(e.dataTransfer?.files || [])].find(f => /\.(wsz|zip)$/i.test(f.name)); if (!f) return;
     e.preventDefault(); e.stopPropagation(); skinAdd(f);
   }, true);
-  // (the windows stay hidden until it's on: no flash of Soranix's own look on start or when
+  // (the windows stay hidden until it's on: no flash of Sóng Nhạc's own look on start or when
   // switching service, which restarts the page)
-  // Soranix wears the Classic skin by default (once for everyone; "Soranix (no skin)" in
+  // Sóng Nhạc wears the Classic skin by default (once for everyone; "Sóng Nhạc (no skin)" in
   // Skins still takes it off, and that choice stays)
   if (!LS.get('skinDefV1')) { LS.set('skinDefV1', true); if (!LS.get('skin', '')) LS.set('skin', SKIN_DEFAULT); }
   const n = LS.get('skin', ''); if (n) SKIN.ready = skinApply(n).catch(e => { console.warn('skin:', e); window.__skinErr = String(e?.stack || e); skinOff(); });
@@ -373,7 +373,7 @@ body.skinned #w-main #tog-pl{left:242px;top:44px;width:23px;height:12px;backgrou
 body.skinned #w-main #tog-pl:active{background-position:-69px -61px}
 body.skinned #w-main #tog-pl.on{background-position:-23px -73px} body.skinned #w-main #tog-pl.on:active{background-position:-69px -73px}
 /* mini mode: the skin's own windowshade bar (titlebar.bmp 27,29; inactive 27,42), one 14px strip.
-   Soranix's mini controls sit on the skin's pictures: song + time in its black display, the five
+   Sóng Nhạc's mini controls sit on the skin's pictures: song + time in its black display, the five
    small buttons, the position slot (thumb: titlebar.bmp 20,36); the shade button goes back to the
    full player. The volume has no place in it (the mouse wheel still sets it). */
 body.skinned #w-main.minibar .zoom{border:none;box-shadow:none;background:none;height:14px}
@@ -402,9 +402,9 @@ body.skinned #w-main.minibar .mini-vol{display:none}
 body.skinned #w-main.minibar .mini-seek{left:226px;top:4px;right:auto;bottom:auto;width:17px;height:7px;background:none}
 body.skinned #w-main.minibar .mini-seek i{background:none;min-width:3px}
 body.skinned #w-main.minibar .mini-seek i::after{content:"";position:absolute;right:0;top:0;width:3px;height:7px;background:var(--sk-titlebar) -20px -36px no-repeat}
-/* (Soranix's own Up Next and Discord buttons are in the library's header, in the skin's colours) */
+/* (Sóng Nhạc's own Up Next and Discord buttons are in the library's header, in the skin's colours) */
 /* the service badge (click: switch Spotify / YouTube Music / SoundCloud / Local) is the skin's
-   own logo, or Soranix's in the service's colour drawn over it (Settings > Soranix's logo on skins) */
+   own logo, or Sóng Nhạc's in the service's colour drawn over it (Settings > Sóng Nhạc's logo on skins) */
 body.skinned #w-main .badge{left:247px;top:73px}
 body.skinned #w-main .badge::after{display:none}
 body.skinned.sk-ownlogo #w-main #acct.badge{background:none!important;filter:none}
@@ -518,7 +518,7 @@ body.skinned .lyrs-k.synced{color:var(--sk-c-itemFg)}
 body.skinned .lyrs-list::-webkit-scrollbar-thumb,body.skinned .dlg-msg::-webkit-scrollbar-thumb{background:var(--sk-c-scrollFg)}
 body.skinned .lyrs-list::-webkit-scrollbar-track,body.skinned .dlg-msg::-webkit-scrollbar-track{background:var(--sk-c-scrollBg)}
 body.skinned .lyrs-list,body.skinned .dlg-msg{scrollbar-color:var(--sk-c-scrollFg) var(--sk-c-scrollBg)}
-/* About Soranix: tabs and boxes in the skin's colours */
+/* About Sóng Nhạc: tabs and boxes in the skin's colours */
 body.skinned .about-tab{background:var(--sk-c-headBg);color:var(--sk-c-btnText);border-color:var(--sk-c-divider)}
 body.skinned .about-tab.on{background:var(--sk-c-selBg);color:var(--sk-c-itemFg)}
 body.skinned .about-box{background:var(--sk-c-itemBg);color:var(--sk-c-itemFg);border-color:var(--sk-c-divider);box-shadow:none;scrollbar-color:var(--sk-c-scrollFg) var(--sk-c-scrollBg)}

@@ -1,5 +1,5 @@
-/* Soranix: Plex Media Server (music libraries) in gold (#E5A00D).
-   Works like SoundCloud / Navidrome mode: Soranix plays the Plex audio stream directly in
+/* Sóng Nhạc: Plex Media Server (music libraries) in gold (#E5A00D).
+   Works like SoundCloud / Navidrome mode: Sóng Nhạc plays the Plex audio stream directly in
    SC_LOCAL's <audio> element so the equalizer, visualizer and MilkDrop all work; plex-main.js
    handles Plex.tv PIN auth, server discovery, and API calls. Loaded after navidrome.js. */
 // (errors arrive as "Error invoking remote method 'pxapi': Error: ...": only the message itself is kept)
