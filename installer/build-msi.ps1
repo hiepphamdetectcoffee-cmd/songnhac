@@ -29,6 +29,7 @@ if ($LASTEXITCODE) { throw "candle failed" }
 
 # 3) link into the .msi (ICE validation skipped: it doesn't understand per-user file components)
 $msi = Join-Path $out "songnhac-$version.msi"
-& (Join-Path $wix 'light.exe') -nologo -sval -ext WixUIExtension -ext WixUtilExtension -spdb -out $msi (Join-Path $obj 'songnhac.wixobj') (Join-Path $obj 'files.wixobj')
+& (Join-Path $wix 'light.exe') -nologo -sval -ext WixUIExtension -ext WixUtilExtension -cultures:en-us `
+  -loc (Join-Path $root 'installer\WixUI.wxl') -spdb -out $msi (Join-Path $obj 'songnhac.wixobj') (Join-Path $obj 'files.wixobj')
 if ($LASTEXITCODE) { throw "light failed" }
 "Built $msi ({0:N0} MB)" -f ((Get-Item $msi).Length / 1MB)
