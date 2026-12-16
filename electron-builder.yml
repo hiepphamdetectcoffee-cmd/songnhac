@@ -60,6 +60,7 @@ dmg:
 linux:
   icon: icons/icon-512.png
   category: AudioVideo
+  syncDesktopName: true
   # the see-through, click-through windows need X11 (XWayland on Wayland desktops)
   executableArgs: ["--ozone-platform=x11"]
   synopsis: Trình phát nhạc kiểu cổ điển cho máy tính

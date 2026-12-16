@@ -1,6 +1,7 @@
 {
   "name": "songnhac",
   "productName": "Sóng Nhạc",
+  "desktopName": "songnhac.desktop",
   "version": "1.0.349",
   "private": true,
   "license": "MIT",
