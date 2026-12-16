@@ -85,8 +85,8 @@ const isNewer = (a, b) => {
   for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
   return false;
 };
-const ghText = async url => { const r = await fetch(url, { headers: { 'User-Agent': 'songnhac-Updater', Accept: 'application/vnd.github+json' } }); if (!r.ok) throw new Error('GitHub answered ' + r.status); return r.text(); };
-const ghJson = async url => JSON.parse(await ghText(url));
+const ghFetch = url => fetch(url, { headers: { 'User-Agent': 'songnhac-Updater', Accept: 'application/vnd.github+json' } });
+const ghText = async url => { const r = await ghFetch(url); if (!r.ok) throw new Error('GitHub answered ' + r.status); return r.text(); };
 // where the MSI installs Sóng Nhạc (per-user), started again after an update
 const installedExe = () => path.join(process.env.LOCALAPPDATA || '', 'Programs', 'songnhac', 'songnhac.exe');
 // Links clicked in the app open in your browser, but only web and email links: a link from
@@ -2842,7 +2842,13 @@ app.whenReady().then(async () => {
   async function checkForUpdate(manual = false, launch = false) {
     if (UPD.busy || MANAGED) return;
     try {
-      const rel = await ghJson(`https://api.github.com/repos/${REPO}/releases/latest`);
+      const response = await ghFetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+      if (response.status === 404) {
+        if (manual) say({ state: 'none', version: app.getVersion() });
+        return;
+      }
+      if (!response.ok) throw new Error('GitHub answered ' + response.status);
+      const rel = await response.json();
       const version = String(rel.tag_name || '').replace(/^v/, '');
       // Windows: the MSI and its .sha256 file; Mac and Linux: this system's package and the SHA-256 GitHub keeps of it
       const msi = PORTED ? PORTED.pickAsset(rel.assets) : (rel.assets || []).find(a => /\.msi$/i.test(a.name));
