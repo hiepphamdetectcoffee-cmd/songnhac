@@ -1868,6 +1868,7 @@
   "✓ Following": "✓ Đang theo dõi",
   "⟳ Refresh · updated __I18N_0__": "⟳ Làm mới · cập nhật __I18N_0__",
   "Original project:": "Dự án gốc:",
+  "Soranix __I18N_0__ (upstream history)": "Soranix __I18N_0__ (lịch sử dự án gốc)",
   "@values": {
     "*|Local player": "Nhạc trên máy",
     "*|on (changes at restart)": "bật (thay đổi sau khi khởi động lại)",

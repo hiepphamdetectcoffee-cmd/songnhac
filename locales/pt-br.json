@@ -1912,6 +1912,7 @@
   "loading": "carregando",
   "Sound files": "Arquivos de som",
   "Original project:": "Projeto original:",
+  "Soranix __I18N_0__ (upstream history)": "Soranix __I18N_0__ (histórico do projeto original)",
   "@values": {
     "*|Local player": "Player local",
     "*|on (changes at restart)": "ligado (passa a valer ao reiniciar)",

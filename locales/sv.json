@@ -1912,6 +1912,7 @@
   "loading": "läser in",
   "Sound files": "Ljudfiler",
   "Original project:": "Originalprojekt:",
+  "Soranix __I18N_0__ (upstream history)": "Soranix __I18N_0__ (originalprojektets historik)",
   "@values": {
     "*|Local player": "Lokal spelare",
     "*|on (changes at restart)": "på (börjar gälla efter omstart)",

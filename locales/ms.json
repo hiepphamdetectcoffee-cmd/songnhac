@@ -1868,6 +1868,7 @@
   "loading": "sedang dimuatkan",
   "Sound files": "Fail bunyi",
   "Original project:": "Projek asal:",
+  "Soranix __I18N_0__ (upstream history)": "Soranix __I18N_0__ (sejarah projek asal)",
   "@values": {
     "*|Local player": "Pemain setempat",
     "*|on (changes at restart)": "hidup (berubah selepas mula semula)",

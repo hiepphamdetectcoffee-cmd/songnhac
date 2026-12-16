@@ -1912,6 +1912,7 @@
   "loading": "загрузка",
   "Sound files": "Звуковые файлы",
   "Original project:": "Исходный проект:",
+  "Soranix __I18N_0__ (upstream history)": "Soranix __I18N_0__ (история исходного проекта)",
   "@values": {
     "*|Local player": "Локальный плеер",
     "*|on (changes at restart)": "вкл. (изменения при перезапуске)",

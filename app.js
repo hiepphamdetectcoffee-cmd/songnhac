@@ -4576,6 +4576,10 @@ function aboutNotes(md, mark) {
   }
   return html + (list ? '</ul>' : '');
 }
+function aboutVersionLabel(release, current) {
+  if (release.upstream) return `Soranix ${release.v} (upstream history)`;
+  return `Sóng Nhạc ${release.v}${release.v === current ? ' (this one)' : ''}`;
+}
 async function showAbout(tab = 'about') {
   const ver = APP_VERSION || (await window.desktop?.appVersion?.().catch(() => '')) || '';
   $('.dlg-back .about-dlg')?.closest('.dlg-back')?.remove();
@@ -4600,7 +4604,7 @@ async function showAbout(tab = 'about') {
     `<div class="about-page" data-page="keys"><div class="about-box about-keys"><table>${ABOUT_KEYS.map(k => typeof k === 'string'
       ? `<tr class="kh"><td colspan="2">${esc(k)}</td></tr>` : `<tr><td>${esc(k[0])}</td><td>${esc(k[1])}</td></tr>`).join('')}</table></div></div>` +
     `<div class="about-page" data-page="history">` +
-    `<div class="about-hbar"><select data-v>${vers.map((x, i) => `<option value="${i}">Sóng Nhạc ${esc(x.v)}${x.v === ver ? ' (this one)' : ''}</option>`).join('')}</select>` +
+    `<div class="about-hbar"><select data-v>${vers.map((x, i) => `<option value="${i}">${esc(aboutVersionLabel(x, ver))}</option>`).join('')}</select>` +
     `<span class="about-date"></span><span class="lyrs-gap"></span><input data-find placeholder="Search..." spellcheck="false"><button class="btn" data-findgo>Search</button></div>` +
     `<div class="about-box about-notes"></div></div>` +
     `<div class="dlg-btns"><button class="btn" data-gh title="All releases on GitHub">Releases on GitHub</button><span class="lyrs-gap"></span><button class="btn" data-c>Close</button></div>` +
@@ -4622,7 +4626,7 @@ async function showAbout(tab = 'about') {
     const x = vers[i]; if (!x) { notes.innerHTML = '<p>No version history in this copy.</p>'; return; }
     sel.value = String(i);
     $('.about-date', back).textContent = 'Released: ' + day(x.date);
-    notes.innerHTML = aboutNotes(x.notes, term); notes.scrollTop = 0;
+    notes.innerHTML = `<div data-no-translate>${aboutNotes(x.notes, term)}</div>`; notes.scrollTop = 0;
     notes.querySelector('mark')?.scrollIntoView({ block: 'center' });
   };
   sel.onchange = () => pick(+sel.value);

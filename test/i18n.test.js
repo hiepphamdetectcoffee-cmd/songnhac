@@ -52,6 +52,20 @@ test('Vietnamese Settings labels translate the selected player and a pending har
   assert.equal(window.I18n.t('Hardware acceleration: on (changes at restart)'), 'Tăng tốc phần cứng: bật (thay đổi sau khi khởi động lại)');
 });
 
+test('About distinguishes Vietnamese fork notes from Soranix upstream history', async () => {
+  const { window } = await loadRenderer();
+  const releases = vm.runInNewContext(read('versions.js') + '\nVERSIONS');
+  const label = vm.runInNewContext(read('app.js').match(/^function aboutVersionLabel[\s\S]+?^}/m)[0] + '\naboutVersionLabel');
+  const current = '1.0.349';
+  const fork = releases.find(release => release.v === current);
+  const older = releases.find(release => release.upstream);
+  assert.match(fork.notes, /Soranix của mixooo.*Việt hóa/);
+  assert.equal(fork.upstream, undefined);
+  assert.ok(releases.every(release => !/Join the Soranix Discord|discord\.gg\/NGJ5wzVEd5/i.test(release.notes)));
+  assert.match(label(fork, current), /^Sóng Nhạc /);
+  assert.equal(window.I18n.t(label(older, current)), `Soranix ${older.v} (lịch sử dự án gốc)`);
+});
+
 test('native labels default to Vietnamese but honor a saved locale and fall back to English', () => {
   const block = read('main.js').match(/^const LANGUAGE_FILE = [\s\S]+?(?=^let refreshNativeMenus)/m)[0];
   const load = (saved, withVietnamese = true) => vm.runInNewContext(
