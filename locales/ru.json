@@ -1911,7 +1911,11 @@
   "You can also download it from github.com/": "Её также можно скачать с github.com/",
   "loading": "загрузка",
   "Sound files": "Звуковые файлы",
+  "Original project:": "Исходный проект:",
   "@values": {
+    "*|Local player": "Локальный плеер",
+    "*|on (changes at restart)": "вкл. (изменения при перезапуске)",
+    "*|off (changes at restart)": "выкл. (изменения при перезапуске)",
     "*|Songs": "Песни",
     "*|Artists": "Исполнители",
     "*|Albums": "Альбомы",

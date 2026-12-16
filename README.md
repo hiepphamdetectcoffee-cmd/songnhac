@@ -495,7 +495,7 @@ lipo -create voice-arm64 voice-x86_64 -output helpers/voice-mac && rm voice-arm6
 
 ## Tín dụng
 
-Electron ([castLabs build with Widevine](https://github.com/castlabs/electron-releases), MIT), [Butterchurn](https://github.com/jberg/butterchurn) và Butterchurn cài sẵn (MIT), [hls.js](https://github.com/video-dev/hls.js) (Apache 2.0), [koffi](https://koffi.dev) (MIT), [LRCLIB](https://lrclib.net), [MusicBrainz](https://musicbrainz.org), Wikipedia, Deezer API, [Radio Browser](https://www.radio-browser.info/), [API Last.fm](https://www.last.fm/api). Các bản tải xuống sử dụng [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Không được cấp phép) và [FFmpeg](https://ffmpeg.org) (GPL), được tải xuống trong lần sử dụng đầu tiên và không được gửi cùng với Sóng Nhạc.
+Electron ([castLabs build with Widevine](https://github.com/castlabs/electron-releases), MIT), [Butterchurn](https://github.com/jberg/butterchurn) và Butterchurn cài sẵn (MIT), [hls.js](https://github.com/video-dev/hls.js) (Apache 2.0), [koffi](https://koffi.dev) (MIT), [LRCLIB](https://lrclib.net), [MusicBrainz](https://musicbrainz.org), Wikipedia, Deezer API, [Radio Browser](https://www.radio-browser.info/), [API Last.fm](https://www.last.fm/api). Các bản tải xuống sử dụng [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) và [FFmpeg](https://ffmpeg.org) (GPL), được tải xuống trong lần sử dụng đầu tiên và không được gửi cùng với Sóng Nhạc.
 
 Giao diện tích hợp: Cổ điển (mặc định) có bốn màu, Bento được phân loại theo [Victhor](https://victhor.deviantart.com/) và Nucleo NLog. Tất cả các quyền vẫn thuộc về tác giả của họ; xem [skins/CREDITS.txt](skins/CREDITS.txt).
 

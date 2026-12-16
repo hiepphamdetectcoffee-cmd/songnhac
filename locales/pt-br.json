@@ -1911,7 +1911,11 @@
   "You can also download it from github.com/": "Você também pode baixá-la em github.com/",
   "loading": "carregando",
   "Sound files": "Arquivos de som",
+  "Original project:": "Projeto original:",
   "@values": {
+    "*|Local player": "Player local",
+    "*|on (changes at restart)": "ligado (passa a valer ao reiniciar)",
+    "*|off (changes at restart)": "desligado (passa a valer ao reiniciar)",
     "*|Songs": "músicas",
     "*|Artists": "artistas",
     "*|Albums": "álbuns",

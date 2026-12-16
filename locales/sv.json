@@ -1911,7 +1911,11 @@
   "You can also download it from github.com/": "Du kan också hämta den från github.com/",
   "loading": "läser in",
   "Sound files": "Ljudfiler",
+  "Original project:": "Originalprojekt:",
   "@values": {
+    "*|Local player": "Lokal spelare",
+    "*|on (changes at restart)": "på (börjar gälla efter omstart)",
+    "*|off (changes at restart)": "av (börjar gälla efter omstart)",
     "*|Songs": "låtar",
     "*|Artists": "artister",
     "*|Albums": "album",

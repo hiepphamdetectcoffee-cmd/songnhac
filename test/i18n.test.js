@@ -45,6 +45,13 @@ test('the renderer honors a saved language and falls back if the Vietnamese cata
   assert.equal((await loadRenderer(undefined, false)).window.I18n.language, 'en');
 });
 
+test('Vietnamese Settings labels translate the selected player and a pending hardware change', async () => {
+  const { window } = await loadRenderer();
+  assert.equal(window.I18n.t('Music service: Local player'), 'Dịch vụ âm nhạc: Nhạc trên máy');
+  assert.equal(window.I18n.t('Hardware acceleration: off (changes at restart)'), 'Tăng tốc phần cứng: tắt (thay đổi sau khi khởi động lại)');
+  assert.equal(window.I18n.t('Hardware acceleration: on (changes at restart)'), 'Tăng tốc phần cứng: bật (thay đổi sau khi khởi động lại)');
+});
+
 test('native labels default to Vietnamese but honor a saved locale and fall back to English', () => {
   const block = read('main.js').match(/^const LANGUAGE_FILE = [\s\S]+?(?=^let refreshNativeMenus)/m)[0];
   const load = (saved, withVietnamese = true) => vm.runInNewContext(

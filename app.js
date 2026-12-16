@@ -4594,7 +4594,9 @@ async function showAbout(tab = 'about') {
     `<div class="about-tabs" role="tablist">${[['about', 'Sóng Nhạc'], ['credits', 'Credits'], ['keys', 'Keyboard shortcuts'], ['history', 'Version history']]
       .map(([k, n]) => `<button class="about-tab" role="tab" data-tab="${k}">${n}</button>`).join('')}</div>` +
     `<div class="about-page" data-page="about"><div class="about-ver">SÓNG NHẠC ${esc(ver)}</div><div class="about-box">${textBox(ABOUT_TEXT)}</div></div>` +
-    `<div class="about-page" data-page="credits"><div class="about-box">${textBox(ABOUT_CREDITS)}</div></div>` +
+    `<div class="about-page" data-page="credits"><div class="about-box">` +
+    `<p><span>Original project:</span> <a href="https://github.com/mixooo/Soranix" target="_blank" rel="noopener" data-no-translate>Soranix · mixooo (MIT)</a></p>` +
+    `${textBox(ABOUT_CREDITS)}</div></div>` +
     `<div class="about-page" data-page="keys"><div class="about-box about-keys"><table>${ABOUT_KEYS.map(k => typeof k === 'string'
       ? `<tr class="kh"><td colspan="2">${esc(k)}</td></tr>` : `<tr><td>${esc(k[0])}</td><td>${esc(k[1])}</td></tr>`).join('')}</table></div></div>` +
     `<div class="about-page" data-page="history">` +

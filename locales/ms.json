@@ -1867,7 +1867,11 @@
   "You can also download it from github.com/": "Anda juga boleh memuat turunnya dari github.com/",
   "loading": "sedang dimuatkan",
   "Sound files": "Fail bunyi",
+  "Original project:": "Projek asal:",
   "@values": {
+    "*|Local player": "Pemain setempat",
+    "*|on (changes at restart)": "hidup (berubah selepas mula semula)",
+    "*|off (changes at restart)": "mati (berubah selepas mula semula)",
     "*|Songs": "Lagu",
     "*|Artists": "Artis",
     "*|Albums": "Album",
