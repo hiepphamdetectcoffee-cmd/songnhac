@@ -1,6 +1,6 @@
-/* Soranix: YouTube Music (test).
+/* Sóng Nhạc: YouTube Music (test).
    At start you pick Spotify or YouTube Music. With YouTube Music, a hidden YouTube Music window
-   (see ytm-bridge.js) plays the music and Soranix's skin controls it: the same player, playlist
+   (see ytm-bridge.js) plays the music and Sóng Nhạc's skin controls it: the same player, playlist
    window, lyrics, mini mode and media keys, with red text instead of green. Spotify isn't asked
    for anything in this mode. Loaded before app.js; everything here runs once app.js is loaded. */
 const YT = { on: false, svc: 'ytm', ready: false, signedIn: false, playlists: [], st: null, last: null, advancing: 0,
@@ -51,7 +51,7 @@ function ytVolHue(v) {
 /* ---------- SoundCloud's player (like Aurora): SoundCloud's own stream links, played here ----------
    main.js asks SoundCloud's web API for the song's stream (a plain file, or HLS, which hls.js plays);
    no SoundCloud page runs for this. It answers the same calls as the YouTube Music window does
-   (state, play, pause, seek...), so the rest of Soranix treats both alike. */
+   (state, play, pause, seek...), so the rest of Sóng Nhạc treats both alike. */
 const SCP = { a: null, hls: null, id: '', meta: null, ended: false, err: '', cued: null };
 function scAudio() {
   if (SCP.a) return SCP.a;
@@ -93,7 +93,7 @@ const SC_LOCAL = {
   pause() { SCP.a?.pause(); },
   seek(ms) { if (SCP.a) { SCP.a.currentTime = Math.max(0, Number(ms) || 0) / 1000; SCP.ended = false; } },
   vol(v) { scAudio().volume = Math.max(0, Math.min(1, Number(v) / 100)); },
-  next() {}, prev() {},   // (Soranix picks the songs itself)
+  next() {}, prev() {},   // (Sóng Nhạc picks the songs itself)
   // play a song: its stream from SoundCloud (got ready in advance when it's the next one)
   async load(id, startMs) {
     const a = scAudio();
@@ -180,7 +180,7 @@ function svcDialog(title, body) {
     `<div class="title"><span class="ridge"></span><span class="tname">${title.toUpperCase()}</span><span class="ridge"></span></div>` +
     `<div class="dlg-body">${body}</div></div>`;
   $('#desktop').appendChild(back);
-  // a normal window like the other pop-ups (the rest of the screen stays usable), but Soranix's
+  // a normal window like the other pop-ups (the rest of the screen stays usable), but Sóng Nhạc's
   // own windows wait for the answer: nothing can play before a service is picked
   const others = [...$('#desktop').children].filter(el => !el.classList.contains('dlg-back') && !el.inert);   // (not other pop-ups, such as What's new)
   others.forEach(el => el.inert = true);
@@ -192,7 +192,7 @@ function svcDialog(title, body) {
 const SVC_CLS = { spotify: 'svc-sp', ytm: 'svc-yt', sc: 'svc-sc', nd: 'svc-nd', px: 'svc-px', rb: 'svc-rb', pd: 'svc-pd', ti: 'svc-ti', lf: 'svc-lf' };   // in the questions' order
 const svcName = k => SVC_SWITCH.find(x => x[0] === k)[2];
 const svcSave = list => { LS.set('svcShow', list); LS.set('svcKnown', SVC_SWITCH.map(x => x[0])); };
-/* "Which services do you use?": once after installing or updating Soranix, and again only when an
+/* "Which services do you use?": once after installing or updating Sóng Nhạc, and again only when an
    update brings a service that wasn't there before. Only the ones ticked show in "Choose your
    music" and in the logo's switch (Settings > Music service changes it later). */
 const svcAllKeys = () => SVC_SWITCH.map(x => x[0]).sort().join();
@@ -202,7 +202,7 @@ function pickServices() {
     const fresh = !LS.get('service', '') && !LS.get('svcShow', null);
     const on = new Set(fresh ? [] : svcShown());
     const { back, close } = svcDialog('Your music services',
-      `<div class="dlg-msg">Which services do you use? Only these will show in Soranix.</div>` +
+      `<div class="dlg-msg">Which services do you use? Only these will show in Sóng Nhạc.</div>` +
       `<div class="svc-pick svc-tick">` + Object.entries(SVC_CLS).map(([k, cls]) =>
         `<button class="btn svc-btn ${cls}" data-s="${k}" role="checkbox"><b class="svc-box"></b><i class="svc-logo"></i>${svcName(k)}</button>`).join('') + `</div>` +
       `<div class="svc-foot-row"><div class="dlg-note">Change this any time in Settings > Music service.</div>` +
@@ -217,7 +217,7 @@ function pickServices() {
     ok.onclick = () => {
       svcSave(SVC_SWITCH.map(x => x[0]).filter(k => on.has(k)));
       LS.set('svcPicked', svcAllKeys());
-      // the service Soranix remembered isn't used any more: it's asked again
+      // the service Sóng Nhạc remembered isn't used any more: it's asked again
       if (!on.has(LS.get('service', ''))) LS.del('service');
       close(); resolve();
     };
@@ -243,7 +243,7 @@ function askService(saved, shown) {
   return new Promise(resolve => {
     const list = Object.keys(SVC_CLS).filter(k => shown.includes(k));
     const { back, close } = svcDialog('Choose your music',
-      `<div class="dlg-msg">What should Soranix play?</div>` +
+      `<div class="dlg-msg">What should Sóng Nhạc play?</div>` +
       `<div class="svc-pick">` + list.map(k => `<button class="btn svc-btn ${SVC_CLS[k]}" data-s="${k}"${k === 'lf' ? ' title="Play local music files from your PC (no sign-in, no internet)"' : ''}><i class="svc-logo"></i>${svcName(k)}</button>`).join('') + `</div>` +
       `<label class="svc-remember"><input type="checkbox" data-r> Remember my choice (change it later in Settings)</label>` +
       `<div class="svc-foot-row"><button class="btn sm" data-edit title="Choose which services show here and in the logo's switch">Edit services</button></div>`);
@@ -302,7 +302,7 @@ function serviceMenu() {
     { label: 'TuneIn (radio)', check: cur === 'ti', disabled: !window.desktop?.tiapi, fn: () => cur !== 'ti' && switchService('ti') },
     '-',
     { label: 'Services to show', sub: svcTickItems },
-    { label: 'Ask every time Soranix starts', check: LS.get('serviceAsk', true), fn: () => LS.set('serviceAsk', !LS.get('serviceAsk', true)) },
+    { label: 'Ask every time Sóng Nhạc starts', check: LS.get('serviceAsk', true), fn: () => LS.set('serviceAsk', !LS.get('serviceAsk', true)) },
   ];
 }
 
@@ -328,7 +328,7 @@ const svcShown = () => {
 };
 
 /* ---------- the logo: a two-position switch, Spotify / YouTube Music ----------
-   Click the logo on the player: a small switch slides out. Pick the other side and Soranix
+   Click the logo on the player: a small switch slides out. Pick the other side and Sóng Nhạc
    switches over (its player restarts in the other service). */
 function serviceSwitch() {
   const old = $('.svcfly'); if (old) { old.remove(); reportShape(); return; }
@@ -557,7 +557,7 @@ const ytPlayer = {
       paused: !(st.ps === 1 || st.ps === 3), position: st.pos, duration: st.dur || item?.dur || 0,
       shuffle: S.shuffle, repeat_mode: S.repeat, context: null,
       track_window: { current_track: {
-        // a song from Soranix's own list: its title, artists, album and cover are known exactly
+        // a song from Sóng Nhạc's own list: its title, artists, album and cover are known exactly
         uri: W().pre + sid, id: sid, name: item?.name || st.title || '', duration_ms: st.dur,
         artists: item ? item.artists.map(a => ({ name: a.name, uri: '' }))
           : (st.artist || '').split(/\s*,\s*|\s+&\s+/).filter(Boolean).map(n => ({ name: n, uri: '' })),
@@ -568,7 +568,7 @@ const ytPlayer = {
     return YT.last;
   },
 };
-/* songs from YouTube Music as Soranix rows */
+/* songs from YouTube Music as Sóng Nhạc rows */
 const ytRow = s => s && ({
   // (SoundCloud Go+ songs, which SoundCloud only plays for Go+ members, are marked)
   type: 'track', uri: W().pre + s.videoId, id: s.videoId, name: s.title + (s.type === 'SNIP' ? ' (Go+)' : ''), url: s.url || '',
@@ -613,7 +613,7 @@ async function ytPlayIndex(i) {
 
 /* ---------- the queue (YouTube Music mode) ----------
    Songs you add with Add to queue play next, in order, then the playlist goes on where it was.
-   Soranix plays them itself (with Spotify, Spotify's own queue does). A song leaves the queue
+   Sóng Nhạc plays them itself (with Spotify, Spotify's own queue does). A song leaves the queue
    once it starts, as in Spotify mode. */
 async function ytPlayQueued() {
   const t = QU.items[0]; if (!t) return;
@@ -816,7 +816,7 @@ function ytRenderTree() {
         // (Pandora: your stations, Shuffle above them; sorted as you chose, recently played first at first)
         ...(YT.svc === 'pd' ? (st => [['grp', 'Stations' + (st.length ? ` (${st.length})` : '')], ...pdSorted(st, pdSortNow(), LS.get('pdPlayedAt', {})).map(p => ['ytpl:' + p.id, p.name, 1])])(YT.playlists.filter(p => !p.quickMix))
           : [['grp', 'Playlists' + (YT.playlists.length ? ` (${YT.playlists.length})` : '')], ...YT.playlists.map(p => ['ytpl:' + p.id, p.name, 1])])]
-      // (SoundCloud: its own sign-in refuses Soranix's built-in browser, so a token from your browser)
+      // (SoundCloud: its own sign-in refuses Sóng Nhạc's built-in browser, so a token from your browser)
       : YT.svc === 'sc' ? [['scsignin', 'Sign in to SoundCloud'], ['scpaste', 'Sign in with authorized token']]
         : YT.svc === 'nd' ? [['ndlogin', 'Connect to your server']]
           : YT.svc === 'px' ? [['pxsignin', 'Sign in with Plex.tv'], ['pxlogin', 'Connect with Server URL & Token']]
@@ -883,10 +883,10 @@ async function ytOpenNode(id) {
   }
   if (id === 'scpaste') {
     const r = await winDialog({ title: 'SOUNDCLOUD LOGIN', wide: true, ok: 'Connect',
-      message: 'SoundCloud refuses to sign in inside Soranix, but you can bring your login over from your own browser:\n\n' +
+      message: 'SoundCloud refuses to sign in inside Sóng Nhạc, but you can bring your login over from your own browser:\n\n' +
         'Firefox: open soundcloud.com (signed in) > press F12 > Storage tab > Cookies > https://soundcloud.com > click oauth_token > double-click its Value, Ctrl+C.\n\n' +
         'Chrome: open soundcloud.com (signed in) > press F12 > Application tab > Cookies > https://soundcloud.com > click oauth_token > copy its Cookie Value.\n\n' +
-        'Paste it below. It is your SoundCloud login: keep it to yourself. It stays on this PC and is only sent to SoundCloud. It lasts about a day; paste it again when Soranix says it ran out.',
+        'Paste it below. It is your SoundCloud login: keep it to yourself. It stays on this PC and is only sent to SoundCloud. It lasts about a day; paste it again when Sóng Nhạc says it ran out.',
       fields: [{ label: 'oauth_token value', type: 'password', placeholder: 'paste here', required: true }] });
     if (!r?.[0]) return;
     libStatus('Checking the login with SoundCloud...');
@@ -895,7 +895,7 @@ async function ytOpenNode(id) {
     return;
   }
   if (id === 'scverify') {
-    libStatus('SoundCloud\'s check opened in a window: pass it there. Soranix carries on by itself once SoundCloud lets you in. (A plain "You have been blocked" page has nothing to pass: that one only lifts with time.)');
+    libStatus('SoundCloud\'s check opened in a window: pass it there. Sóng Nhạc carries on by itself once SoundCloud lets you in. (A plain "You have been blocked" page has nothing to pass: that one only lifts with time.)');
     ytCall('verify').catch(() => {});
     for (let i = 0; i < 100; i++) {   // up to 10 minutes, one small question every 6 s
       await sleep(6000);
@@ -911,14 +911,14 @@ async function ytOpenNode(id) {
   }
   if (id === 'ytshow') return ytCall('show');
   if (id === 'ytlogout') {
-    if (!(await winConfirm(`Log out of ${W().name}${YT.account ? ' (' + YT.account + ')' : ''}?\n\nYour ${{ sc: 'SoundCloud sign-in', nd: 'Navidrome login', px: 'Plex login', pd: 'Pandora login' }[YT.svc] || 'Google sign-in'} in Soranix is removed; you can sign in again from the library.`, { title: 'LOG OUT', ok: 'Log out' }))) return;
+    if (!(await winConfirm(`Log out of ${W().name}${YT.account ? ' (' + YT.account + ')' : ''}?\n\nYour ${{ sc: 'SoundCloud sign-in', nd: 'Navidrome login', px: 'Plex login', pd: 'Pandora login' }[YT.svc] || 'Google sign-in'} in Sóng Nhạc is removed; you can sign in again from the library.`, { title: 'LOG OUT', ok: 'Log out' }))) return;
     await ytCall('logout').catch(() => {});
     for (const k of await DB.keys()) if (k.startsWith(YT.svc + ':') && /^\w+:(liked|playlists|pl:|account)/.test(k)) await DB.del(k);   // your lists go with the account
     Object.assign(YT, { signedIn: false, account: '', playlists: [] });
     ytAccount(); ytRenderTree(); ytOpenNode('ytsearch');
     return showMsg('LOGGED OUT OF ' + W().up, 2500);
   }
-  if (id === 'ytspotify') { if (await winConfirm('Switch to Spotify? Soranix restarts its player.', { title: 'SWITCH TO SPOTIFY', ok: 'Switch' })) switchService('spotify'); }
+  if (id === 'ytspotify') { if (await winConfirm('Switch to Spotify? Sóng Nhạc restarts its player.', { title: 'SWITCH TO SPOTIFY', ok: 'Switch' })) switchService('spotify'); }
 }
 /* Search, with YouTube Music's filter buttons: All, Songs, Videos, Albums, Artists, Playlists.
    Each kind of answer is kept for a day, like any search. */
@@ -1140,7 +1140,7 @@ async function openWebArtist(w) {
   LS.set('artLastWeb', { name, img: w.img || '', id: w.id || '' });   // reopened after a switch or a restart
   if (!wasMoved('art')) placeArtistWin(); else fitOnScreen(winEl('art'));
   ART.cur = key;
-  $('#art-title').textContent = 'SORANIX ARTIST: ' + name.toUpperCase();
+  $('#art-title').textContent = 'SÓNG NHẠC ARTIST: ' + name.toUpperCase();
   const body = $('#art-body'); body.scrollTop = 0;
   const hero = img => `<div class="art-hero"${img ? ` style="background-image:url('${esc(img)}')"` : ''}><div class="art-shade"></div><div class="art-hname">${esc(name)}</div></div>`;
   body.innerHTML = hero(w.img) +
@@ -1341,7 +1341,7 @@ async function copySongLinks(tracks) {
 }
 async function scNewPlaylist(tracks) {
   if (!YT.signedIn) return showMsg(`SIGN IN TO ${W().up} FIRST (LIBRARY)`, 3000);
-  const name = await winPrompt(`Name for the new ${W().name} playlist:`, 'My Soranix playlist', { title: `NEW ${W().up} PLAYLIST`, ok: 'Create' });
+  const name = await winPrompt(`Name for the new ${W().name} playlist:`, 'My Sóng Nhạc playlist', { title: `NEW ${W().up} PLAYLIST`, ok: 'Create' });
   if (!name) return;
   try {
     const p = await ytCall('newPlaylist', name, tracks.map(t => t.id));
@@ -1378,7 +1378,7 @@ addEventListener('contextmenu', e => {
   e.preventDefault();
   openMenu(e, webContainerMenu({ ...p, type: /^Album/.test(p.sub || '') ? 'album' : 'playlist' }));
 });
-// coming back to Soranix: your playlist list is asked again if it's older than 2 minutes
+// coming back to Sóng Nhạc: your playlist list is asked again if it's older than 2 minutes
 addEventListener('focus', () => {
   if (YT.on && W().edit && YT.signedIn && Date.now() - (YT.plAt || 0) > 120000) ytLoadPlaylists();
 });
@@ -1393,7 +1393,7 @@ function webContainerMenu(r) {
     { label: 'Open', key: 'Enter', fn: () => ytOpenItem(r) },
     { label: 'Play', fn: withSongs(t => playList(t, 0)) },
     { label: 'Add to queue', key: 'Q', fn: withSongs(t => addToQueue(t)) },
-    { label: 'Add to Soranix playlist', key: 'E', fn: withSongs(t => { const n = plAdd(t, false); showMsg(`ADDED ${songs(n).toUpperCase()} TO PLAYLIST`); }) },
+    { label: 'Add to Sóng Nhạc playlist', key: 'E', fn: withSongs(t => { const n = plAdd(t, false); showMsg(`ADDED ${songs(n).toUpperCase()} TO PLAYLIST`); }) },
     sxFavItem(sxItemOf(r)),
     r.type === 'artist' && { label: 'Artist info (Wikipedia)', fn: () => openWebArtist({ name: r.name, img: r.imgLarge || r.img, id: r.id }) },
     ...(YT.svc === 'nd' ? ndStarItems(r) : YT.svc === 'px' ? pxStarItems(r) : YT.svc === 'pd' ? pdStationItems(r) : scLikeItems(r)),
@@ -1404,8 +1404,8 @@ function webContainerMenu(r) {
 }
 
 
-/* ---------- Links: play a Spotify / YouTube Music / SoundCloud link in Soranix ----------
-   Paste one (Ctrl+V anywhere, or in the search box), drag one onto Soranix, click the
+/* ---------- Links: play a Spotify / YouTube Music / SoundCloud link in Sóng Nhạc ----------
+   Paste one (Ctrl+V anywhere, or in the search box), drag one onto Sóng Nhạc, click the
    notification of a link you copied somewhere else, or (Settings > Links) open spotify: links.
    A link from the other service switches over first, then plays. Spotify songs are one small
    request (kept); albums, playlists and artists open like the library does. */
@@ -1532,7 +1532,7 @@ async function playLink(lk) {
   finally { LINK_BUSY = false; }
   return true;
 }
-// after switching service for a link, or Soranix started by a spotify: link: play it now
+// after switching service for a link, or Sóng Nhạc started by a spotify: link: play it now
 async function linkResume() {
   const r = LS.get('linkResume');
   if (r) { LS.del('linkResume'); if (Date.now() - r.at < 60000) return setTimeout(() => playLink(r.lk), 300); }
@@ -1549,24 +1549,24 @@ function setLinkCopy(on) {
 async function setSpotifyLinks(on) {
   const r = await window.desktop.spotifyLinks(on).catch(e => ({ on: false, error: e.message }));
   LS.set('spLinks', !!r.on);
-  if (on && !r.on) return winAlert('Soranix could not take spotify: links' + (r.error ? ': ' + r.error : '.'), { title: 'LINKS' });
-  showMsg(r.on ? 'SPOTIFY LINKS OPEN IN SORANIX' : 'SPOTIFY LINKS OPEN IN THE SPOTIFY APP AGAIN', 3000);
+  if (on && !r.on) return winAlert('Sóng Nhạc could not take spotify: links' + (r.error ? ': ' + r.error : '.'), { title: 'LINKS' });
+  showMsg(r.on ? 'SPOTIFY LINKS OPEN IN SÓNG NHẠC' : 'SPOTIFY LINKS OPEN IN THE SPOTIFY APP AGAIN', 3000);
 }
 const linkItems = () => [
   { label: 'Ask to play music links I copy (Discord, Telegram, browser...)', check: linkCopyOn(), disabled: !window.desktop?.linkWatch, fn: () => setLinkCopy(!linkCopyOn()) },
-  { label: 'Open spotify: links in Soranix (instead of the Spotify app)', check: LS.get('spLinks', false), disabled: !window.desktop?.spotifyLinks, fn: () => setSpotifyLinks(!LS.get('spLinks', false)) },
+  { label: 'Open spotify: links in Sóng Nhạc (instead of the Spotify app)', check: LS.get('spLinks', false), disabled: !window.desktop?.spotifyLinks, fn: () => setSpotifyLinks(!LS.get('spLinks', false)) },
   '-',
-  { label: 'Paste a link (Ctrl+V) or drag one onto Soranix to play it', disabled: true },
+  { label: 'Paste a link (Ctrl+V) or drag one onto Sóng Nhạc to play it', disabled: true },
 ];
-// what Soranix copied itself doesn't ask
+// what Sóng Nhạc copied itself doesn't ask
 let LINK_SELF = '';
 function linkSetup() {   // (from boot: app.js is loaded after this file)
   const d = window.desktop; if (!d?.onLink) return;
   d.onLink(m => {
     if (m.type === 'open') return playLink(m.text);
-    if (m.type !== 'copied' || !linkCopyOn() || m.text === LINK_SELF) return;   // (Soranix's own Copy link doesn't ask)
+    if (m.type !== 'copied' || !linkCopyOn() || m.text === LINK_SELF) return;   // (Sóng Nhạc's own Copy link doesn't ask)
     const lk = parseMusicLink(m.text); if (!lk) return;
-    d.linkNotify('Play in Soranix?', `${linkWhat(lk)} copied - click here to play it`, m.text);
+    d.linkNotify('Play in Sóng Nhạc?', `${linkWhat(lk)} copied - click here to play it`, m.text);
   });
   if (linkCopyOn()) d.linkWatch(true);
   if (LS.get('spLinks', false)) d.spotifyLinks(true);   // (the Spotify app takes them back when it starts)
@@ -1579,7 +1579,7 @@ function linkSetup() {   // (from boot: app.js is loaded after this file)
     e.preventDefault(); if (box) box.value = '';
     playLink(lk);
   });
-  // a link dragged onto Soranix (from a browser, Discord...)
+  // a link dragged onto Sóng Nhạc (from a browser, Discord...)
   const linkIn = e => { const ty = [...(e.dataTransfer?.types || [])]; return !DRAG && (ty.includes('text/uri-list') || ty.includes('text/plain')); };
   addEventListener('dragover', e => { if (linkIn(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
   addEventListener('drop', e => {

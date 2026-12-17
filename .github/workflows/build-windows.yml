@@ -6,7 +6,7 @@ name: Build Windows MSI
 # and push first; afterwards run Build Mac & Linux with "release" ticked to add its packages).
 # Spotify playback needs the castLabs VMP signature: add the repository secrets EVS_ACCOUNT_NAME
 # and EVS_PASSWD (the same ones the Mac build uses). Without them the artifact is
-# Soranix-Windows-unsigned and Spotify won't play in it.
+# songnhac-Windows-unsigned and Spotify won't play in it.
 on:
   workflow_dispatch:
     inputs:
@@ -24,7 +24,7 @@ jobs:
       id-token: write # build attestation
       attestations: write
     env:
-      SORANIX_UNSIGNED: ${{ secrets.EVS_ACCOUNT_NAME == '' && '1' || '' }}
+      SONGNHAC_UNSIGNED: ${{ secrets.EVS_ACCOUNT_NAME == '' && '1' || '' }}
       EVS_ACCOUNT_NAME: ${{ secrets.EVS_ACCOUNT_NAME }}
       EVS_PASSWD: ${{ secrets.EVS_PASSWD }}
       EVS_NO_ASK: "1"
@@ -38,7 +38,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(node -p "require('./package.json').version")
-          if [ "$SORANIX_UNSIGNED" = "1" ]; then echo "::error::No EVS_ACCOUNT_NAME secret: an unsigned build can't be released (Spotify would not play)"; exit 1; fi
+          if [ "$SONGNHAC_UNSIGNED" = "1" ]; then echo "::error::No EVS_ACCOUNT_NAME secret: an unsigned build can't be released (Spotify would not play)"; exit 1; fi
           if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "::error::Releases are made from main"; exit 1; fi
           if gh release view "v$V" > /dev/null 2>&1; then echo "::error::v$V is already released: raise the version in package.json first"; exit 1; fi
 
@@ -80,30 +80,30 @@ jobs:
         shell: pwsh
         run: |
           $version = node -p "require('./package.json').version"
-          $msi = "dist\Soranix-$version.msi"
+          $msi = "dist\songnhac-$version.msi"
           $hash = (Get-FileHash $msi -Algorithm SHA256).Hash.ToLower()
-          [IO.File]::WriteAllText((Join-Path $PWD "$msi.sha256"), "$hash  Soranix-$version.msi`n")
+          [IO.File]::WriteAllText((Join-Path $PWD "$msi.sha256"), "$hash  songnhac-$version.msi`n")
           Get-Content "$msi.sha256"
 
-      # starts the built Soranix.exe and checks that the player really shows up
-      # (--gpu-checked: this machine has no graphics card, which would restart Soranix once)
-      - name: Test (start Soranix.exe)
-        run: node scripts/smoke-test.js windows-exe release\Soranix\Soranix.exe --gpu-checked
+      # starts the built songnhac.exe and checks that the player really shows up
+      # (--gpu-checked: this machine has no graphics card, which would restart Sóng Nhạc once)
+      - name: Test (start songnhac.exe)
+        run: node scripts/smoke-test.js windows-exe release\songnhac\songnhac.exe --gpu-checked
 
       - uses: actions/upload-artifact@v7
         with:
-          name: Soranix-Windows${{ env.SORANIX_UNSIGNED == '1' && '-unsigned' || '' }}
+          name: songnhac-Windows${{ env.SONGNHAC_UNSIGNED == '1' && '-unsigned' || '' }}
           path: |
-            dist/Soranix-*.msi
-            dist/Soranix-*.msi.sha256
+            dist/songnhac-*.msi
+            dist/songnhac-*.msi.sha256
           if-no-files-found: error
           retention-days: 30
 
       # after the upload, so a hiccup at Sigstore doesn't lose the MSI (the run still fails)
-      # anyone can check which commit and workflow built an MSI: gh attestation verify <msi> -R mixooo/Soranix
+      # anyone can check which commit and workflow built an MSI: gh attestation verify <msi> -R hiepphamdetectcoffee-cmd/songnhac
       - uses: actions/attest@v4
         with:
-          subject-path: dist/Soranix-*.msi
+          subject-path: dist/songnhac-*.msi
 
   # a job of its own, so only this step may write to the repository
   release:
@@ -117,7 +117,7 @@ jobs:
 
       - uses: actions/download-artifact@v8
         with:
-          name: Soranix-Windows
+          name: songnhac-Windows
           path: out
 
       # notes.md is used when it names this version (so the last release's notes are never reused)
@@ -126,6 +126,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           V=$(node -p "require('./package.json').version")
-          (cd out && sha256sum -c "Soranix-$V.msi.sha256")
+          (cd out && sha256sum -c "songnhac-$V.msi.sha256")
           if grep -qF "$V" notes.md; then NOTES=(--notes-file notes.md); else echo "::warning::notes.md doesn't name $V: GitHub's own notes are used"; NOTES=(--generate-notes); fi
-          gh release create "v$V" "out/Soranix-$V.msi" "out/Soranix-$V.msi.sha256" --target "$GITHUB_SHA" --latest --title "Soranix $V" "${NOTES[@]}"
+          gh release create "v$V" "out/songnhac-$V.msi" "out/songnhac-$V.msi.sha256" --target "$GITHUB_SHA" --latest --title "Sóng Nhạc $V" "${NOTES[@]}"

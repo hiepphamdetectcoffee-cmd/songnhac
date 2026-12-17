@@ -1,5 +1,5 @@
-// Runs inside the Soranix window before the page. It tells the desktop shell whether the
-// mouse is over a Soranix window (catch the click) or over empty space (let the click
+// Runs inside the Sóng Nhạc window before the page. It tells the desktop shell whether the
+// mouse is over a Sóng Nhạc window (catch the click) or over empty space (let the click
 // fall through to whatever is behind), and exposes minimize / quit to the page.
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
@@ -21,17 +21,17 @@ contextBridge.exposeInMainWorld('desktop', {
   onFullscreenExit: cb => ipcRenderer.on('fullscreen-exit', () => cb()),
   // where the player (main + EQ + playlist) is, in page coordinates
   playerRect: r => ipcRenderer.send('player-rect', r),
-  // the areas the layer should actually cover: Soranix windows, menus, dialogs
+  // the areas the layer should actually cover: Sóng Nhạc windows, menus, dialogs
   layerShape: (rects, fullscreen) => ipcRenderer.send('layer-shape', rects, fullscreen),
   // Spotify login in a small pop-up window
   openLogin: url => ipcRenderer.send('open-login', url),
   // the pop-up ended on one of Spotify's error pages ('redirect' / 'client'): see main.js
   onLoginProblem: cb => ipcRenderer.on('login-problem', (_e, kind) => cb(kind)),
-  // left/right balance of Soranix's sound (-100 left ... 100 right)
+  // left/right balance of Sóng Nhạc's sound (-100 left ... 100 right)
   setBalance: v => ipcRenderer.send('balance', v),
   // lower the music while a voice chat app plays sound (0 = off, 50, 80, 100 = silent)
   setDuck: v => ipcRenderer.send('duck', v),
-  // keep Soranix above other apps
+  // keep Sóng Nhạc above other apps
   setOnTop: on => ipcRenderer.send('on-top', !!on),
   // Settings > Song on the taskbar button / Song popup
   taskbarSong: s => ipcRenderer.send('taskbar-song', s || null),
@@ -94,8 +94,8 @@ contextBridge.exposeInMainWorld('desktop', {
   // Skins (.wsz) in the Skins folder: skins('list') / ('read', name) / ('add', name, bytes) / ('remove', name) / ('folder')
   skins: (fn, name, bytes) => ipcRenderer.invoke('skins', fn, name, bytes),
   presets: (fn, name, text) => ipcRenderer.invoke('presets', fn, name, text),
-  // Links: follow a short link, the link Soranix was started with, watch the clipboard for copied
-  // music links (and their notification), send spotify: links to Soranix (on / off)
+  // Links: follow a short link, the link Sóng Nhạc was started with, watch the clipboard for copied
+  // music links (and their notification), send spotify: links to Sóng Nhạc (on / off)
   resolveLink: url => ipcRenderer.invoke('resolve-link', url),
   lrclibPublish: d => ipcRenderer.invoke('lrclib-publish', d),   // Search lyrics > Upload lyrics
   // Download songs (downloads.js): dl('status' | 'install' | 'set' | 'pick-folder' | 'open' | 'start' | 'cancel', arg)
@@ -118,6 +118,7 @@ contextBridge.exposeInMainWorld('desktop', {
   checkUpdate: () => ipcRenderer.send('update-check'),
   installUpdate: () => ipcRenderer.send('update-install'),
   updateManaged: () => ipcRenderer.invoke('update-managed'),
+  updateRepo: () => ipcRenderer.invoke('update-repo'),
   updateProgress: () => ipcRenderer.invoke('update-progress'),
 });
 

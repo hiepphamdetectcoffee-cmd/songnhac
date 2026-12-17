@@ -1,7 +1,7 @@
-// Runs inside the hidden YouTube Music window (music.youtube.com). Soranix's player calls these
+// Runs inside the hidden YouTube Music window (music.youtube.com). Sóng Nhạc's player calls these
 // to control playback and to read songs, the liked list and playlists. It uses YouTube Music's
 // own player and the same internal API the website uses (with the website's own login).
-// Only data is returned; nothing here can reach Soranix itself.
+// Only data is returned; nothing here can reach Sóng Nhạc itself.
 if (!window.__sx) window.__sx = (() => {
   const P = () => document.getElementById('movie_player');
   const V = () => document.querySelector('video');

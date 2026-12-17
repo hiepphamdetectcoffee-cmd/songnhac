@@ -1,4 +1,4 @@
-/* Soranix equalizer: runs inside the music player's own frame (Spotify's Web Playback SDK frame),
+/* Sóng Nhạc equalizer: runs inside the music player's own frame (Spotify's Web Playback SDK frame),
    put there by main.js. It finds the player's media element (Spotify keeps it off the page, so it
    is caught the first time the player uses it), and once the equalizer is first switched on it
    sends that element's sound through Web Audio:

@@ -1,6 +1,6 @@
 // Settings > Links: notices music links copied in other apps (Discord, Telegram, a browser...).
 // Electron reads the clipboard away from the main process, so an app that holds the clipboard or
-// hangs can't freeze Soranix. One read at a time; nothing but a music link is passed on.
+// hangs can't freeze Sóng Nhạc. One read at a time; nothing but a music link is passed on.
 const MUSIC = /(spotify\.com\/|spotify(\.app)?\.link\/|youtube\.com\/|youtu\.be\/|soundcloud\.com\/|^spotify:)/i;
 
 function linkWatcher(clipboard, every = 1000) {
@@ -18,7 +18,7 @@ function linkWatcher(clipboard, every = 1000) {
         // (empty: a picture, or an app that keeps the clipboard to itself for now. What was copied
         // before is still the last text then, so it isn't asked about again afterwards)
         if (!t && last !== null) return;
-        // what was copied before Soranix started isn't news
+        // what was copied before Sóng Nhạc started isn't news
         if (last !== null && t !== last && t.length <= 500 && MUSIC.test(t)) copied(t);
         last = t;
       } catch {} finally { busy = false; }

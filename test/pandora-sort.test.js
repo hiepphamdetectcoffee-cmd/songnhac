@@ -1,5 +1,5 @@
 // Pandora's stations in the library (pandora.js): recently played first, A to Z, or Pandora's own
-// order; when each one last played is kept by Soranix (Pandora's list doesn't say).
+// order; when each one last played is kept by Sóng Nhạc (Pandora's list doesn't say).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');

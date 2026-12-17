@@ -1,4 +1,4 @@
-// Used by build-mac-linux.yml: runs the install step of Soranix's updater (mac-linux.js) on a built package.
+// Used by build-mac-linux.yml: runs the install step of Sóng Nhạc's updater (mac-linux.js) on a built package.
 //   node scripts/update-test.js <package> <program it must replace>
 const fs = require('fs');
 const os = require('os');
@@ -17,7 +17,7 @@ process.execPath = program;
 (async () => {
   const { install, pickAsset } = require('../mac-linux.js');
   const digest = 'sha256:' + '0'.repeat(64);
-  const names = ['Soranix-9.9.9.msi', 'Soranix-9.9.9-arm64.dmg', 'Soranix-9.9.9-x64.dmg', 'Soranix-9.9.9-x86_64.AppImage', 'soranix_9.9.9_amd64.deb'];
+  const names = ['songnhac-9.9.9.msi', 'songnhac-9.9.9-arm64.dmg', 'songnhac-9.9.9-x64.dmg', 'songnhac-9.9.9-x86_64.AppImage', 'songnhac_9.9.9_amd64.deb'];
   const picked = pickAsset(names.map(name => ({ name, digest })))?.name;
   if (path.extname(picked || '') !== path.extname(pkg)) throw new Error('would download ' + picked);
   const file = path.join(dir, path.basename(pkg));

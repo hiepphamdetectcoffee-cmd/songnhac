@@ -62,7 +62,7 @@ function chatPadTs(ms) {
 }
 
 function chatChannelName(t) {
-  if (!t) return '#soranix';
+  if (!t) return '#songnhac';
   const artist = t.artists?.[0]?.name || '';
   const raw = (artist ? artist + '-' : '') + (t.name || '');
   const slug = raw.toLowerCase()
@@ -255,7 +255,7 @@ function chatResetLog(withHeader = true) {
   }
   const ch = chatChannelName(t);
   chatAppendSys(`Now talking in ${ch}`);
-  const who = t.artists?.[0]?.name || 'Soranix';
+  const who = t.artists?.[0]?.name || 'Sóng Nhạc';
   chatAppendSys(`${who} has joined ${ch} (${t.name})`);
 }
 

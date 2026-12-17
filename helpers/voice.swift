@@ -1,7 +1,7 @@
-// Soranix voice helper for Mac (macOS 14.4 or newer), built by .github/workflows/build-mac-linux.yml.
+// Sóng Nhạc voice helper for Mac (macOS 14.4 or newer), built by .github/workflows/build-mac-linux.yml.
 // Prints "voice" while a voice chat app (Discord, TeamSpeak, Mumble, Teams...) plays sound, so
-// Soranix can lower the music. It only measures how loud that app is; nothing is recorded.
-// It quits with Soranix (when its input closes).
+// Sóng Nhạc can lower the music. It only measures how loud that app is; nothing is recorded.
+// It quits with Sóng Nhạc (when its input closes).
 import CoreAudio
 import Foundation
 
@@ -53,7 +53,7 @@ func start(_ ids: [AudioObjectID], _ out: String) {
   let tapped = AudioHardwareCreateProcessTap(d, &tap)
   guard tapped == noErr else { note("no tap: \(tapped)"); return stop() }
   let settings: [String: Any] = [
-    kAudioAggregateDeviceNameKey: "Soranix voice", kAudioAggregateDeviceUIDKey: UUID().uuidString,
+    kAudioAggregateDeviceNameKey: "Sóng Nhạc voice", kAudioAggregateDeviceUIDKey: UUID().uuidString,
     kAudioAggregateDeviceIsPrivateKey: true, kAudioAggregateDeviceTapAutoStartKey: true,
     kAudioAggregateDeviceMainSubDeviceKey: out,
     kAudioAggregateDeviceSubDeviceListKey: [[kAudioSubDeviceUIDKey: out]],

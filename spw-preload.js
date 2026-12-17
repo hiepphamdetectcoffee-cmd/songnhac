@@ -1,5 +1,5 @@
 // Runs in the hidden Spotify web player window (open.spotify.com) before its pages.
-// Soranix reads Spotify through this page the way spotifast reads it through its librespot
+// Sóng Nhạc reads Spotify through this page the way spotifast reads it through its librespot
 // session: with the same internal requests Spotify's own player makes (Pathfinder queries), which
 // don't count against the Web API's per-app limits. Nothing here sends anything by itself:
 // - it notes the access headers the page itself sends with its own requests (kept in this page's
@@ -11,7 +11,7 @@ const { webFrame } = require('electron');
 webFrame.executeJavaScript(`(() => {
   if (window.__sxw) return;
   const W = window.__sxw = { h: {}, hashes: {}, at: 0, scanned: false, n: 0 };
-  // this page never plays (Soranix plays through its own player): no DRM module, which saves
+  // this page never plays (Sóng Nhạc plays through its own player): no DRM module, which saves
   // a whole helper process of memory
   try { Object.defineProperty(Navigator.prototype, 'requestMediaKeySystemAccess', { value: () => Promise.reject(new DOMException('not here', 'NotSupportedError')), configurable: true }); } catch (e) {}
   const note = (url, headers) => {

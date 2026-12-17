@@ -96,7 +96,7 @@ test('Plex libraries: a library with no name still has a line', () => {
 const spotifyLoginProblem = take('main.js', /^function spotifyLoginProblem\(text\) \{[\s\S]*?\n\}/m, 'spotifyLoginProblem');
 const loginProblemText = take('app.js', /^const loginProblemText = [\s\S]*?\n\};/m, 'loginProblemText');
 
-test('Spotify sign-in: a Redirect URI that does not match the one Soranix sends', () => {
+test('Spotify sign-in: a Redirect URI that does not match the one Sóng Nhạc sends', () => {
   assert.equal(spotifyLoginProblem('redirect_uri: Not matching configuration'), 'redirect');
   assert.equal(spotifyLoginProblem('INVALID_CLIENT: Invalid redirect URI'), 'redirect');
   assert.equal(spotifyLoginProblem('  INVALID_CLIENT: Insecure redirect URI\n'), 'redirect');
@@ -111,7 +111,7 @@ test('Spotify sign-in: its real pages are left alone', () => {
   assert.equal(spotifyLoginProblem(''), null);
   assert.equal(spotifyLoginProblem(undefined), null);
   assert.equal(spotifyLoginProblem('Log in to Spotify\nEmail or username\nPassword\nLog In\nDon\'t have an account? Sign up for Spotify'), null);
-  assert.equal(spotifyLoginProblem('Soranix would like to: View your Spotify account data ... You can remove this access at any time ... Agree Cancel'), null);
+  assert.equal(spotifyLoginProblem('Sóng Nhạc would like to: View your Spotify account data ... You can remove this access at any time ... Agree Cancel'), null);
   // a long page that happens to name the redirect (help text): not the bare error page
   assert.equal(spotifyLoginProblem('Help: redirect URI '.repeat(40)), null);
 });

@@ -1,9 +1,9 @@
-// Windows: what Soranix asks Windows itself for (main.js loads this only there; Mac and Linux: mac-linux.js).
-// - Balance: the left / right volume of Soranix's own sound, the same thing the volume mixer controls.
+// Windows: what Sóng Nhạc asks Windows itself for (main.js loads this only there; Mac and Linux: mac-linux.js).
+// - Balance: the left / right volume of Sóng Nhạc's own sound, the same thing the volume mixer controls.
 // - Settings > Lower music while someone talks: is a voice chat app (Discord, TeamSpeak...) making sound?
-// - Is a window preview showing (Alt-Tab, Win+Tab, the taskbar)? Then Soranix's picture is kept live.
+// - Is a window preview showing (Alt-Tab, Win+Tab, the taskbar)? Then Sóng Nhạc's picture is kept live.
 // Windows is called through koffi (koffi.dev, MIT). The sound part runs in a thread of its own, so
-// waiting for Windows' sound service never holds up Soranix.
+// waiting for Windows' sound service never holds up Sóng Nhạc.
 const path = require('path');
 const { Worker, isMainThread, workerData, parentPort } = require('worker_threads');
 
@@ -54,7 +54,7 @@ function openSessions(me) {
   const mine = me.toLowerCase();
 
   // One pass over the apps making sound: is a voice app talking? `volume` ([left, right] or null)
-  // is given to Soranix's own sound.
+  // is given to Sóng Nhạc's own sound.
   return function pass(volume, listen) {
     const held = []; const keep = o => { if (o) held.push(o); return o; };
     let voice = false;
@@ -90,7 +90,7 @@ function soundThread() {
       if (duck && now - scanAt >= 100) { scanAt = now; if (pass(null, true)) voiceAt = now; }
       // kept down for a moment after the last word, so the music doesn't pump up and down between words
       const g = nextGain(gain, duck && now - voiceAt < 800 ? 1 - duck / 100 : 1);
-      // (again every second: Windows makes Soranix's sound session only once something plays)
+      // (again every second: Windows makes Sóng Nhạc's sound session only once something plays)
       if (g !== gain || now - setAt >= 1000) { gain = g; setAt = now; pass(channels(pan, gain), false); }
     } catch (e) { if (!told) { told = true; console.warn('[sound]', e.message); } }
     timer = setTimeout(tick, duck || gain < 1 ? 50 : 1000);
@@ -148,7 +148,7 @@ function inBand(p, r, m) {
 let thread = null;
 function start() {
   try {
-    thread = new Worker(__filename, { workerData: { soranixSound: true, me: process.execPath } });
+    thread = new Worker(__filename, { workerData: { songnhacSound: true, me: process.execPath } });
     thread.on('error', e => { console.warn('[sound]', e.message); thread = null; });
     thread.unref();
   } catch (e) { console.warn('[sound]', e.message); }
@@ -157,5 +157,5 @@ const balance = pan => thread?.postMessage({ pan });
 const setDuck = duck => thread?.postMessage({ duck });
 const stop = () => { thread?.terminate(); thread = null; };
 
-if (!isMainThread && workerData?.soranixSound) soundThread();
+if (!isMainThread && workerData?.songnhacSound) soundThread();
 module.exports = { start, stop, balance, setDuck, previewWatcher, isVoice, channels, nextGain, inBand };

@@ -1,7 +1,8 @@
 {
-  "name": "Soranix",
-  "short_name": "Soranix",
-  "description": "A classic-style desktop player for your Spotify account.",
+  "name": "Sóng Nhạc",
+  "short_name": "Sóng Nhạc",
+  "description": "Trình phát nhạc kiểu cổ điển cho máy tính.",
+  "lang": "vi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

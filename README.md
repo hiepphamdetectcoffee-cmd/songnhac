@@ -1,510 +1,518 @@
-# Soranix
+# Sóng Nhạc
 
-**A classic-style desktop music player for Spotify (Premium or free), YouTube Music, SoundCloud, Pandora (USA), live internet radio, TuneIn stations and podcasts, your own Plex or Navidrome server and your own music files. For Windows, and for Mac and Linux (test builds).**
-Skinned, dockable windows, a real playlist editor, MilkDrop-style visuals, synced lyrics, song comments in IRC style, playlists that mix songs from every service, downloads, Favorites across services, five languages (English, Swedish, Bahasa Melayu, Brazilian Portuguese and Russian), a Discord "Listening to" activity, Last.fm scrobbling, and a design built around one goal: use as few Spotify requests as possible, so you don't hit Spotify's cooldowns.
+**Trình phát nhạc kiểu cổ điển cho máy tính**, hỗ trợ Spotify (miễn phí hoặc Premium), YouTube Music, SoundCloud, Pandora (Hoa Kỳ), radio Internet, TuneIn, máy chủ Plex hoặc Navidrome và các tệp nhạc trên máy. Có bản cho Windows, macOS và Linux.
 
-**[Join the Soranix Discord](https://discord.gg/NGJ5wzVEd5)** for help, ideas and news.
+Sóng Nhạc là bản fork của [Soranix](https://github.com/mixooo/Soranix) do mixooo và các cộng tác viên phát triển, theo giấy phép [MIT](LICENSE).
 
-![Soranix with its Classic skin: the player, equalizer and playlist on the left, the library with a YouTube Music search, Now Playing with the album cover, and the Visualizer window](docs/screenshots/hero.png)
+Ghép các cửa sổ theo ý muốn, chỉnh sửa danh sách phát, nghe nhạc kèm lời đồng bộ và hiệu ứng MilkDrop, lưu bài hát yêu thích từ nhiều dịch vụ, hiển thị bài đang nghe trên Discord và ghi lịch sử nghe vào Last.fm. Ứng dụng mặc định dùng tiếng Việt và vẫn hỗ trợ tiếng Anh, tiếng Thụy Điển, tiếng Mã Lai, tiếng Bồ Đào Nha (Brazil) và tiếng Nga.
 
-## One player, nine ways to listen
+[Cộng đồng Discord của dự án gốc](https://discord.gg/NGJ5wzVEd5) · [Báo lỗi cho Sóng Nhạc](../../issues)
 
-<p align="center"><img src="docs/screenshots/services.png" alt="Choose your music: Spotify, YouTube Music, SoundCloud, Navidrome, Plex, Radio, Pandora and Local player" width="440"></p>
+![Sóng Nhạc với giao diện Cổ điển: trình phát, bộ chỉnh âm và danh sách phát ở bên trái, thư viện với tìm kiếm YouTube Music, Đang phát với bìa album và cửa sổ Visualizer](docs/screenshots/hero.png)
 
-Pick a service when Soranix starts, or switch with the logo on the player. Each one has its own color:
+## Một trình phát, chín nguồn nhạc
 
-**Spotify** (green), Premium or free:
+<p align="center"><img src="docs/screenshots/services.png" alt="Chọn nguồn nhạc: Spotify, YouTube Music, SoundCloud, Navidrome, Plex, radio, Pandora hoặc nhạc trên máy" width="440"></p>
 
-![Soranix in Spotify mode: the player, equalizer, playlist, Liked Songs in the library, Now Playing and the Visualizer window](docs/screenshots/spotify.png)
+Chọn một dịch vụ khi Sóng Nhạc khởi động hoặc chuyển đổi bằng logo trên đầu phát. Mỗi cái có một màu riêng:
 
-**YouTube Music** (red):
+**Spotify** (xanh), Cao cấp hoặc miễn phí:
 
-![Soranix in YouTube Music mode: the same windows in red, with a YouTube Music search open in the library](docs/screenshots/youtube-music.png)
+![Sóng Nhạc ở chế độ Spotify: trình phát, bộ chỉnh âm, danh sách phát, Bài hát đã thích trong thư viện, Đang phát và cửa sổ Visualizer](docs/screenshots/spotify.png)
 
-**SoundCloud** (orange):
+**YouTube Music** (đỏ):
 
-![Soranix in SoundCloud mode: the same windows in orange, with a SoundCloud search open in the library](docs/screenshots/soundcloud.png)
+![Sóng Nhạc ở chế độ YouTube Music: các cửa sổ tương tự có màu đỏ, với tìm kiếm YouTube Music đang mở trong thư viện](docs/screenshots/youtube-music.png)
 
-**Radio** (mint green): live stations from all over the world. No account needed.
+**SoundCloud** (màu cam):
 
-![Soranix in Radio mode: the same windows in mint green, with the top voted radio stations in the library and Radio Paradise playing](docs/screenshots/radio.png)
+![Sóng Nhạc ở chế độ SoundCloud: các cửa sổ tương tự có màu cam, với tìm kiếm SoundCloud đang mở trong thư viện](docs/screenshots/soundcloud.png)
 
-**Local player** (light blue): your own music files, with their covers and `.lrc` lyrics. No sign-in, no internet.
+**Radio** (xanh bạc hà): các đài trực tiếp từ khắp nơi trên thế giới. Không cần tài khoản.
 
-![Soranix as a Local player: My music lists the songs of a music folder with their covers, and Now Playing shows the cover and synced lyrics from an .lrc file](docs/screenshots/local-player.png)
+![Sóng Nhạc ở chế độ Radio: các cửa sổ tương tự có màu xanh bạc hà, với các đài phát thanh được bình chọn hàng đầu trong thư viện và Radio Paradise đang phát](docs/screenshots/radio.png)
 
-**Navidrome** (violet): the music on your own Navidrome (or any Subsonic) server.
+**Local player** (xanh nhạt): tệp nhạc của riêng bạn, có bìa và lời bài hát `.lrc`. Không đăng nhập, không có internet.
 
-![Soranix in Navidrome mode: the same windows in violet, with the starred songs of a Navidrome server in the library, and Now Playing with the cover and synced lyrics](docs/screenshots/navidrome.png)
+![Sóng Nhạc với tư cách là Trình phát cục bộ: Nhạc của tôi liệt kê các bài hát trong thư mục nhạc cùng với bìa của chúng và Đang phát hiển thị bìa và lời bài hát được đồng bộ hóa từ tệp .lrc](docs/screenshots/local-player.png)
 
-**Plex** (orange and black): the music on your own Plex Media Server.
+**Navidrome** (tím): nhạc trên máy chủ Navidrome (hoặc bất kỳ Subsonic) nào của riêng bạn.
 
-![Soranix in Plex mode: the same windows in gold, with Discover showing album covers from a Plex server, and Now Playing with the cover and synced lyrics](docs/screenshots/plex.png)
+![Sóng Nhạc ở chế độ Navidrome: cùng một cửa sổ màu tím, với các bài hát được gắn dấu sao của máy chủ Navidrome trong thư viện và Đang phát với bìa và lời bài hát được đồng bộ hóa](docs/screenshots/navidrome.png)
 
-**TuneIn** (teal, new): live stations and podcasts. No account needed.
+**Plex** (cam và đen): nhạc trên Máy chủ phương tiện Plex của riêng bạn.
 
-**Pandora** (blue, new, USA only): your Pandora stations.
+![Sóng Nhạc ở chế độ Plex: các cửa sổ tương tự màu vàng, trong đó Discover hiển thị bìa album từ máy chủ Plex và Now Playing với bìa và lời bài hát được đồng bộ hóa](docs/screenshots/plex.png)
 
-![Soranix in Pandora mode: the same windows in blue, with the stations listed in the library and one of them playing](docs/screenshots/pandora.png)
+**TuneIn** (màu xanh mòng két, mới): đài phát trực tiếp và podcast. Không cần tài khoản.
 
-**Mixed playlist:** songs from every service in one list, each in its service's color.
+**Pandora** (màu xanh lam, mới, chỉ ở Hoa Kỳ): các trạm Pandora của bạn.
+
+![Sóng Nhạc ở chế độ Pandora: các cửa sổ tương tự có màu xanh lam, với các đài được liệt kê trong thư viện và một trong số đó đang phát](docs/screenshots/pandora.png)
+
+Danh sách phát hỗn hợp **: Các bài hát ** từ mọi dịch vụ trong một danh sách, mỗi bài hát có màu sắc của dịch vụ đó.
 
 <p align="center"><img src="docs/screenshots/mixed-playlist.png" alt="The playlist window with eight songs, each in the color of a different service" width="600"></p>
 
-**Classic skins:** load any Winamp `.wsz` skin and every window wears it (here: Bento Classified, one of the built-in ones).
+**Giao diện cổ điển:** tải bất kỳ giao diện Winamp `.wsz` nào và mọi cửa sổ đều mặc nó (ở đây: Bento Classified, một trong những giao diện tích hợp sẵn).
 
-![Soranix wearing the Bento Classified skin](docs/screenshots/skin.png)
+![Sóng Nhạc mặc trang phục Bento Classified](docs/screenshots/skin.png)
 
-**In your language:** Soranix speaks English, Swedish, Bahasa Melayu, Brazilian Portuguese and Russian, and [you can add yours](#languages-and-translations).
+**Ngôn ngữ:** Mặc định là tiếng Việt. Bạn cũng có thể chọn tiếng Anh, tiếng Thụy Điển, tiếng Mã Lai, tiếng Bồ Đào Nha (Brazil) hoặc tiếng Nga. Xem [cách thêm bản dịch](#languages-and-translations).
 
-![Soranix in Swedish](docs/screenshots/swedish.png)
+![Sóng Nhạc bằng tiếng Thụy Điển](docs/screenshots/swedish.png)
 
-<sub>The Spotify, Local player, Navidrome, Plex, Pandora, mixed playlist, skin and Swedish pictures show made-up demo songs.</sub>
+<sub>Spotify, Trình phát cục bộ, Navidrome, Plex, Pandora, danh sách phát hỗn hợp, giao diện và hình ảnh Thụy Điển hiển thị các bài hát demo được tạo sẵn.</sub>
 
-> Unofficial, fan-made project. Not made, endorsed or supported by Spotify, YouTube, SoundCloud, Plex, Pandora, Navidrome, Radio Browser, TuneIn, Discord or Last.fm. "Spotify" is a trademark of Spotify AB; "YouTube Music" is a trademark of Google LLC; "SoundCloud" is a trademark of SoundCloud Global Limited & Co. KG; "Pandora" is a trademark of Pandora Media, LLC; "Discord" is a trademark of Discord Inc.; "Last.fm" is a trademark of Last.fm Ltd.
+> Dự án không chính thức, do người hâm mộ thực hiện. Không được thực hiện, xác nhận hoặc hỗ trợ bởi Spotify, YouTube, SoundCloud, Plex, Pandora, Navidrome, Radio Browser, TuneIn, Discord hoặc Last.fm. "Spotify" là nhãn hiệu của Spotify AB; "YouTube Music" là nhãn hiệu của Google LLC; "SoundCloud" là nhãn hiệu của SoundCloud Global Limited & Co. KG; "Pandora" là nhãn hiệu của Pandora Media, LLC; "Discord" là nhãn hiệu của Discord Inc.; "Last.fm" là nhãn hiệu của Last.fm Ltd.
 
-## Download
+## Tải xuống
 
-Everything is on the [Releases page](../../releases/latest).
+Mọi thứ đều có trên [Trang phát hành](../../releases/latest).
 
-| System | File |
+| Hệ điều hành | Tệp cài đặt |
 |---|---|
-| Windows | `Soranix-<version>.msi` |
-| Mac, Apple Silicon (M1 or newer) | `Soranix-<version>-arm64.dmg` |
-| Mac, Intel | `Soranix-<version>-x64.dmg` |
-| Ubuntu / Debian / Mint | `soranix_<version>_amd64.deb` |
-| Other Linux (x64) | `Soranix-<version>-x86_64.AppImage` |
+| Windows | `songnhac-<version>.msi` |
+| Mac, Apple Silicon (M1 hoặc mới hơn) | `songnhac-<version>-arm64.dmg` |
+| Mac, Intel | `songnhac-<version>-x64.dmg` |
+| Ubuntu / Debian / Mint | `songnhac_<version>_amd64.deb` |
+| Linux khác (x64) | `songnhac-<version>-x86_64.AppImage` |
 
 ### Windows
 
-Download the `.msi` and run it.
+Tải xuống `.msi` và chạy nó.
 
-- Installs for your Windows user only (no administrator rights) into `%LOCALAPPDATA%\Programs\Soranix`, with Start menu and Desktop shortcuts.
-- The MSI isn't code-signed, so SmartScreen may say "Unknown publisher" the first time: **More info > Run anyway**.
-- A newer MSI upgrades the installed copy. Uninstalling keeps your login and settings (`%APPDATA%\Soranix`).
-- **Updates:** from version 1.0.327 on, Soranix checks this repo's Releases twice a day and **asks before installing** anything. When you press **Install**, it downloads the new MSI, checks its SHA-256 fingerprint against the one published with the release, then closes, updates and starts again. **Settings > Check for updates** checks right away.
+- Chỉ cài đặt cho người dùng Windows của bạn (không có quyền quản trị viên) vào `%LOCALAPPDATA%\Programs\songnhac`, với menu Bắt đầu và các phím tắt trên Màn hình.
+- MSI không được ký mã nên SmartScreen có thể nói "Nhà xuất bản không xác định" trong lần đầu tiên: **Thông tin thêm > Vẫn chạy**.
+- MSI mới hơn sẽ nâng cấp bản đã cài đặt. Việc gỡ cài đặt sẽ giữ lại thông tin đăng nhập và cài đặt của bạn (`%APPDATA%\songnhac`).
+- **Cập nhật:** Sóng Nhạc kiểm tra bản phát hành của kho này hai lần một ngày và hỏi trước khi cài. Nếu đồng ý, ứng dụng tải MSI, xác minh mã SHA-256, cài đặt rồi tự mở lại. Để kiểm tra ngay, chọn **Cài đặt > Kiểm tra cập nhật**. Bản dựng tùy chỉnh có thể đặt `SONGNHAC_UPDATE_REPO` thành `chủ-kho/tên-kho`.
 
-### Mac (test build)
+### Mac (bản dựng thử nghiệm)
 
-1. Open the `.dmg` and drag **Soranix** to **Applications**.
-2. The app isn't signed by Apple yet, so run this once in Terminal:
+1. Mở `.dmg` và kéo **Sóng Nhạc** vào **Applications**.
+2. Ứng dụng chưa được Apple ký, vì vậy hãy chạy ứng dụng này một lần trong Terminal:
    ```
-   xattr -cr /Applications/Soranix.app
+   xattr -cr /Applications/songnhac.app
    ```
 
-### Linux (test build)
+### Linux (bản dựng thử nghiệm)
 
-- **.deb** (Ubuntu, Debian, Mint): install it with
+- **.deb** (Ubuntu, Debian, Mint): cài đặt nó với
   ```
-  sudo apt install ./soranix_<version>_amd64.deb
+  sudo apt install ./songnhac_<version>_amd64.deb
   ```
-  then open Soranix from your app menu.
-- **AppImage** (other distributions): make it executable and run it. On Ubuntu 24.04 or newer it may need `--no-sandbox`:
+  sau đó mở Sóng Nhạc từ menu ứng dụng của bạn.
+- **AppImage** (các bản phân phối khác): làm cho nó có thể thực thi được và chạy nó. Trên Ubuntu 24.04 hoặc mới hơn, có thể cần `--no-sandbox`:
   ```
-  chmod +x Soranix-<version>-x86_64.AppImage
-  ./Soranix-<version>-x86_64.AppImage --no-sandbox
+  chmod +x songnhac-<version>-x86_64.AppImage
+  ./songnhac-<version>-x86_64.AppImage --no-sandbox
   ```
-- On Wayland desktops Soranix runs through XWayland, because its see-through windows need X11.
+- Trên máy tính để bàn Wayland, Sóng Nhạc chạy qua XWayland vì cửa sổ nhìn xuyên thấu của nó cần X11.
 
-### Portable mode
+<a id="portable-mode"></a>
 
-Put an empty file called `portable.txt` next to `Soranix.exe` (on a Mac next to `Soranix.app`, on Linux next to the AppImage). Soranix then keeps its logins, settings, downloads and temporary files in a `data` folder there, for a USB drive for example. It starts with fresh settings, and opening with Windows and Spotify links are left out. You still see when there's an update, but you replace the files yourself (keep `data` and `portable.txt`). Windows and macOS lock saved logins to one computer and account, so you sign in again on another one. From source: `node build.js --portable` (add `--skip-vmp` without a castLabs account; Spotify Premium doesn't play then).
+### Chế độ di động
 
-### Local API
+Đặt một tệp trống có tên `portable.txt` bên cạnh `songnhac.exe` (trên máy Mac bên cạnh `songnhac.app`, trên Linux bên cạnh AppImage). Sau đó, Sóng Nhạc sẽ giữ thông tin đăng nhập, cài đặt, nội dung tải xuống và các tệp tạm thời trong thư mục `data` ở đó, chẳng hạn như ổ USB. Nó bắt đầu với các cài đặt mới và việc mở bằng các liên kết Windows và Spotify bị bỏ qua. Bạn vẫn thấy khi có bản cập nhật nhưng bạn tự thay thế các tệp (giữ `data` và `portable.txt`). Khóa Windows và macOS đã lưu các thông tin đăng nhập vào một máy tính và tài khoản, do đó bạn đăng nhập lại trên một máy tính và tài khoản khác. Từ nguồn: `node build.js --portable` (thêm `--skip-vmp` mà không cần tài khoản castLabs; Spotify Premium không phát được).
 
-Scripts, home automation and AI agents on the same computer can see what plays and press the player's buttons. It's off until you turn it on in **Settings > Local API**, where you also copy its token.
+### API cục bộ
 
-| Request | What it does |
+Các tập lệnh, tự động hóa gia đình và tác nhân AI trên cùng một máy tính có thể xem nội dung nào đang phát và nhấn nút của trình phát. Nó sẽ tắt cho đến khi bạn bật nó trong **Cài đặt > API cục bộ**, nơi bạn cũng sao chép mã thông báo của nó.
+
+| Yêu cầu | Nó làm gì |
 |---|---|
-| `GET /api/v1/status` | What plays, its position, the volume, shuffle and repeat |
-| `POST /api/v1/play`, `pause`, `toggle`, `stop`, `next`, `prev` | The player's buttons |
-| `POST /api/v1/volume` with `{"volume": 40}` | The volume, 0 to 100 |
+| `GET /api/v1/status` | Nội dung phát, vị trí, âm lượng, xáo trộn và lặp lại |
+| `POST /api/v1/play`, `pause`, `toggle`, `stop`, `next`, `prev` | Các nút của người chơi |
+| `POST /api/v1/volume` với `{"volume": 40}` | Âm lượng, 0 đến 100 |
 
 ```
 curl -H "Authorization: Bearer <token>" http://127.0.0.1:8889/api/v1/status
 curl -X POST -H "Authorization: Bearer <token>" http://127.0.0.1:8889/api/v1/toggle
 ```
 
-In Windows PowerShell 5.1, `curl` is another command: type `curl.exe`.
+Trong Windows PowerShell 5.1, `curl` là một lệnh khác: gõ `curl.exe`.
 
-Only this computer can connect, and web pages can't use it. Anyone with the token can control the player: make a new one if it leaks.
+Chỉ máy tính này mới có thể kết nối và các trang web không thể sử dụng nó. Bất kỳ ai có mã thông báo đều có thể điều khiển trình phát: tạo một trình phát mới nếu nó bị rò rỉ.
 
-#### For AI agents (MCP)
+#### Dành cho tác nhân AI (MCP)
 
-The same API speaks [MCP](https://modelcontextprotocol.io) at `http://127.0.0.1:8889/mcp`, so an agent can answer "what's playing?" or "next song, a bit quieter". It has three tools: `get_status`, `control` (play, pause, toggle, stop, next, prev) and `set_volume`.
+API tương tự nói [MCP](https://modelcontextprotocol.io) tại `http://127.0.0.1:8889/mcp`, vì vậy nhân viên hỗ trợ có thể trả lời "đang phát gì?" hoặc "bài hát tiếp theo, yên tĩnh hơn một chút". Nó có ba công cụ: `get_status`, `control` (phát, tạm dừng, chuyển đổi, dừng, tiếp theo, trước) và `set_volume`.
 
-**Settings > Local API > MCP** copies what to paste in your agent, token included:
+**Settings > API cục bộ > MCP** sao chép nội dung cần dán vào tác nhân của bạn, bao gồm mã thông báo:
 
-| Agent | What you get |
+| Đặc vụ | Bạn nhận được gì |
 |---|---|
-| Claude Code | `claude mcp add --transport http soranix http://127.0.0.1:8889/mcp --header "Authorization: Bearer <token>"` |
-| GitHub Copilot CLI | `copilot mcp add --transport http --header "Authorization: Bearer <token>" soranix http://127.0.0.1:8889/mcp` |
-| Gemini CLI | `gemini mcp add --scope user --transport http --header "Authorization: Bearer <token>" soranix http://127.0.0.1:8889/mcp` |
-| Codex | Lines for `~/.codex/config.toml` (`[mcp_servers.soranix]`, `url`, `http_headers`) |
-| VS Code, Cursor and others | A `"soranix"` entry (`type`, `url`, `headers`) for `servers` in VS Code's `mcp.json`, or `mcpServers` elsewhere |
+| Mã Claude | `claude mcp add --transport http songnhac http://127.0.0.1:8889/mcp --header "Authorization: Bearer <token>"` |
+| GitHub Copilot CLI | `copilot mcp add --transport http --header "Authorization: Bearer <token>" songnhac http://127.0.0.1:8889/mcp` |
+| Song Tử CLI | `gemini mcp add --scope user --transport http --header "Authorization: Bearer <token>" songnhac http://127.0.0.1:8889/mcp` |
+| Codex | Dòng cho `~/.codex/config.toml` (`[mcp_servers.songnhac]`, `url`, `http_headers`) |
+| VS Code, Con trỏ và các mục khác | Một mục nhập `"songnhac"` (`type`, `url`, `headers`) cho `servers` trong `mcp.json` của VS Code hoặc `mcpServers` ở nơi khác |
 
-Soranix must be running with the local API on. It answers MCP clients of the 2026-07-28 revision and older ones that start with `initialize`. A new token means pasting the setup again.
+Sóng Nhạc phải đang chạy với API cục bộ. Nó trả lời các ứng dụng khách MCP của bản sửa đổi 28/07/2026 và các phiên bản cũ hơn bắt đầu bằng `initialize`. Mã thông báo mới có nghĩa là dán lại thiết lập.
 
-### What differs on Mac and Linux
+### Điều gì khác biệt trên Mac và Linux
 
-Both have the Windows version's features. A few things work a little differently:
+Cả hai đều có các tính năng của phiên bản Windows. Một số thứ hoạt động hơi khác một chút:
 
-- **Updates:** Soranix tells you about a new version and installs it when you agree. The `.deb` asks for your password.
-- **Lower music while someone talks:** on Mac it needs macOS 14.4 or newer, which asks for permission the first time. On Linux it needs `pulseaudio-utils`.
-- **Copied music links:** on Mac this is off until you turn it on in Settings > Links.
-- **Player buttons:** right-click the Soranix icon in the Dock (Mac) or the taskbar (Linux), instead of the buttons under the Windows taskbar preview.
-- **Global hotkeys:** on Linux with Wayland, the desktop may keep them from working in other apps.
+- **Updates:** Sóng Nhạc cho bạn biết về phiên bản mới và cài đặt nó khi bạn đồng ý. `.deb` yêu cầu mật khẩu của bạn.
+- **Nhạc thấp hơn khi ai đó nói chuyện:** trên máy Mac, nó cần macOS 14.4 trở lên, yêu cầu quyền trong lần đầu tiên. Trên Linux nó cần `pulseaudio-utils`.
+- **Đã sao chép liên kết nhạc:** trên máy Mac, tính năng này tắt cho đến khi bạn bật trong Cài đặt > Liên kết.
+- Các nút **Player:** nhấp chuột phải vào biểu tượng Sóng Nhạc trên Dock (Mac) hoặc thanh tác vụ (Linux), thay vì các nút trong bản xem trước trên thanh tác vụ Windows.
+- Phím nóng **Global:** trên Linux với Wayland, máy tính để bàn có thể ngăn chúng hoạt động trong các ứng dụng khác.
 
-Media keys and the system's now-playing controls work on all three.
+Các phím đa phương tiện và các nút điều khiển hiện đang phát của hệ thống hoạt động trên cả ba.
 
-## One-time setup (about 3 minutes)
+## Thiết lập một lần (khoảng 3 phút)
 
-**Spotify Free (any account, no setup):** in the library window choose **Spotify Free (no Client ID)** and sign in on Spotify's own page. Your Liked Songs, playlists, podcasts and artists come from Spotify, and the sound comes from YouTube Music. Switch later in **Settings > Spotify mode**.
+**Spotify Free (mọi tài khoản, không cần thiết lập):** trong cửa sổ thư viện, chọn **Spotify Free (no Client ID)** và đăng nhập trên trang riêng của Spotify. Bài hát, danh sách phát, podcast và nghệ sĩ đã thích của bạn đến từ Spotify và âm thanh đến từ YouTube Music. Chuyển đổi sau trong **Cài đặt > Chế độ Spotify**.
 
-**Spotify Premium (Spotify's own sound):** Soranix talks to Spotify through **your own** free Spotify developer app:
+**Spotify Premium (âm thanh riêng của Spotify):** Sóng Nhạc nói chuyện với Spotify thông qua **của riêng bạn** ứng dụng dành cho nhà phát triển Spotify miễn phí:
 
-1. Go to <https://developer.spotify.com/dashboard>, log in and click **Create app**.
-   - Name and description: anything you like.
-   - **Redirect URI**: `http://127.0.0.1:8888/` (exactly like this, with the `/` at the end), then **Add**, then **Save**. There's nothing else to tick: older guides mention Web API and Web Playback SDK boxes, which the dashboard no longer has.
-2. In the app, open **User Management** and add the name and email of every Spotify account you'll sign in to Soranix with, your own included. Spotify refuses any account that isn't on this list ("The user is not registered for this application", a 403 error).
-3. Open the app's **Settings** and copy the **Client ID**.
-4. Start Soranix, paste the Client ID in the library window and click **Connect**. You log in on Spotify's own page; Soranix never sees your password. If the page goes straight to **Agree** with an account you didn't mean, click **Not you?** to sign in with another.
+1. Đi tới <https://developer.spotify.com/dashboard>, đăng nhập và nhấp vào **Tạo ứng dụng**.
+   - Tên và mô tả: bất cứ điều gì bạn thích.
+   - **Redirect URI**: `http://127.0.0.1:8888/` (chính xác như thế này, với `/` ở cuối), sau đó là **Add**, rồi **Save**. Không có gì khác để đánh dấu: các hướng dẫn cũ hơn đề cập đến các hộp API Web và SDK phát lại trên web mà bảng điều khiển không còn có nữa.
+2. Trong ứng dụng, hãy mở **User Management** rồi thêm tên và email của mọi tài khoản Spotify mà bạn sẽ đăng nhập vào Sóng Nhạc, bao gồm cả tài khoản của chính bạn. Spotify từ chối bất kỳ tài khoản nào không có trong danh sách này ("Người dùng chưa đăng ký ứng dụng này", lỗi 403).
+3. Mở **Settings** của ứng dụng và sao chép **Client ID**.
+4. Khởi động Sóng Nhạc, dán Client ID vào cửa sổ thư viện và nhấp vào **Connect**. Bạn đăng nhập trên trang riêng của Spotify; Sóng Nhạc không bao giờ nhìn thấy mật khẩu của bạn. Nếu trang chuyển thẳng đến **Agree** bằng một tài khoản mà bạn không muốn nói đến, hãy nhấp vào **Không phải bạn?** để đăng nhập bằng một tài khoản khác.
 
-Spotify Premium mode needs **Spotify Premium** (Spotify's rule for playback in third-party apps). Without Premium, use Spotify Free above.
+Chế độ Spotify Premium cần có **Spotify Premium** (quy tắc của Spotify để phát lại trong ứng dụng của bên thứ ba). Nếu không có Premium, hãy sử dụng Spotify Free ở trên.
 
-**Local player needs no setup:** pick **Local player**, then **Open folder** or **Open file(s)**, or drop audio files onto Soranix.
+Trình phát **Local không cần thiết lập:** chọn **Local player**, sau đó **Mở thư mục** hoặc **Mở (các) tệp ** hoặc thả các tệp âm thanh vào Sóng Nhạc.
 
-**YouTube Music needs no setup:** pick **YouTube Music** when Soranix starts (or click the logo on the player to switch). Sign in with your Google account from the library to get your Liked music and playlists; searching and Discover work without signing in.
+**YouTube Music không cần thiết lập:** chọn **YouTube Music** khi Sóng Nhạc khởi động (hoặc nhấp vào biểu tượng trên trình phát để chuyển đổi). Đăng nhập bằng tài khoản Google của bạn từ thư viện để nhận danh sách phát và nhạc đã thích của bạn; tìm kiếm và Khám phá công việc mà không cần đăng nhập.
 
-**SoundCloud needs no setup either:** pick **SoundCloud**; searching, Discover and playing work right away. For your Likes and playlists, use **Sign in to SoundCloud** in the library: SoundCloud's own sign-in page opens in a window, and once you're in, Soranix keeps the login fresh by itself. SoundCloud's bot check sometimes refuses sign-ins from some networks; then use **Sign in with authorized token** instead: open soundcloud.com in Firefox or Chrome, signed in, press F12 and copy the value of the `oauth_token` cookie (Firefox: Storage > Cookies; Chrome: Application > Cookies), then paste it into Soranix. It stays on your PC, is only sent to SoundCloud, and lasts about a day; Log out removes it.
+**SoundCloud cũng không cần thiết lập:** chọn **SoundCloud**; tìm kiếm, khám phá và chơi ngay công việc. Đối với Lượt thích và danh sách phát của bạn, hãy sử dụng **Đăng nhập vào SoundCloud** trong thư viện: Trang đăng nhập của SoundCloud sẽ mở trong một cửa sổ và khi bạn đã đăng nhập, Sóng Nhạc sẽ tự giữ thông tin đăng nhập mới. Việc kiểm tra bot của SoundCloud đôi khi từ chối đăng nhập từ một số mạng; sau đó sử dụng **Đăng nhập bằng token** được ủy quyền thay thế: mở soundcloud.com trong Firefox hoặc Chrome, đăng nhập, nhấn F12 và sao chép giá trị của cookie `oauth_token` (Firefox: Storage > Cookies; Chrome: Application > Cookies), sau đó dán vào Sóng Nhạc. Nó nằm trên PC của bạn, chỉ được gửi tới SoundCloud và tồn tại khoảng một ngày; Đăng xuất sẽ loại bỏ nó.
 
-**Radio and TuneIn need no setup:** pick **Radio** or **TuneIn**. No account needed.
+**Radio và TuneIn không cần thiết lập:** chọn **Radio** hoặc **TuneIn**. Không cần tài khoản.
 
-**Navidrome:** pick **Navidrome**, then enter your server's address, your user name and password. Works with any Subsonic / OpenSubsonic server. The password is never saved: Soranix keeps only a login token, encrypted on your PC.
+**Navidrome:** chọn **Navidrome**, sau đó nhập địa chỉ máy chủ, tên người dùng và mật khẩu của bạn. Hoạt động với mọi máy chủ Subsonic / OpenSubsonic. Mật khẩu không bao giờ được lưu: Sóng Nhạc chỉ giữ mã thông báo đăng nhập, được mã hóa trên PC của bạn.
 
-**Plex:** pick **Plex**, then **Sign in with Plex.tv** in the library. Plex's own page opens in your browser, and Soranix finds your server by itself. You need a Plex Media Server with a Music library. If it isn't found, use **Connect with Server URL & Token** instead.
+**Plex:** chọn **Plex**, sau đó **Đăng nhập bằng Plex.tv** trong thư viện. Trang riêng của Plex sẽ mở trong trình duyệt của bạn và Sóng Nhạc sẽ tự tìm thấy máy chủ của bạn. Bạn cần Máy chủ đa phương tiện Plex có thư viện Nhạc. Nếu không tìm thấy, thay vào đó hãy sử dụng **Connect với URL máy chủ & Token**.
 
-**Pandora (test, USA only):** pick **Pandora** with the logo, then **Sign in to Pandora** in the library (your Pandora e-mail and password; free or paid accounts). Pandora is radio: your stations are listed as playlists, **Shuffle (all stations)** plays them all mixed, and **Search** starts a new station from an artist, song or genre (Pandora can't play one song you pick). A station plays on and on: Soranix asks Pandora for the next few songs whenever the list runs low. Right-click a song for **Thumbs up**, **Thumbs down** (it's skipped if it's playing) or **I'm tired of this song**. Pandora asks for your password again every few hours, so Soranix keeps it, locked with the system keyring (Windows' own protection, the Mac Keychain); where there's no keyring nothing is kept and you sign in each time. Pandora only plays from the USA.
+**Pandora (chỉ thử nghiệm, ở Hoa Kỳ):** chọn **Pandora** có logo, sau đó **Đăng nhập vào Pandora** trong thư viện (email và mật khẩu Pandora của bạn; tài khoản miễn phí hoặc trả phí). Pandora là đài phát thanh: các đài của bạn được liệt kê dưới dạng danh sách phát, **Shuffle (tất cả các đài)** phát tất cả các đài đó và **Search** bắt đầu một đài mới từ một nghệ sĩ, bài hát hoặc thể loại (Pandora không thể phát một bài hát bạn chọn). Một đài phát liên tục: Sóng Nhạc yêu cầu Pandora phát một số bài hát tiếp theo bất cứ khi nào danh sách sắp hết. Nhấp chuột phải vào một bài hát dành cho **Thumbs up**, **Thumbs down** (nó sẽ bị bỏ qua nếu đang phát) hoặc **Tôi chán bài hát này**. Pandora yêu cầu bạn nhập lại mật khẩu sau mỗi vài giờ, vì vậy Sóng Nhạc sẽ giữ mật khẩu đó, khóa bằng khóa hệ thống (bảo vệ riêng của Windows, Móc khóa Mac); nơi không có chìa khóa, không có gì được lưu giữ và bạn đăng nhập mỗi lần. Pandora chỉ phát từ Mỹ.
 
-**Last.fm (optional):** **Settings (Ctrl+P) > Last.fm > Connect to Last.fm...** explains the steps: make a free Last.fm API account once, paste its API key and shared secret, then allow Soranix on Last.fm's page in your browser.
+**Last.fm (tùy chọn):** **Settings (Ctrl+P) > Last.fm > Kết nối với Last.fm...** giải thích các bước: tạo tài khoản API Last.fm miễn phí một lần, dán khóa API và bí mật chung, sau đó cho phép Sóng Nhạc trên trang của Last.fm trong trình duyệt của bạn.
 
-## Features
+## Tính năng
 
-**Player and windows**
-- Main window with 7-segment time, scrolling title, visualizer, volume, balance, seek and the classic transport buttons.
-- Windows snap and dock together (also while you resize them), can be resized, rolled up (double-click a title bar) and moved across monitors.
-- Sizes: Normal, Medium, Large, or any size: drag the grip in the player's bottom-right corner (it snaps to the sharp sizes when you let go close to one; your own size shows as **Size > Custom**). Optional **Always on top**.
-- **Mouse wheel** over the player changes the volume (over the balance slider: the balance).
-- Clicks pass through empty space to the apps behind it.
-- Windows always open where you can see them: one that would open off-screen or between two monitors opens in the middle of the player's screen.
-- Long menus (lots of playlists) scroll by themselves when you hover near their top or bottom edge, or with the mouse wheel.
-- **Mini mode**: just the player bar, out of the way.
-- **Options menu**: the **O** on the player's left edge opens the main settings, skins, time elapsed / remaining, always on top, double size, repeat and shuffle. The O A I D V letters light up while they're on.
-- **Resume where you left off** (Settings): after a restart, press Play and the last song picks up where it stopped.
-- **Sound output** (Settings): play on any speakers or headphones, not just Windows' default.
-- **Startup sound** (Settings): pick any sound file of your own and Soranix plays it once each time it starts, at your volume and on your sound output, like the intro classic players greeted you with. No sound comes with Soranix. Want the classic Winamp llama intro? It's `demo.mp3` ("Llama Whippin' Intro" by DJ Mike Llama), which came in the program folder of every classic Winamp install; [notpeter/winamp-demo](https://github.com/notpeter/winamp-demo) lists its versions.
-- **Song popup** (Settings): a small note with the cover in the corner of the screen when a new song starts.
-- **Song on the taskbar button** (Settings): the song's name and progress on Soranix's taskbar button.
+**Player và windows**
+- Cửa sổ chính với thời gian 7 đoạn, cuộn tiêu đề, trình hiển thị, âm lượng, cân bằng, tìm kiếm và các nút vận chuyển cổ điển.
+- Windows gắn và gắn chặt với nhau (cũng như khi bạn thay đổi kích thước chúng), có thể thay đổi kích thước, cuộn lại (nhấp đúp vào thanh tiêu đề) và di chuyển trên các màn hình.
+- Kích thước: Bình thường, Trung bình, Lớn hoặc bất kỳ kích thước nào: kéo báng cầm ở góc dưới bên phải của trình phát (nó sẽ chuyển sang kích thước sắc nét khi bạn thả tay đến gần một; kích thước của riêng bạn hiển thị là **Size > Custom**). ** tùy chọnLuôn ở trên cùng**.
+- **Bánh xe chuột** trên trình phát thay đổi âm lượng (trên thanh trượt cân bằng: số dư).
+- Các nhấp chuột sẽ chuyển qua không gian trống tới các ứng dụng đằng sau nó.
+- Windows luôn mở ở nơi bạn có thể nhìn thấy chúng: một cửa sổ sẽ mở ngoài màn hình hoặc giữa hai màn hình sẽ mở ở giữa màn hình của trình phát.
+- Các menu dài (nhiều danh sách phát) tự cuộn khi bạn di chuột đến gần cạnh trên hoặc dưới của chúng hoặc bằng con lăn chuột.
+- **Chế độ mini**: chỉ có thanh trình phát.
+- Menu tùy chọn ****: **O** ở cạnh trái của người chơi mở các cài đặt chính, giao diện, thời gian đã trôi qua / còn lại, luôn ở trên cùng, kích thước gấp đôi, lặp lại và xáo trộn. Các chữ O A I D V sẽ sáng lên khi chúng được bật.
+- **Tiếp tục nơi bạn đã dừng lại** (Cài đặt): sau khi khởi động lại, nhấn Phát và bài hát cuối cùng sẽ tiếp tục ở nơi nó đã dừng.
+- **Đầu ra âm thanh** (Cài đặt): phát trên mọi loa hoặc tai nghe, không chỉ mặc định của Windows.
+- **Âm thanh khởi động** (Cài đặt): chọn bất kỳ tệp âm thanh nào của riêng bạn và Sóng Nhạc phát tệp đó mỗi lần khởi động, ở mức âm lượng và đầu ra âm thanh của bạn, giống như trình phát intro cổ điển chào đón bạn. Không có âm thanh đi kèm với Sóng Nhạc. Muốn có phần giới thiệu Winamp llama cổ điển? Đó là `demo.mp3` ("Llama Whippin' Intro" của DJ Mike Llama), có trong thư mục chương trình của mọi bản cài đặt Winamp cổ điển; [notpeter/winamp-demo](https://github.com/notpeter/winamp-demo) liệt kê các phiên bản của nó.
+- **Song Popup** (Settings): một ghi chú nhỏ có bìa ở góc màn hình khi bài hát mới bắt đầu.
+- **Song trên nút thanh tác vụ** (Cài đặt): tên bài hát và tiến trình trên nút thanh tác vụ của Sóng Nhạc.
 
-<p align="center"><img src="docs/screenshots/mini-mode.png" alt="Soranix in mini mode" width="440"></p>
+<p align="center"><img src="docs/screenshots/mini-mode.png" alt="Sóng Nhạc in mini mode" width="440"></p>
 
-**Languages**
-- **Settings > Language**: English or Swedish. The first start follows your system's language.
+**Lngôn ngữ**
+- **Settings > Ngôn ngữ**: tiếng Anh hoặc tiếng Thụy Điển. Lần khởi động đầu tiên tuân theo ngôn ngữ hệ thống của bạn.
 
-**Skins and equalizer**
-- Classic Winamp skins (`.wsz`): drop one in or pick it from the skin menu. The player, equalizer, playlist, library and every other window follow it. **Default skin** goes back.
-- **Built-in skins:** new installs start with the **Classic** skin. Also included: Classic Amber, Classic Cherry, Classic Emerald, Bento Classified and Nucleo NLog.
-- **The logo:** a skin shows its own logo. Turn on **Settings > Soranix's logo on skins** to have Soranix's there, in its service's color (green Spotify, red YouTube Music, orange SoundCloud, light blue Local player, violet Navidrome, orange and black Plex, mint green Radio, teal TuneIn, blue Pandora). Either way, a click there switches the music service. The library's and Now Playing's buttons wear the skin's colors.
-- A 10-band **equalizer** with presets (Classical, Club, Dance, Full Bass and more), in its own window.
+**Giao diện và bộ chỉnh âm**
+- Giao diện Winamp cổ điển (`.wsz`): thả một cái vào hoặc chọn nó từ menu giao diện. Trình phát, bộ chỉnh âm, danh sách phát, thư viện và mọi cửa sổ khác đều tuân theo nó. ** Skin mặc định** quay trở lại.
+- **Giao diện tích hợp:** Các lượt cài đặt mới bắt đầu với giao diện **Classic**. Cũng bao gồm: Hổ phách cổ điển, Anh đào cổ điển, Ngọc lục bảo cổ điển, Bento Classified và Nucleo NLog.
+- **Logo:** một làn da hiển thị logo riêng. Bật **Settings > logo của Sóng Nhạc trên skin** để có Sóng Nhạc ở đó, với màu sắc dịch vụ của nó (Spotify xanh lá cây, YouTube Music đỏ, SoundCloud cam, Trình phát cục bộ xanh nhạt, Navidrome tím, Plex cam và đen, Radio màu xanh bạc hà, TuneIn xanh mòng két, Pandora xanh dương). Dù bằng cách nào, một cú nhấp chuột vào đó sẽ chuyển đổi dịch vụ âm nhạc. Các nút của thư viện và Đang phát có màu của giao diện.
+- Bộ cân bằng **** 10 băng tần với các cài đặt trước (Cổ điển, Câu lạc bộ, Khiêu vũ, Âm trầm đầy đủ và hơn thế nữa), trong cửa sổ riêng.
 
-**Visualizer window**
-- A separate, resizable window with **17 looks**: Fire, Silver, Mirror, Scope, Waterfall, Circle, Classic, Rainbow, Neon, LEDs, Line, Starfield, Tunnel, Ring, Phase scope, Fountain and Plasma.
-- ◀ ▶ switch looks, 🎲 picks one at random, and the right-click menu can pick **a new look with every song**.
+Cửa sổ **Visualizer**
+- Một cửa sổ riêng biệt, có thể thay đổi kích thước với giao diện **17**: Lửa, Bạc, Gương, Phạm vi, Thác nước, Vòng tròn, Cổ điển, Cầu vồng, Đèn neon, Đèn LED, Đường thẳng, Trường sao, Đường hầm, Vòng, Phạm vi pha, Đài phun nước và Plasma.
+- ◀ ▶ chuyển đổi giao diện, 🎲 chọn ngẫu nhiên một giao diện và menu chuột phải có thể chọn giao diện mới của **a với mỗi bài hát**.
 
 <p align="center"><img src="docs/screenshots/visualizer-neon.png" alt="Visualizer: Neon" width="270"> <img src="docs/screenshots/visualizer-plasma.png" alt="Visualizer: Plasma" width="270"> <img src="docs/screenshots/visualizer-fountain.png" alt="Visualizer: Fountain" width="270"> <img src="docs/screenshots/visualizer-line.png" alt="Visualizer: Line" width="270"></p>
 
 **MilkDrop**
-- The MilkDrop visualizer (Butterchurn) reacts to Soranix's own sound. It runs in its own window or full screen, with a lyrics button on top.
-- **Get MilkDrop presets**: search a big online collection of presets from inside Soranix and add the ones you like.
-- **Favorite presets**: press ☆ (or `F`) on a preset you like. The ▼ next to it lists your favorites, and **Only my favorites** keeps Next, Random and Auto among them.
-- The lyrics always show on MilkDrop (the same ones as the lyrics window), and song comments can run along the bottom.
+- Trình hiển thị MilkDrop (Butterchurn) phản ứng với âm thanh của chính Sóng Nhạc. Nó chạy trong cửa sổ riêng hoặc toàn màn hình, với nút lời bài hát ở trên cùng.
+- **Nhận cài đặt trước MilkDrop**: tìm kiếm bộ sưu tập cài đặt trước trực tuyến lớn từ bên trong Sóng Nhạc và thêm những cài đặt trước bạn thích.
+- **Cài đặt trước yêu thích**: nhấn ☆ (hoặc `F`) trên cài đặt trước bạn thích. ▼ bên cạnh liệt kê các mục yêu thích của bạn và **Chỉ các mục yêu thích của tôi** giữ Tiếp theo, Ngẫu nhiên và Tự động trong số đó.
+- Lời bài hát luôn hiển thị trên MilkDrop (giống như cửa sổ lời bài hát) và nhận xét bài hát có thể chạy dọc phía dưới.
 
 <p align="center"><img src="docs/screenshots/milkdrop.png" alt="The MilkDrop visualizer" width="430"> <img src="docs/screenshots/get-presets.png" alt="The Get MilkDrop presets window" width="430"></p>
 <p align="center"><img src="docs/screenshots/milkdrop-favorites.png" alt="MilkDrop with synced lyrics on top and the favorite presets list open, with Only my favorites" width="600"></p>
 
-**Your music**
-- **Library**: Liked Songs, Recently Played, Top Songs and Top Artists, Saved Albums, followed artists, podcasts, and all your playlists. **Double-click** a playlist in the sidebar to play it.
-- **Playlists by other people** (ones you follow, Spotify's own, from search) show their first 100 songs; **Play** plays all of it.
-- **Search commands**: type `artist:"Nas"`, `album:"Illmatic"`, `track:"One Love"`, `year:1994` or `year:1990-1999` in the search box, alone or together. The **?** next to it lists them. They work in Spotify, YouTube Music, Navidrome, Plex and the Local player, inside Liked Songs and playlists, and in SoundCloud (artist and track). A year needs results that say one: in YouTube Music, Navidrome and Plex that's the Albums tab. Spotify Premium also has `genre:"hip hop"`, `tag:new`, `tag:hipster` and `isrc:`; those, and years of songs, ask Spotify's Web API.
-- **Search**: Spotify-wide search. With Liked Songs or a playlist open, the search box searches inside that list instead.
-- **Playlist editor** and **Spotify playlists you made**: drag songs up or down to reorder them (saved to Spotify), add and remove songs, create, rename and delete playlists. Your own **SoundCloud playlists** can be reordered the same way.
-- **Up Next** and **Queue** windows show what plays next and the songs you queued. Both can be resized.
-- **Go to album** (right-click a song): opens the song's album, with Spotify, YouTube Music, Navidrome, Plex and your local files.
-- **Similar music after a search**: play a song from Search and a mix of related artists follows it instead of the other search results. Artists are spaced apart, karaoke and instrumental versions are left out, a few of your liked songs are mixed in, recently played songs aren't repeated, and skipping an artist early plays less of them.
-- **Artist window**: bio and links (MusicBrainz, Wikipedia), discography, follow and unfollow.
-- **Song info** and synced **lyrics** (LRCLIB) in Now Playing.
-- Lyrics wrong or missing? **Search** in the lyrics window: type the song and artist, pick the right lyrics, and Soranix keeps your pick for that song. **Earlier / Later** fix the timing.
-- **Lyrics themes**: Default, Player, Sunset, Neon, Paper, Ocean, Amber, Karaoke, Clean, Fire, or follow the skin.
-- **Upload lyrics**: if LRCLIB has none for a song, paste them or open an `.lrc` / `.txt` file (plain or synced) and share them on LRCLIB for everyone.
+**Âm nhạc của bạn**
+- **LLibrary**: Bài hát đã thích, Đã phát gần đây, Bài hát hàng đầu và Nghệ sĩ hàng đầu, Album đã lưu, nghệ sĩ đã theo dõi, podcast và tất cả danh sách phát của bạn. **Nhấp đúp vào** một danh sách phát trong thanh bên để phát.
+- **Danh sách phát của người khác** (danh sách bạn theo dõi, của chính Spotify, từ tìm kiếm) hiển thị 100 bài hát đầu tiên của họ; **Play** phát tất cả.
+- **Lệnh tìm kiếm**: gõ `artist:"Nas"`, `album:"Illmatic"`, `track:"One Love"`, `year:1994` hoặc `year:1990-1999` vào hộp tìm kiếm, riêng lẻ hoặc cùng nhau. **?** bên cạnh liệt kê chúng. Chúng hoạt động trong Spotify, YouTube Music, Navidrome, Plex và trình phát Cục bộ, bên trong Bài hát và danh sách phát đã thích cũng như trong SoundCloud (nghệ sĩ và bản nhạc). Một năm cần có những kết quả nói lên một điều: trong YouTube Music, Navidrome và Plex đó là tab Album. Spotify Premium còn có `genre:"hip hop"`, `tag:new`, `tag:hipster` và `isrc:`; những bài hát đó và nhiều năm bài hát, hãy hỏi API Web của Spotify.
+- **Search**: Tìm kiếm trên toàn Spotify. Thay vào đó, khi Bài hát đã thích hoặc danh sách phát đang mở, hộp tìm kiếm sẽ tìm kiếm bên trong danh sách đó.
+- **Trình chỉnh sửa danh sách phát:** Kéo bài hát để đổi thứ tự, thêm hoặc xóa bài, tạo, đổi tên và xóa danh sách phát. Thay đổi đối với danh sách phát Spotify do bạn tạo được lưu vào Spotify.
+- Cửa sổ **Up Next** và **Queue** hiển thị nội dung phát tiếp theo và các bài hát bạn đã xếp hàng đợi. Cả hai đều có thể được thay đổi kích thước.
+- **GChuyển tới album** (nhấp chuột phải vào bài hát): mở album của bài hát, với Spotify, YouTube Music, Navidrome, Plex và các tệp cục bộ của bạn.
+- **Nhạc tương tự sau khi tìm kiếm**: phát một bài hát từ Tìm kiếm và danh sách các nghệ sĩ có liên quan sẽ theo dõi bài hát đó thay vì các kết quả tìm kiếm khác. Các nghệ sĩ bị cách ly, các phiên bản karaoke và nhạc cụ bị loại bỏ, một số bài hát yêu thích của bạn được trộn vào, các bài hát được phát gần đây không bị lặp lại và việc bỏ qua một nghệ sĩ sớm sẽ phát ít bài hát hơn.
+- Cửa sổ **Artist**: tiểu sử và liên kết (MusicBrainz, Wikipedia), đĩa hát, theo dõi và hủy theo dõi.
+- Thông tin bài hát **** và **lyrics** (LRCLIB) được đồng bộ hóa trong Đang phát.
+- Lời bài hát sai hay thiếu? **Search** trong cửa sổ lời bài hát: nhập bài hát và nghệ sĩ, chọn lời bài hát phù hợp và Sóng Nhạc sẽ giữ nguyên lựa chọn của bạn cho bài hát đó. **Sớm/Sau** sửa thời gian.
+- **LChủ đề lời bài hát**: Mặc định, Người chơi, Hoàng hôn, Neon, Giấy, Đại dương, Hổ phách, Karaoke, Sạch sẽ, Lửa hoặc theo làn da.
+- **Tải lên lời bài hát**: nếu LRCLIB không có bài hát nào, hãy dán chúng hoặc mở tệp `.lrc` / `.txt` (thuần túy hoặc được đồng bộ hóa) và chia sẻ chúng trên LRCLIB cho mọi người.
 
 <p align="center"><img src="docs/screenshots/lyrics-neon.png" alt="Lyrics theme: Neon" width="210"> <img src="docs/screenshots/lyrics-sunset.png" alt="Lyrics theme: Sunset" width="210"> <img src="docs/screenshots/lyrics-karaoke.png" alt="Lyrics theme: Karaoke" width="210"> <img src="docs/screenshots/lyrics-paper.png" alt="Lyrics theme: Paper" width="210"></p>
 <p align="center"><img src="docs/screenshots/upload-lyrics.png" alt="The Upload lyrics window" width="430"></p>
-- **Discover new music**: a grid of covers with a mix made for you. **New mix** and **More** each take 20 songs.
+- **Khám phá âm nhạc mới**: một mạng lưới các bản cover với bản phối dành riêng cho bạn. **Bản phối mới** và **More**, mỗi bản có 20 bài hát.
 
-**Spotify Free (no Premium, no Client ID)**
-- Sign in with any Spotify account, free ones too. Your library, playlists, podcasts, artists and search come from Spotify's web player; each song plays from YouTube Music.
-- Each song is matched on YouTube Music by title, artist and length. Wrong one? Song info > **Wrong song? Pick another** fixes it for good.
-- Your changes save on Spotify: like and unlike, add songs to a playlist (also by dragging a song onto it), remove songs, drag to reorder, create and delete playlists, save other people's.
-- The **crown** button in the library (next to Discord) switches between Spotify Premium (lit) and Spotify Free in one click, without signing in again.
+**Spotify Miễn phí (không có Premium, không có Client ID)**
+- Đăng nhập bằng bất kỳ tài khoản Spotify nào, cả tài khoản miễn phí. Thư viện, danh sách phát, podcast, nghệ sĩ và tìm kiếm của bạn đến từ trình phát web của Spotify; mỗi bài hát phát từ YouTube Music.
+- Mỗi bài hát được khớp trên YouTube Music theo tiêu đề, nghệ sĩ và độ dài. Sai lầm à? Thông tin bài hát > **Sai bài hát? Chọn ** khác sẽ sửa nó vĩnh viễn.
+- Các thay đổi của bạn được lưu trên Spotify: thích và không thích, thêm bài hát vào danh sách phát (cũng bằng cách kéo bài hát vào đó), xóa bài hát, kéo để sắp xếp lại, tạo và xóa danh sách phát, lưu danh sách phát của người khác.
+- Nút **crown** trong thư viện (bên cạnh Discord) chuyển đổi giữa Spotify Premium (sáng) và Spotify Free chỉ bằng một cú nhấp chuột mà không cần đăng nhập lại.
 
-**Local player: your own music files**
-- MP3, FLAC, M4A, OGG / Opus and WAV, with their tags, covers (embedded, or `cover.jpg` / `folder.jpg`) and lyrics (an `.lrc` file next to the song, or lyrics in the file).
-- **My music**: All songs, Albums, Artists and your Folders, with the search box filtering them. **Sort** puts them in order by title, artist, album or file name. **+ Add Soranix downloads** adds the songs you downloaded. Added or changed files show up by themselves.
-- The equalizer, visualizers and MilkDrop all work, and your files can sit in mixed playlists next to streamed songs. Song info has **Show in folder**.
-- Files are only played from folders and files you picked; nothing is sent anywhere.
+Trình phát **Local: tệp nhạc của riêng bạn**
+- MP3, FLAC, M4A, OGG / Opus và WAV, cùng với thẻ, bìa (được nhúng hoặc `cover.jpg` / `folder.jpg`) và lời bài hát (tệp `.lrc` bên cạnh bài hát hoặc lời bài hát trong tệp).
+- **Âm nhạc của tôi**: Tất cả các bài hát, Album, Nghệ sĩ và Thư mục của bạn, với hộp tìm kiếm lọc chúng. **Sort** sắp xếp chúng theo tiêu đề, nghệ sĩ, album hoặc tên tệp. **+ Thêm các bản tải xuống Sóng Nhạc** thêm các bài hát bạn đã tải xuống. Các tập tin được thêm hoặc thay đổi sẽ tự hiển thị.
+- Bộ chỉnh âm, bộ hiển thị và MilkDrop đều hoạt động và các tệp của bạn có thể nằm trong danh sách phát hỗn hợp bên cạnh các bài hát được phát trực tuyến. Thông tin bài hát có **Hiển thị trong thư mục**.
+- Các tệp chỉ được phát từ các thư mục và tệp bạn đã chọn; không có gì được gửi đi bất cứ đâu.
 
-**Song comments (YouTube Music and SoundCloud)**
-- Main menu > **Song comments**: the playing song's comments scroll by like an IRC channel (`[01:23] <name> text`).
-- **SoundCloud:** comments appear at their moment in the song, like a live chat, and you can post your own at the current time.
-- **YouTube Music:** the video's comments with replies; like them, post your own and subscribe. Times written in a comment jump to that moment.
+**Nhận xét bài hát (YouTube Music và SoundCloud)**
+- Menu chính > **Bình luận bài hát**: các bình luận của bài hát đang phát di chuyển giống như kênh IRC (`[01:23] <name> text`).
+- **SoundCloud:** nhận xét xuất hiện tại thời điểm đó trong bài hát, giống như một cuộc trò chuyện trực tiếp và bạn có thể đăng nhận xét của riêng mình tại thời điểm hiện tại.
+- **YouTube Music:** nhận xét của video kèm theo câu trả lời; thích họ, đăng bài của riêng bạn và đăng ký. Thời gian viết trong một bình luận nhảy đến thời điểm đó.
 
-**Download and import**
-- Right-click songs or a playlist > **Download...**: M4A or MP3 with title, artist, album and cover, in a folder named after the playlist, plus an optional `.m3u8`. Spotify songs are matched on YouTube Music; SoundCloud songs come from SoundCloud, as the artist's original file when they allow downloads.
-- My lists > **SoundCloud link...**: paste a SoundCloud song, playlist, album or someone's page to download it.
-- My lists > **Import...**: open a playlist file (CSV from TuneMyMusic, Exportify, Soundiiz and others). Each song is found on YouTube Music and marked green, yellow or red; save it as a mixed playlist or download it.
-- The download tools ([yt-dlp](https://github.com/yt-dlp/yt-dlp) and ffmpeg) aren't included: the first download fetches them from their official releases and checks their fingerprints.
+**Tải xuống và nhập**
+- Nhấp chuột phải vào bài hát hoặc danh sách phát > **Download...**: M4A hoặc MP3 với tiêu đề, nghệ sĩ, album và bìa, trong một thư mục được đặt tên theo danh sách phát, cùng với `.m3u8` tùy chọn. Các bài hát Spotify được khớp trên YouTube Music; Các bài hát SoundCloud đến từ SoundCloud, là tệp gốc của nghệ sĩ khi họ cho phép tải xuống.
+- Danh sách của tôi > liên kết **SoundCloud...**: dán bài hát, danh sách phát, album hoặc trang của ai đó SoundCloud để tải xuống.
+- Danh sách của tôi > **Import...**: mở tệp danh sách phát (CSV từ TuneMyMusic, Xuất khẩu, Soundiiz và các tệp khác). Mỗi bài hát được tìm thấy trên YouTube Music và được đánh dấu màu xanh lá cây, vàng hoặc đỏ; lưu nó dưới dạng danh sách phát hỗn hợp hoặc tải xuống.
+- Không bao gồm các công cụ tải xuống ([yt-dlp](https://github.com/yt-dlp/yt-dlp) và ffmpeg): lần tải xuống đầu tiên sẽ tìm nạp chúng từ các bản phát hành chính thức và kiểm tra dấu vân tay của chúng.
 
-**YouTube Music (in test)**
-- Pick a service at start, or switch any time with the logo. The whole skin turns red in YouTube Music mode.
-- **Your music services**: the first time Soranix starts (and after an update that adds a service) it asks which services you use. Only those show in Choose your music and in the logo's switch. Change them with a **right-click on the logo** (tick or untick, the list stays open), with **Edit services** in Choose your music, or in **Settings > Music service > Services to show**.
-- Same windows and controls: playlist, Up Next, queue, Now Playing, lyrics, mini mode, media keys and hotkeys.
-- No ads. Discover (YouTube Music's picks for you), search with All / Songs / Videos / Albums / Artists / Playlists filters, Liked music and your playlists.
-- Always the audio version of a song; **Video** in Now Playing shows the music video instead of the cover.
-- Lyrics for music videos too: the song and artist are read from the video's title.
-- Only the service you use runs, so YouTube Music mode never sends Spotify a request.
+**YouTube Music (đang thử nghiệm)**
+- Chọn một dịch vụ khi bắt đầu hoặc chuyển đổi bất kỳ lúc nào bằng logo. Toàn bộ da chuyển sang màu đỏ ở chế độ YouTube Music.
+- **Dịch vụ âm nhạc của bạn**: lần đầu tiên Sóng Nhạc khởi động (và sau khi cập nhật thêm dịch vụ), nó sẽ hỏi bạn sử dụng dịch vụ nào. Chỉ những thứ đó mới hiển thị trong Chọn nhạc của bạn và trong nút chuyển của logo. Thay đổi chúng bằng **Nhấp chuột phải vào logo** (đánh dấu hoặc bỏ đánh dấu, danh sách vẫn mở), với **Edit services** trong Chọn nhạc của bạn hoặc trong **Cài đặt > Dịch vụ âm nhạc > Dịch vụ hiển thị**.
+- Các cửa sổ và điều khiển giống nhau: danh sách phát, Tiếp theo, hàng đợi, Đang phát, lời bài hát, chế độ mini, phím media và phím nóng.
+- Không có quảng cáo. Khám phá (lựa chọn của YouTube Music dành cho bạn), tìm kiếm với các bộ lọc Tất cả / Bài hát / Video / Album / Nghệ sĩ / Danh sách phát, Nhạc đã thích và danh sách phát của bạn.
+- Luôn là phiên bản âm thanh của bài hát; **Video** trong Đang phát hiển thị video nhạc thay vì bìa.
+- Lời bài hát cho video ca nhạc cũng vậy: bài hát và nghệ sĩ được đọc từ tiêu đề của video.
+- Chỉ dịch vụ bạn sử dụng mới chạy, vì vậy chế độ YouTube Music không bao giờ gửi yêu cầu cho Spotify.
 
-**SoundCloud (in test)**
-- A third service, with the skin in SoundCloud orange. Same windows and controls as the other two.
-- Search with Everything / Tracks / People / Albums / Playlists, Discover (SoundCloud's own sections as a grid of covers), your Likes and playlists.
-- Right-click a song to like it or add it to one of your SoundCloud playlists; right-click an album, artist or playlist to play, queue or add it without opening it.
-- Songs only on SoundCloud Go+ are marked "(Go+)" and skipped. If SoundCloud asks to check you're human, **Verify SoundCloud** appears in the library.
+**SoundCloud (đang thử nghiệm)**
+- Dịch vụ thứ ba, với giao diện màu cam SoundCloud. Các cửa sổ và điều khiển giống như hai cái còn lại.
+- Tìm kiếm với Mọi thứ / Bản nhạc / Người / Album / Danh sách phát, Khám phá (các phần riêng của SoundCloud dưới dạng lưới các bìa), Lượt thích và danh sách phát của bạn.
+- Nhấp chuột phải vào bài hát để thích hoặc thêm nó vào một trong các danh sách phát SoundCloud của bạn; nhấp chuột phải vào album, nghệ sĩ hoặc danh sách phát để phát, xếp hàng hoặc thêm mà không cần mở.
+- Các bài hát chỉ có trên SoundCloud Go+ được đánh dấu "(Go+)" và bị bỏ qua. Nếu SoundCloud yêu cầu kiểm tra xem bạn có phải là con người hay không, **Verify SoundCloud** sẽ xuất hiện trong thư viện.
 
-**Radio (live stations)**
-- Tens of thousands of live internet radio stations from [Radio Browser](https://www.radio-browser.info/), a free, open directory. No account needed.
-- Search by name, genre or country, or open **Discover**: Top Voted, Most Played, Recently Played, Lo-Fi & Chill, Jazz, Rock, Pop, and News & Talk.
-- Keep the ones you like in **Favorite stations**, and put stations in mixed playlists. The equalizer and visualizers work too.
-- Thanks to **zubir2k**.
+**Radio (đài trực tiếp)**
+- Hàng chục nghìn đài phát thanh internet trực tiếp từ [Radio Browser](https://www.radio-browser.info/), một thư mục mở, miễn phí. Không cần tài khoản.
+- Tìm kiếm theo tên, thể loại hoặc quốc gia hoặc mở **Discover**: Được bình chọn nhiều nhất, Được chơi nhiều nhất, Chơi gần đây, Lo-Fi & Chill, Jazz, Rock, Pop và News & Talk.
+- Giữ những đài bạn thích trong **Các đài yêu thích** và đưa các đài vào danh sách phát hỗn hợp. Bộ chỉnh âm và bộ hiển thị cũng hoạt động.
+- Cảm ơn **zubir2k**.
 
-**TuneIn (live stations and podcasts)**
-- TuneIn's own directory: trending, local, music, news and sports stations, or by location and language. Search finds stations and podcasts.
-- Shows the song or show on air. Favorite stations are kept on your PC. No account needed.
-- It uses a TuneIn service that isn't officially documented, so TuneIn may change it.
+**TuneIn (đài trực tiếp và podcast)**
+- Thư mục riêng của TuneIn: các đài xu hướng, địa phương, âm nhạc, tin tức và thể thao hoặc theo vị trí và ngôn ngữ. Tìm kiếm sẽ tìm thấy các đài và podcast.
+- Hiển thị bài hát hoặc chương trình trên sóng. Các đài yêu thích được lưu giữ trên PC của bạn. Không cần tài khoản.
+- Nó sử dụng dịch vụ TuneIn chưa được ghi chép chính thức, vì vậy TuneIn có thể thay đổi dịch vụ này.
 
-**Pandora (test, USA only)**
-- Your stations are listed as playlists, and **Shuffle (all stations)** plays them all mixed. Start a new station from an artist, song or genre, or delete one.
-- **Thumbs up**, **Thumbs down** and **I'm tired of this song**, on a song's right-click menu.
-- New and not tested much with real accounts yet: [tell us how it goes](https://discord.gg/NGJ5wzVEd5).
-- Thanks to **jasonkemm**.
+**Pandora (thử nghiệm, chỉ ở Hoa Kỳ)**
+- Các đài của bạn được liệt kê dưới dạng danh sách phát và **Shuffle (tất cả các đài)** phát tất cả các đài đó theo cách hỗn hợp. Bắt đầu đài mới từ nghệ sĩ, bài hát hoặc thể loại hoặc xóa một đài.
+- **TThumb up**, **TThumb down** và **Tôi đã chán bài hát** này, trên menu chuột phải của bài hát.
+- Mới và chưa được thử nghiệm nhiều với tài khoản thật: [cho chúng tôi biết mọi chuyện diễn ra như thế nào](https://discord.gg/NGJ5wzVEd5).
+- Cảm ơn **jasonkemm**.
 
-**Navidrome (your own server)**
-- Play the music on your own Navidrome (or any Subsonic / OpenSubsonic) server, with the skin in violet. Same windows and controls as the other services.
-- Search (songs, albums, artists), Discover (album lists, random songs), albums, artists, Starred songs / albums / artists, and your playlists: create, add, remove, reorder, rename, public / private, delete.
-- Star and unstar songs, albums and artists. Plays are scrobbled to your server.
-- Lyrics: your server's timed lyrics first, then LRCLIB, then the server's plain lyrics.
-- **Download** copies the original file from your server, tags and cover included (no yt-dlp or ffmpeg needed).
-- Thanks to **seegerd89**.
+**Navidrome (máy chủ của riêng bạn)**
+- Phát nhạc trên máy chủ Navidrome (hoặc bất kỳ Subsonic / OpenSubsonic) nào của riêng bạn, với giao diện màu tím. Cửa sổ và điều khiển giống như các dịch vụ khác.
+- Tìm kiếm (bài hát, album, nghệ sĩ), Khám phá (danh sách album, bài hát ngẫu nhiên), album, nghệ sĩ, Bài hát / album / nghệ sĩ được gắn dấu sao và danh sách phát của bạn: tạo, thêm, xóa, sắp xếp lại, đổi tên, công khai / riêng tư, xóa.
+- Gắn dấu sao và bỏ gắn dấu sao cho các bài hát, album và nghệ sĩ. Các lượt chơi được gửi đến máy chủ của bạn.
+- Lời bài hát: lời bài hát được tính giờ trên máy chủ của bạn trước tiên, sau đó là LRCLIB, sau đó là lời bài hát đơn giản của máy chủ.
+- **Download** sao chép tệp gốc từ máy chủ của bạn, bao gồm thẻ và bìa (không cần yt-dlp hoặc ffmpeg).
+- Cảm ơn **seegerd89**.
 
-**Plex (your own server)**
-- Play the music on your own Plex Media Server, with the skin in orange and a half orange, half black logo. Same windows and controls as the other services.
-- Search (songs, albums, artists), Discover (recently added, recently played, most played, top rated and random albums), Top rated songs / albums / artists, and your playlists: create, add, remove, reorder, rename, delete.
-- Rate songs, albums and artists 5 stars, or clear the rating. Plays count on your server.
-- Lyrics: your server's timed lyrics first, then LRCLIB, then the server's plain lyrics.
-- **Download** copies the original file from your server (no yt-dlp or ffmpeg needed).
-- Thanks to **zubir2k**.
+**Plex (máy chủ của riêng bạn)**
+- Phát nhạc trên Máy chủ phương tiện Plex của riêng bạn, với biểu tượng màu cam và nửa cam, nửa đen. Cửa sổ và điều khiển giống như các dịch vụ khác.
+- Tìm kiếm (bài hát, album, nghệ sĩ), Khám phá (được thêm gần đây, phát gần đây, được phát nhiều nhất, album ngẫu nhiên và được xếp hạng cao nhất), Bài hát / album / nghệ sĩ được xếp hạng hàng đầu và danh sách phát của bạn: tạo, thêm, xóa, sắp xếp lại, đổi tên, xóa.
+- Xếp hạng bài hát, album và nghệ sĩ 5 sao hoặc xóa xếp hạng. Số lượt phát trên máy chủ của bạn.
+- Lời bài hát: lời bài hát được tính giờ trên máy chủ của bạn trước tiên, sau đó là LRCLIB, sau đó là lời bài hát đơn giản của máy chủ.
+- **Download** sao chép tệp gốc từ máy chủ của bạn (không cần yt-dlp hoặc ffmpeg).
+- Cảm ơn **zubir2k**.
 
-**Artists (YouTube Music and SoundCloud)**
-- Clicking an artist opens the artist window with a Wikipedia bio, details and links (MusicBrainz), looked up by name.
+**Artists (YouTube Music và SoundCloud)**
+- Nhấp vào một nghệ sĩ sẽ mở ra cửa sổ nghệ sĩ có tiểu sử, thông tin chi tiết và liên kết Wikipedia (MusicBrainz), được tra cứu theo tên.
 
-**Discord activity**
-- The Discord button (next to shuffle) shows **"Listening to YouTube Music"** or **"Listening to SoundCloud"** on your Discord profile, with the song, artist, cover and a progress bar. Nothing shows while paused.
-- One-time setup in **Settings > Discord activity...**: make a Discord application per service in Discord's Developer Portal (named "YouTube Music" / "SoundCloud", which is what the title shows) and paste its Application ID. For Spotify, Discord already shows your listening by itself when Spotify is connected in Discord.
+**Discord hoạt động**
+- Nút Discord (bên cạnh phát ngẫu nhiên) hiển thị **"Đang nghe YouTube Music"** hoặc **"Đang nghe SoundCloud"** trên hồ sơ Discord của bạn, cùng với bài hát, nghệ sĩ, bản cover và thanh tiến trình. Không có gì hiển thị trong khi tạm dừng.
+- Thiết lập một lần trong **Settings > Hoạt động Discord...**: tạo một ứng dụng Discord cho mỗi dịch vụ trong Cổng thông tin dành cho nhà phát triển của Discord (có tên là "YouTube Music" / "SoundCloud", tiêu đề hiển thị) và dán ID ứng dụng của nó. Đối với Spotify, Discord đã tự hiển thị khả năng nghe của bạn khi Spotify được kết nối trong Discord.
 
 **Last.fm scrobbling**
-- Songs you play on any service are added to your Last.fm profile: "now playing" when a song starts, a scrobble once you've heard half of it (or 4 minutes). Podcasts and songs under 30 seconds don't count. Offline, scrobbles wait and are sent later.
+- Các bài hát bạn phát trên bất kỳ dịch vụ nào đều được thêm vào hồ sơ Last.fm của bạn: "đang phát" khi một bài hát bắt đầu, một âm thanh scrobble khi bạn đã nghe được một nửa bài hát (hoặc 4 phút). Podcast và bài hát dưới 30 giây không được tính. Ngoại tuyến, các bài viết sẽ chờ và được gửi sau.
 
-**Mixed playlists**
-- The playlist window shows each song in its service's color: Spotify green, YouTube Music red, SoundCloud orange, Plex gold, Navidrome violet, Local player light blue, Pandora blue, Radio mint green. Drag songs in from the library or Discover.
-- **MY LISTS** (next to LIST OPTS): your own lists, saved on your PC, with songs from every service (and your own files) side by side.
-- When the next song is from another service, Soranix switches over by itself, usually in under a second. Your open windows stay open.
+**Danh sách phát hỗn hợp**
+- Cửa sổ danh sách phát hiển thị từng bài hát theo màu của dịch vụ: xanh Spotify, đỏ YouTube Music, cam SoundCloud, vàng Plex, tím Navidrome, xanh lam nhạt của trình phát cục bộ, xanh lam Pandora, xanh bạc hà của đài. Kéo các bài hát từ thư viện hoặc Khám phá vào.
+- **MY LISTS** (bên cạnh LIST OPTS): danh sách của riêng bạn, được lưu trên PC, với các bài hát từ mọi dịch vụ (và các tệp của riêng bạn) cạnh nhau.
+- Khi bài hát tiếp theo đến từ một dịch vụ khác, Sóng Nhạc sẽ tự chuyển đổi, thường trong vòng chưa đầy một giây. Cửa sổ đang mở của bạn vẫn mở.
 
-**Windows integration**
-- Song, artist and cover in Windows' media flyout and lock screen. Its buttons and your keyboard's media keys control Soranix.
-- Previous, Play, Pause, Stop and Next buttons in the taskbar preview.
-- Shows in the taskbar and Alt-Tab like any app.
+**Tích hợp Windows**
+- Bài hát, nghệ sĩ và ảnh bìa trong màn hình khóa và cửa sổ truyền thông của Windows. Các nút của nó và phím media trên bàn phím của bạn điều khiển Sóng Nhạc.
+- Các nút Trước, Phát, Tạm dừng, Dừng và Tiếp theo trong bản xem trước trên thanh tác vụ.
+- Hiển thị trên thanh tác vụ và Alt-Tab giống như bất kỳ ứng dụng nào.
 
-**Light on your PC**
-- When Soranix is minimized or in the tray, nothing is drawn, so it barely uses the processor while the music plays (about 0.5% of one core in our test).
-- The hidden Spotify web page skips Google's sign-in check and trackers, and closes after a minute without use.
-- Memory, measured on Windows with 1.0.347: about 260 MB with the Local player, about 310 MB with SoundCloud and about 450 MB while YouTube Music plays.
+**Light trên PC** của bạn
+- Khi Sóng Nhạc được thu nhỏ hoặc ở trong khay, không có gì được rút ra, do đó, nó hầu như không sử dụng bộ xử lý trong khi phát nhạc (khoảng 0,5% một lõi trong thử nghiệm của chúng tôi).
+- Trang web Spotify ẩn bỏ qua quá trình kiểm tra và theo dõi đăng nhập của Google và đóng sau một phút không sử dụng.
+- Bộ nhớ, được đo trên Windows với 1.0.347: khoảng 260 MB với trình phát cục bộ, khoảng 310 MB với SoundCloud và khoảng 450 MB khi phát YouTube Music.
 
-**About**
-- **About** has tabs for Soranix, Credits, Keyboard shortcuts and Version history.
+**Giới thiệu**
+- **About** có các tab dành cho Sóng Nhạc, Tín dụng, Phím tắt và lịch sử Phiên bản.
 
 <p align="center"><img src="docs/screenshots/about.png" alt="The About window" width="430"></p>
 
-## Keyboard shortcuts
+## Phím tắt
 
-| Action | Keys |
+| Hành động | Phím |
 |---|---|
-| Play / pause | `Space` |
-| Next / previous track | `Ctrl + →` / `Ctrl + ←` |
-| Shuffle / repeat | `Ctrl + S` / `Ctrl + R` |
-| Volume up / down | `Ctrl + ↑` / `Ctrl + ↓` (or `↑` / `↓`) |
-| Mute / unmute | `Ctrl + Shift + ↓` |
-| Volume with the mouse | Mouse wheel over the player |
-| Seek 5 seconds | `←` / `→` |
-| Search Spotify | `Ctrl + K` or `Ctrl + L` |
-| Search inside the open playlist or Liked Songs | `Ctrl + F` |
-| Create a new playlist | `Ctrl + N` |
-| Back / forward in the library | `Alt + ←` / `Alt + →` |
-| Settings | `Ctrl + P` |
-| Time elapsed / remaining | `Ctrl + T` |
-| Double size | `Ctrl + D` |
-| Classic keys | `Z` previous, `X` play, `C` pause, `V` stop, `B` next, `S` shuffle, `R` repeat, `L` library |
+| Phát / tạm dừng | `Space` |
+| Bài hát tiếp theo / trước | `Ctrl + →` / `Ctrl + ←` |
+| Xáo trộn / lặp lại | `Ctrl + S` / `Ctrl + R` |
+| Tăng/giảm âm lượng | `Ctrl + ↑` / `Ctrl + ↓` (hoặc `↑` / `↓`) |
+| Tắt tiếng / bật tiếng | `Ctrl + Shift + ↓` |
+| Âm lượng bằng chuột | Con lăn chuột trên đầu phát |
+| Tìm kiếm 5 giây | `←` / `→` |
+| Tìm kiếm Spotify | `Ctrl + K` hoặc `Ctrl + L` |
+| Tìm kiếm trong danh sách phát đang mở hoặc Bài hát đã thích | `Ctrl + F` |
+| Tạo danh sách phát mới | `Ctrl + N` |
+| Quay lại / chuyển tiếp trong thư viện | `Alt + ←` / `Alt + →` |
+| Cài đặt | `Ctrl + P` |
+| Thời gian đã trôi qua / còn lại | `Ctrl + T` |
+| Kích thước gấp đôi | `Ctrl + D` |
+| Phím cổ điển | `Z` trước, phát `X`, tạm dừng `C`, dừng `V`, `B` tiếp theo, xáo trộn `S`, lặp lại `R`, thư viện `L` |
 
-While you're typing in a box (search, a playlist name, a dialog), keys go to the box. The only exceptions are `Ctrl + K`, `Ctrl + L` and `Ctrl + F`, which just move you to the search box.
+Trong khi bạn đang nhập vào một hộp (tìm kiếm, tên danh sách phát, hộp thoại), các phím sẽ di chuyển đến hộp đó. Các ngoại lệ duy nhất là `Ctrl + K`, `Ctrl + L` và `Ctrl + F`, chỉ đưa bạn đến hộp tìm kiếm.
 
-## Built to avoid Spotify's cooldowns
+## Được xây dựng để tránh thời gian hồi chiêu của Spotify
 
-Spotify apps in developer mode get blocked for an hour or more when they ask too often. Soranix is designed to ask as rarely as possible:
+Các ứng dụng Spotify ở chế độ nhà phát triển bị chặn trong một giờ hoặc hơn khi chúng yêu cầu quá thường xuyên. Sóng Nhạc được thiết kế để hỏi ít nhất có thể:
 
-- **Saved copies on your PC.** Playlists are saved together with Spotify's version stamp, so a playlist only downloads again when it actually changed. Albums, artists, search results, top lists and song details are saved too, each for as long as it makes sense.
-- **One request line.** Requests go out a few at a time with small gaps. Big jobs run slowest. When Spotify asks to wait, Soranix waits exactly as long as Spotify says (the `Retry-After` header) and pauses only that kind of request.
-- **Safe limits.** Kinds of request that Spotify blocks for long periods are counted. Past a safe number per half hour, Soranix uses its saved copy or another route (Search) before Spotify would block.
-- **No wasted requests.** Up Next is worked out locally. The playlist list refreshes every 30 minutes, checks its first page before fetching the rest, and pauses while you're away. Your own changes update the saved copies directly instead of downloading again.
-- **Still usable during a block.** Saved playlists, albums and artists keep opening while Spotify makes you wait.
+- **Các bản sao đã lưu trên PC của bạn.** Danh sách phát được lưu cùng với tem phiên bản của Spotify, do đó danh sách phát chỉ tải xuống lại khi nó thực sự thay đổi. Album, nghệ sĩ, kết quả tìm kiếm, danh sách hàng đầu và chi tiết bài hát cũng được lưu, mỗi cái miễn là nó có ý nghĩa.
+- Dòng yêu cầu **One.** Các yêu cầu được gửi đi một vài lần cùng lúc với những khoảng trống nhỏ. Những công việc lớn diễn ra chậm nhất. Khi Spotify yêu cầu chờ, Sóng Nhạc sẽ đợi chính xác theo thời gian Spotify nói (tiêu đề `Retry-After`) và chỉ tạm dừng loại yêu cầu đó.
+- **Giới hạn an toàn.** Các loại yêu cầu mà Spotify chặn trong thời gian dài được tính. Vượt qua con số an toàn trong nửa giờ, Sóng Nhạc sử dụng bản sao đã lưu của nó hoặc tuyến đường khác (Tìm kiếm) trước khi Spotify chặn.
+- **Không có yêu cầu nào bị lãng phí.** Up Next được thực hiện cục bộ. Danh sách danh sách phát làm mới sau mỗi 30 phút, kiểm tra trang đầu tiên trước khi tìm nạp phần còn lại và tạm dừng khi bạn vắng nhà. Những thay đổi của riêng bạn sẽ cập nhật trực tiếp các bản sao đã lưu thay vì tải xuống lại.
+- **Vẫn có thể sử dụng được trong khi chặn.** Danh sách phát, album và nghệ sĩ đã lưu tiếp tục mở trong khi Spotify khiến bạn phải chờ đợi.
 
-Saved copies take very little space (well under 1 MB for a typical library). Anything unused for 60 days is cleaned up automatically, and **Settings > Clear cache** empties it all.
+Các bản sao đã lưu chiếm rất ít dung lượng (dưới 1 MB đối với một thư viện thông thường). Mọi thứ không được sử dụng trong 60 ngày sẽ tự động được dọn sạch và **Settings > Clear cache** sẽ dọn sạch tất cả.
 
-## Spotify's limits (not bugs)
+## Giới hạn của Spotify (không phải lỗi)
 
-- **Playlists by other people:** since February 2026, Spotify only lets apps list the songs of playlists you made or collaborate on. For other public playlists, Soranix reads their first 100 songs from Spotify's public embed player instead (no album names or covers there); **Play** still plays all of it. Other people's private playlists can't be listed.
-- **Search results:** Spotify gives apps like this 10 at a time. Soranix puts 25 together; **More** adds the next 25.
-- **Accounts:** development-mode Spotify apps work for the owner plus up to 5 users added in User Management.
-- **Genres:** Spotify no longer gives apps genres or related artists, so the similar-music mix gets related artists from Deezer's free public API (only the artist's name is sent).
+- **Danh sách phát của người khác:** kể từ tháng 2 năm 2026, Spotify chỉ cho phép các ứng dụng liệt kê các bài hát trong danh sách phát mà bạn đã tạo hoặc cộng tác. Đối với các danh sách phát công khai khác, Sóng Nhạc đọc 100 bài hát đầu tiên của họ từ trình phát nhúng công khai của Spotify (không có tên album hoặc bìa ở đó); **Play** vẫn phát tất cả. Danh sách phát riêng tư của người khác không thể được liệt kê.
+- **Kết quả tìm kiếm:** Spotify cung cấp 10 ứng dụng như thế này cùng một lúc. Sóng Nhạc ghép 25 lại với nhau; **More** thêm 25.
+- **Accounts: Các ứng dụng Spotify ở chế độ phát triển ** hoạt động cho chủ sở hữu cộng với tối đa 5 người dùng được thêm vào Quản lý người dùng.
+- **Genres:** Spotify không còn cung cấp các thể loại ứng dụng hoặc nghệ sĩ liên quan nữa, do đó, bản phối âm nhạc tương tự sẽ lấy các nghệ sĩ liên quan từ API công khai miễn phí của Deezer (chỉ tên nghệ sĩ được gửi).
 
-## Troubleshooting
+## Khắc phục sự cố
 
-- **White flashing:** Soranix draws its windows with your graphics card, which some older or buggy graphics drivers can't handle. Choose **Settings > Hardware acceleration > Always off** and restart. **Automatic** (the default) already turns it off on very old drivers, and after Soranix's graphics part crashes twice. With it off, everything still works; MilkDrop runs slower.
+- **Màu trắng nhấp nháy:** Sóng Nhạc vẽ các cửa sổ của nó bằng cạc đồ họa của bạn, điều mà một số trình điều khiển đồ họa cũ hơn hoặc có lỗi không thể xử lý được. Chọn **Settings > Tăng tốc phần cứng > Luôn tắt** và khởi động lại. **Automatic** (mặc định) đã tắt tính năng này trên các trình điều khiển rất cũ và sau khi phần đồ họa của Sóng Nhạc gặp sự cố hai lần. Khi tắt nó đi, mọi thứ vẫn hoạt động; MilkDrop chạy chậm hơn.
 
-## Privacy
+## Quyền riêng tư
 
-- Your login and settings stay on your PC (`%APPDATA%\Soranix`). There's no Soranix server.
-- The visualizers analyse Soranix's own sound locally. Nothing is recorded or sent anywhere.
-- Outside Spotify (and Last.fm, if you connect it), Soranix only contacts public music databases: LRCLIB (lyrics), MusicBrainz and Wikipedia (artist info) and Deezer (related artists). It sends them song or artist names only.
-- In YouTube Music mode, Soranix plays through YouTube Music's own website in a hidden window, signed in with your Google account (if you sign in). Lyrics there also come from a public lyrics service, looked up by the song's YouTube ID.
-- In SoundCloud mode, Soranix asks SoundCloud's web API itself (with the public client ID SoundCloud's website uses) and plays SoundCloud's own stream links. Your SoundCloud token, if you add one, is kept on your PC and only sent to SoundCloud.
-- The Discord activity is only sent to the Discord app on your PC (its local connection), and only while it's on and something plays.
-- Last.fm, only if you connect it: the song, artist, album, length and time you played it, sent to Last.fm with your Last.fm login. Your Last.fm API key and login stay on your PC.
-- Songs of other people's Spotify playlists come from Spotify's public embed player page (open.spotify.com/embed); nothing about you is sent with it.
-- Spotify Free signs in on open.spotify.com in a hidden Soranix window, with Spotify's own sign-in page (Soranix never sees your password). Your library is read there, and each song is looked up on YouTube Music by its title and artist.
-- The Local player reads only the folders and files you pick, and makes no requests at all (lyrics fall back to LRCLIB only when a song has no `.lrc` or lyrics of its own).
-- Plex talks to your own server, and to plex.tv to sign you in and find it. Soranix never sees your password: only the server's address, your name and a login token are saved, encrypted with your system's own protection.
-- Pandora talks only to Pandora (tuner.pandora.com and its song links), through the same API Pandora's Android app uses, as open-source Pandora players like pianobar do. Your e-mail and password are kept only locked with the system keyring, and only sent to Pandora.
-- TuneIn mode asks TuneIn's servers for stations and podcasts (what you browse, search and play), then plays the station's own stream. Your favorites stay on your PC.
-- Radio asks Radio Browser's public servers for stations (what you search, and a station's ID when you play it), then plays the station's own stream. Your favorite stations stay on your PC.
-- Navidrome talks only to the server you enter. Your password is never saved: only the server, user name and a login token (salt + hash), encrypted with Windows' own protection.
-- Song comments are read from the playing song's YouTube or SoundCloud page. Likes and posts are only sent when you press them, with your own account.
-- Downloads: the first one fetches yt-dlp and ffmpeg from their official GitHub releases; songs then come from YouTube Music or SoundCloud.
+- Thông tin đăng nhập và cài đặt của bạn vẫn còn trên PC (`%APPDATA%\songnhac`). Không có máy chủ Sóng Nhạc.
+- Bộ hiển thị trực quan phân tích cục bộ âm thanh của Sóng Nhạc. Không có gì được ghi lại hoặc gửi đi bất cứ đâu.
+- Bên ngoài Spotify (và Last.fm, nếu bạn kết nối nó), Sóng Nhạc chỉ liên hệ với cơ sở dữ liệu âm nhạc công cộng: LRCLIB (lời bài hát), MusicBrainz và Wikipedia (thông tin nghệ sĩ) và Deezer (nghệ sĩ liên quan). Nó chỉ gửi cho họ tên bài hát hoặc nghệ sĩ.
+- Ở chế độ YouTube Music, Sóng Nhạc phát qua trang web riêng của YouTube Music trong một cửa sổ ẩn, đăng nhập bằng tài khoản Google của bạn (nếu bạn đăng nhập). Lời bài hát ở đó cũng đến từ một dịch vụ lời bài hát công cộng, được tra cứu bằng ID YouTube của bài hát.
+- Ở chế độ SoundCloud, Sóng Nhạc yêu cầu chính API web của SoundCloud (với việc sử dụng trang web công khai của client ID SoundCloud) và phát các liên kết luồng riêng của SoundCloud. Mã thông báo SoundCloud của bạn, nếu bạn thêm mã thông báo, sẽ được lưu trên PC của bạn và chỉ được gửi tới SoundCloud.
+- Hoạt động Discord chỉ được gửi tới ứng dụng Discord trên PC của bạn (kết nối cục bộ của nó) và chỉ khi ứng dụng này bật và có nội dung nào đó đang phát.
+- Last.fm, chỉ khi bạn kết nối nó: bài hát, nghệ sĩ, album, thời lượng và thời gian bạn phát nó, được gửi tới Last.fm bằng thông tin đăng nhập Last.fm của bạn. Khóa API Last.fm và thông tin đăng nhập vẫn còn trên PC của bạn.
+- Các bài hát trong danh sách phát Spotify của người khác đến từ trang trình phát nhúng công khai của Spotify (open.spotify.com/embed); không có gì về bạn được gửi cùng với nó.
+- Spotify Đăng nhập miễn phí trên open.spotify.com trong cửa sổ Sóng Nhạc ẩn, bằng trang đăng nhập của chính Spotify (Sóng Nhạc không bao giờ nhìn thấy mật khẩu của bạn). Thư viện của bạn sẽ được đọc ở đó và mỗi bài hát sẽ được tra cứu trên YouTube Music theo tiêu đề và nghệ sĩ.
+- Trình phát cục bộ chỉ đọc các thư mục và tệp bạn chọn và không đưa ra yêu cầu nào cả (lời bài hát chỉ quay lại LRCLIB khi một bài hát không có `.lrc` hoặc lời bài hát riêng).
+- Plex giao tiếp với máy chủ của riêng bạn và với plex.tv để bạn đăng nhập và tìm thấy nó. Sóng Nhạc không bao giờ nhìn thấy mật khẩu của bạn: chỉ địa chỉ máy chủ, tên của bạn và mã thông báo đăng nhập mới được lưu, mã hóa bằng biện pháp bảo vệ riêng của hệ thống của bạn.
+- Pandora chỉ giao tiếp với Pandora (tuner.pandora.com và các liên kết bài hát của nó), thông qua cùng một API mà ứng dụng Android của Pandora sử dụng, giống như các trình phát Pandora nguồn mở như pianobar. Email và mật khẩu của bạn chỉ được giữ bằng khóa hệ thống và chỉ được gửi đến Pandora.
+- Chế độ TuneIn yêu cầu máy chủ của TuneIn cung cấp các đài phát và podcast (nội dung bạn duyệt, tìm kiếm và phát), sau đó phát luồng riêng của đài đó. Mục yêu thích của bạn vẫn còn trên PC của bạn.
+- Radio yêu cầu các máy chủ công cộng của Radio Browser tìm các đài (nội dung bạn tìm kiếm và ID của đài khi bạn phát), sau đó phát luồng riêng của đài đó. Các đài yêu thích của bạn vẫn ở trên PC của bạn.
+- Navidrome chỉ nói chuyện với máy chủ bạn nhập. Mật khẩu của bạn không bao giờ được lưu: chỉ có máy chủ, tên người dùng và mã thông báo đăng nhập (muối + hàm băm), được mã hóa bằng biện pháp bảo vệ của chính Windows.
+- Nhận xét bài hát được đọc từ trang YouTube hoặc SoundCloud của bài hát đang phát. Lượt thích và bài đăng chỉ được gửi khi bạn nhấn chúng bằng tài khoản của chính bạn.
+- Bản tải xuống: bản đầu tiên lấy yt-dlp và ffmpeg từ các bản phát hành GitHub chính thức của họ; các bài hát sẽ đến từ YouTube Music hoặc SoundCloud.
 
-## Building from source
+## Xây dựng từ nguồn
 
-Needs Node.js, plus a free [castLabs EVS](https://github.com/castlabs/electron-releases/wiki/EVS) account to VMP-sign the app (Spotify's DRM refuses to play in unsigned builds). **[docs/SIGNING.md](docs/SIGNING.md)** explains how to make the account and sign on Windows, Mac and GitHub Actions.
+Cần Node.js và tài khoản [castLabs EVS](https://github.com/castlabs/electron-releases/wiki/EVS) miễn phí để ký VMP cho bản Windows có hỗ trợ phát nhạc Spotify Premium. Xem [hướng dẫn ký bản dựng](docs/SIGNING.md).
 
 ```powershell
 npm install
-node build.js                                                      # release\Soranix\Soranix.exe
-powershell -ExecutionPolicy Bypass -File installer\build-msi.ps1   # dist\Soranix-<version>.msi (needs WiX 3 in tools\wix3)
+node node_modules/electron/install.js
+node build.js                                                      # release\songnhac\songnhac.exe
+powershell -ExecutionPolicy Bypass -File installer\build-msi.ps1   # dist\songnhac-<version>.msi (needs WiX 3 in tools\wix3)
 ```
 
-- `npm start` runs the app straight from the source folder.
-- `node build.js --portable` builds a [portable](#portable-mode) copy; `--skip-vmp` skips the signing.
-- `powershell -ExecutionPolicy Bypass -File publish.ps1 -NotesFile notes.md` publishes a release in one step. It raises the version, builds the exe and MSI, writes the MSI's `.sha256` fingerprint, pushes, and creates the GitHub release that installed copies update from.
-- **Build Windows MSI** (Actions > Run workflow) builds the exe, the MSI and its `.sha256`. Tick **release** to also publish them as the GitHub release of the version in `package.json` (a new version, signed, from `main`; the notes come from `notes.md` if it names that version). Without the EVS secrets (see Mac and Linux below) the build isn't signed, so Spotify won't play in it.
-- Set `SORANIX_DEBUG=1` to open remote debugging on port 9229.
+- `npm start` chạy ứng dụng trực tiếp từ thư mục nguồn.
+- `node build.js --portable` tạo [bản di động](#portable-mode); `--skip-vmp` bỏ qua bước ký VMP.
+- `powershell -ExecutionPolicy Bypass -File publish.ps1 -NotesFile notes.md` xuất bản bản phát hành trong một bước. Nó nâng cấp phiên bản, xây dựng exe và MSI, ghi dấu vân tay `.sha256` của MSI, đẩy và tạo bản phát hành GitHub chứa các bản cập nhật đã cài đặt từ đó.
+- **Build Windows MSI** (Hành động > Chạy quy trình làm việc) xây dựng exe, MSI và `.sha256` của nó. Đánh dấu **release** để xuất bản chúng dưới dạng bản phát hành GitHub của phiên bản trong `package.json` (một phiên bản mới, được ký tên, từ `main`; các ghi chú đến từ `notes.md` nếu nó đặt tên cho phiên bản đó). Nếu không có bí mật EVS (xem Mac và Linux bên dưới), bản dựng sẽ không được ký, vì vậy Spotify sẽ không phát trong đó.
+- Đặt `SONGNHAC_DEBUG=1` để mở gỡ lỗi từ xa trên cổng 9229.
 
-**Mac and Linux:** GitHub Actions builds them (Actions > **Build Mac & Linux** > Run workflow). Tick **Also publish a GitHub Release** to add the `.deb` and AppImage files (and the `.dmg` files, if you also tick **Build for Mac too**) to this version's release. For Spotify to play on Mac, add the castLabs EVS account as the repository secrets `EVS_ACCOUNT_NAME` and `EVS_PASSWD`. On a Mac or Linux machine you can also build locally:
+**Mac và Linux:** GitHub Actions xây dựng chúng (Actions > **Build Mac & Linux** > Run Workflow). Đánh dấu **Đồng thời xuất bản GitHub Release** để thêm các tệp `.deb` và AppImage (và các tệp `.dmg`, nếu bạn cũng đánh dấu **Build cho Mac **) vào bản phát hành của phiên bản này. Để Spotify có thể chơi trên máy Mac, hãy thêm tài khoản castLabs EVS làm kho lưu trữ bí mật `EVS_ACCOUNT_NAME` và `EVS_PASSWD`. Trên máy Mac hoặc Linux, bạn cũng có thể xây dựng cục bộ:
 
 ```bash
 npm ci
-npx electron-builder@26.18.0 --linux   # files land in dist/
-# Mac, signed for Spotify with your castLabs login (see docs/SIGNING.md); run it in a Terminal window
+npx electron-builder@26.18.0 --linux   # Kết quả nằm trong dist/
+# Trên máy Mac, chạy trong Terminal để ký bản dựng cho Spotify bằng tài khoản castLabs (xem docs/SIGNING.md)
 VMP_SIGN=1 PYTHON=~/.evs/bin/python npx electron-builder@26.18.0 --mac --publish never
 ```
 
-A local Mac build also needs the voice-chat helper built once (the workflow does this itself):
+Bản dựng máy Mac cục bộ cũng cần có trình trợ giúp trò chuyện bằng giọng nói được xây dựng một lần (quy trình làm việc tự thực hiện việc này):
 
 ```bash
 for a in arm64 x86_64; do swiftc -O -target $a-apple-macos14.4 helpers/voice.swift -o voice-$a; done
 lipo -create voice-arm64 voice-x86_64 -output helpers/voice-mac && rm voice-arm64 voice-x86_64
 ```
 
-**Packaging Soranix for a Linux distribution:** put an empty file named `package-manager` next to `main.js` (in `resources/app`). Soranix then leaves updates to the package manager: it doesn't check GitHub for new versions, and Settings says so.
+**Đóng gói Sóng Nhạc dành cho bản phân phối Linux:** đặt một tệp trống có tên `package-manager` bên cạnh `main.js` (trong `resources/app`). Sóng Nhạc sau đó để lại các bản cập nhật cho trình quản lý gói: nó không kiểm tra GitHub để tìm phiên bản mới và Cài đặt cho biết như vậy.
 
-**Project layout**
+**Bố cục dự án**
 
-| Path | What it is |
+| Đường dẫn | Vai trò |
 |---|---|
-| `main.js` | Electron main process: windows, the built-in local server on `127.0.0.1:8888`, taskbar buttons |
-| `preload.js` | The bridge between the page and Windows |
-| `app.js` | The player: Spotify login (PKCE), playback, library, request queue, saved copies |
-| `ytm.js` | YouTube Music and SoundCloud modes: service picker, color themes, library, search, Discover, playback (SoundCloud streams via hls.js in `vendor/`) |
-| `ytm-bridge.js`, `ytm-preload.js` | Run inside the hidden YouTube Music window: player control, YouTube Music's own API, ad removal |
-| `spf.js`, `spw-preload.js` | Spotify Free: the library through the hidden open.spotify.com web session, sound from YouTube Music |
-| `local.js`, `local-tags.js` | Local player: My music, playback of your files, and the tag / cover / lyrics reader |
-| `navidrome.js`, `navidrome-main.js` | Navidrome: the player side, and the Subsonic client in the main process |
-| `plex.js`, `plex-main.js` | Plex: the player side, and the Plex client in the main process |
-| `pandora.js`, `pandora-main.js` | Pandora: stations in the player, and Pandora's JSON API (login, Blowfish, playlists) in the main process |
-| `tunein.js`, `tunein-main.js` | TuneIn: stations and podcasts in the player, and TuneIn's directory in the main process |
-| `radio.js`, `radio-main.js` | Radio: stations in the player, and the Radio Browser client in the main process |
-| `api.js`, `api-main.js` | Local API: the player's answers, and the server on `127.0.0.1:8889` |
-| `mcp-main.js` | Local API for AI agents: the MCP server on `127.0.0.1:8889/mcp`, and the setups it copies |
-| `i18n.js`, `locales/` | The languages ([how to add one](#languages-and-translations)) |
-| `eq-frame.js` | The equalizer and the sound output, inside the player that makes the sound |
-| `versions.js` | The version history in the About window |
-| `skins/` | The built-in skins and their credits |
-| `chat.js` | Song comments in IRC style (SoundCloud and YouTube Music) |
-| `downloads.js`, `import-dl.js` | Downloads (yt-dlp and ffmpeg) and playlist import |
-| `index.html`, `style.css` | Windows and theme |
-| `windows-audio.js` | Windows: left/right balance, lower music while someone talks (through [koffi](https://koffi.dev)) |
-| `skin.js` | Classic Winamp skins (.wsz): reads them and dresses every window |
-| `link-watch.js` | Notices copied music links |
-| `search-commands.js` | Search commands (`artist:"Name"`, `year:1994`...) in every service |
-| `installer/` | WiX installer definition and build script |
-| `electron-builder.yml`, `scripts/vmp-sign.js` | Mac and Linux packaging, and castLabs signing for Mac ([docs/SIGNING.md](docs/SIGNING.md)) |
-| `.github/workflows/` | The GitHub Actions builds: the Windows MSI, and Mac and Linux |
-| `mac-linux.js`, `helpers/voice.swift` | Mac and Linux versions of what `windows-audio.js` and the registry do on Windows |
-| `scripts/smoke-test.js`, `scripts/feature-test.js` | Start the Mac and Linux builds on GitHub and try their features |
-| `icons/` | App icons and the scripts that make them |
+| `main.js` | Quy trình chính của Electron: windows, máy chủ cục bộ tích hợp trên `127.0.0.1:8888`, các nút trên thanh tác vụ |
+| `preload.js` | Cầu nối giữa trang và Windows |
+| `app.js` | Trình phát: đăng nhập Spotify (PKCE), phát lại, thư viện, hàng đợi yêu cầu, bản sao đã lưu |
+| `ytm.js` | YouTube Music và SoundCloud: bộ chọn dịch vụ, chủ đề màu sắc, thư viện, tìm kiếm, Khám phá và trình phát (SoundCloud dùng hls.js trong `vendor/`) |
+| `ytm-bridge.js`, `ytm-preload.js` | Chạy bên trong cửa sổ YouTube Music ẩn: điều khiển trình phát, API riêng của YouTube Music, loại bỏ quảng cáo |
+| `spf.js`, `spw-preload.js` | Spotify Miễn phí: thư viện thông qua phiên web ẩn open.spotify.com, âm thanh từ YouTube Music |
+| `local.js`, `local-tags.js` | Trình phát cục bộ: Nhạc của tôi, phát lại các tệp của bạn và trình đọc thẻ / bìa / lời bài hát |
+| `navidrome.js`, `navidrome-main.js` | Navidrome: phía người chơi và khách hàng cận âm trong quy trình chính |
+| `plex.js`, `plex-main.js` | Plex: phía người chơi và khách hàng Plex trong quy trình chính |
+| `pandora.js`, `pandora-main.js` | Pandora: các đài trong trình phát và API JSON của Pandora (đăng nhập, Blowfish, danh sách phát) trong quy trình chính |
+| `tunein.js`, `tunein-main.js` | TuneIn: các đài và podcast trong trình phát và thư mục của TuneIn trong quy trình chính |
+| `radio.js`, `radio-main.js` | Radio: các đài trong trình phát và ứng dụng khách Trình duyệt Radio trong quy trình chính |
+| `api.js`, `api-main.js` | API cục bộ: câu trả lời của người chơi và máy chủ trên `127.0.0.1:8889` |
+| `mcp-main.js` | API cục bộ dành cho tác nhân AI: máy chủ MCP trên `127.0.0.1:8889/mcp` và các thiết lập mà nó sao chép |
+| `i18n.js`, `locales/` | Các ngôn ngữ ([cách thêm một](#languages-and-translations)) |
+| `eq-frame.js` | Bộ chỉnh âm và đầu ra âm thanh, bên trong trình phát tạo ra âm thanh |
+| `versions.js` | Lịch sử phiên bản trong cửa sổ Giới thiệu |
+| `skins/` | Các giao diện tích hợp và tín dụng của chúng |
+| `chat.js` | Bình luận bài hát theo phong cách IRC (SoundCloud và YouTube Music) |
+| `downloads.js`, `import-dl.js` | Tải xuống (yt-dlp và ffmpeg) và nhập danh sách phát |
+| `index.html`, `style.css` | Windows và chủ đề |
+| `windows-audio.js` | Windows: cân bằng trái/phải, giảm nhạc khi ai đó nói chuyện (thông qua [koffi](https://koffi.dev)) |
+| `skin.js` | Da Winamp cổ điển (.wsz): đọc chúng và chỉnh sửa mọi cửa sổ |
+| `link-watch.js` | Thông báo link nhạc bị sao chép |
+| `search-commands.js` | Lệnh tìm kiếm (`artist:"Name"`, `year:1994`...) trong mọi dịch vụ |
+| `installer/` | WiX định nghĩa và tập lệnh xây dựng |
+| `electron-builder.yml`, `scripts/vmp-sign.js` | Đóng gói Mac và Linux cũng như ký kết castLabs cho Mac ([docs/SIGNING.md](docs/SIGNING.md)) |
+| `.github/workflows/` | Các bản dựng Hành động GitHub: Windows MSI, Mac và Linux |
+| `mac-linux.js`, `helpers/voice.swift` | Phiên bản Mac và Linux của những gì `windows-audio.js` và sổ đăng ký thực hiện trên Windows |
+| `scripts/smoke-test.js`, `scripts/feature-test.js` | Khởi động bản dựng Mac và Linux trên GitHub và thử các tính năng của chúng |
+| `icons/` | Các biểu tượng ứng dụng và tập lệnh tạo nên chúng |
 
-## Credits
+## Tín dụng
 
-Electron ([castLabs build with Widevine](https://github.com/castlabs/electron-releases), MIT), [Butterchurn](https://github.com/jberg/butterchurn) and Butterchurn presets (MIT), [hls.js](https://github.com/video-dev/hls.js) (Apache 2.0), [koffi](https://koffi.dev) (MIT), [LRCLIB](https://lrclib.net), [MusicBrainz](https://musicbrainz.org), Wikipedia, Deezer API, [Radio Browser](https://www.radio-browser.info/), [Last.fm API](https://www.last.fm/api). Downloads use [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) and [FFmpeg](https://ffmpeg.org) (GPL), fetched on first use and not shipped with Soranix.
+Electron ([castLabs build with Widevine](https://github.com/castlabs/electron-releases), MIT), [Butterchurn](https://github.com/jberg/butterchurn) và Butterchurn cài sẵn (MIT), [hls.js](https://github.com/video-dev/hls.js) (Apache 2.0), [koffi](https://koffi.dev) (MIT), [LRCLIB](https://lrclib.net), [MusicBrainz](https://musicbrainz.org), Wikipedia, Deezer API, [Radio Browser](https://www.radio-browser.info/), [API Last.fm](https://www.last.fm/api). Các bản tải xuống sử dụng [yt-dlp](https://github.com/yt-dlp/yt-dlp) (Unlicense) và [FFmpeg](https://ffmpeg.org) (GPL), được tải xuống trong lần sử dụng đầu tiên và không được gửi cùng với Sóng Nhạc.
 
-Built-in skins: Classic (the default) in four colors, Bento Classified by [Victhor](https://victhor.deviantart.com/) and Nucleo NLog. All rights stay with their authors; see [skins/CREDITS.txt](skins/CREDITS.txt).
+Giao diện tích hợp: Cổ điển (mặc định) có bốn màu, Bento được phân loại theo [Victhor](https://victhor.deviantart.com/) và Nucleo NLog. Tất cả các quyền vẫn thuộc về tác giả của họ; xem [skins/CREDITS.txt](skins/CREDITS.txt).
 
-Thanks to everyone who sent pull requests, including **nowimhere3**, **brandonpierce**, **seegerd89**, **zubir2k**, **jasonkemm**, **ChrisNourse**, **guiserrao85**, **ktxed** and **yeager** (Swedish).
+Cảm ơn tất cả những người đã gửi pull request, bao gồm **noimhere3**, **brandonpierce**, **seegerd89**, **zubir2k**, **jasonkemm**, **ChrisNourse**, **guiserrao85**, **ktxed** và **yeager** (bản dịch tiếng Thụy Điển).
 
-## License
+## Giấy phép
 
-[MIT](LICENSE). Use it, change it, share it; keep the copyright notice and license text with it.
+[MIT](LICENSE). Bạn có thể sử dụng, sửa đổi và chia sẻ phần mềm, miễn là giữ nguyên thông báo bản quyền và nội dung giấy phép.
 
-This software is provided "as is", without warranty of any kind.
+Phần mềm này được cung cấp "nguyên trạng" và không có bất kỳ hình thức bảo hành nào.
 
-## Languages and translations
+<a id="languages-and-translations"></a>
 
-Soranix uses English strings as its source text and as the fallback when a locale file or an individual translation is missing. The first run follows the system language when a matching catalog exists. You can change the language under **Settings > Language**; the choice is saved on this computer and also applies to the tray and taskbar controls.
+## Ngôn ngữ và bản dịch
 
-Each translation is a JSON object in `locales/<code>.json`. Its keys are English source strings; values are translated text. `@values` contains translations for dynamic text inserted into a sentence. A `*|Songs` entry applies anywhere; a key such as `Added __I18N_0__ song__I18N_1__ to the playlist window.#1=s` translates a value only in that template and placeholder. `scripts/i18n-atoms.json` lists the required entries. To add a language, add its native name and language code to `locales/languages.json`, create `locales/<code>.json`, and translate both the normal strings and `@values`. Keep `__I18N_0__`-style placeholders exactly as written. The renderer and native shell both load the selected catalog; a missing locale file or source entry falls back to English. A regional system locale such as `sv-SE` uses `sv.json` when no `sv-se.json` catalog is listed.
+Sóng Nhạc mặc định dùng **Tiếng Việt**. Để đổi ngôn ngữ, mở **Cài đặt > Ngôn ngữ**. Ứng dụng ghi nhớ lựa chọn của bạn và áp dụng cả cho giao diện chính, khay hệ thống và thanh tác vụ. Tiếng Anh vẫn là ngôn ngữ nguồn và được dùng khi thiếu bản dịch.
 
-`npm run i18n:check` checks source-string coverage, locale files, interpolation placeholders, and the Swedish rule against three identical letters in a row when a Swedish catalog is present. `python3 scripts/update-i18n-source.py` refreshes the source-string inventory after UI text changes. Texts it can't find by itself (names kept in lists, sentences put together in pieces) go in `scripts/i18n-extra-strings.json`. Run it after adding visible strings, then fill the new keys in each locale catalog.
+Mỗi bản dịch là một đối tượng JSON trong `locales/<code>.json`. Khóa của nó là chuỗi nguồn tiếng Anh; các giá trị là văn bản được dịch. `@values` chứa các bản dịch cho văn bản động được chèn vào câu. Mục nhập `*|Songs` được áp dụng ở mọi nơi; một khóa như `Added __I18N_0__ song__I18N_1__ to the playlist window.#1=s` chỉ dịch một giá trị trong mẫu và phần giữ chỗ đó. `scripts/i18n-atoms.json` liệt kê các mục được yêu cầu. Để thêm ngôn ngữ, hãy thêm tên gốc và mã ngôn ngữ của ngôn ngữ đó vào `locales/languages.json`, tạo `locales/<code>.json` và dịch cả chuỗi thông thường và `@values`. Giữ phần giữ chỗ kiểu `__I18N_0__` chính xác như đã viết. Cả trình kết xuất và shell gốc đều tải danh mục đã chọn; một tệp ngôn ngữ bị thiếu hoặc mục nhập nguồn sẽ quay lại tiếng Anh. Ngôn ngữ hệ thống khu vực như `sv-SE` sử dụng `sv.json` khi không có danh mục `sv-se.json` nào được liệt kê.
+
+`npm run i18n:check` kiểm tra phạm vi bao phủ của chuỗi nguồn, tệp ngôn ngữ, phần giữ chỗ nội suy và quy tắc tiếng Thụy Điển đối với ba chữ cái giống nhau liên tiếp khi có danh mục tiếng Thụy Điển. `python3 scripts/update-i18n-source.py` làm mới kho lưu trữ chuỗi nguồn sau khi văn bản giao diện người dùng thay đổi. Các văn bản mà nó không thể tự tìm thấy (tên được lưu trong danh sách, các câu được ghép lại thành từng mảnh) sẽ nằm trong `scripts/i18n-extra-strings.json`. Chạy nó sau khi thêm các chuỗi hiển thị, sau đó điền các khóa mới vào từng danh mục ngôn ngữ.

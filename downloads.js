@@ -5,9 +5,9 @@
    Two free programs do the work, run from here (never from the page):
    - yt-dlp (Unlicense) gets a song's audio from YouTube Music,
    - ffmpeg (GPL) writes the tags and the cover, and makes MP3s.
-   Neither comes with Soranix: the first Download fetches them once from their official GitHub
+   Neither comes with Sóng Nhạc: the first Download fetches them once from their official GitHub
    releases (yt-dlp/yt-dlp and yt-dlp/FFmpeg-Builds), checks each against the SHA-256 published in
-   the same release, and keeps them in Soranix's own folder (tools). An ffmpeg already installed on
+   the same release, and keeps them in Sóng Nhạc's own folder (tools). An ffmpeg already installed on
    the computer is used instead when there is one. yt-dlp can be updated from the Download window
    (it needs updating whenever YouTube changes something).
 
@@ -29,7 +29,7 @@ module.exports = function setupDownloads({ ipcMain, app, shell, getWin, scLogin 
   const TOOLS = path.join(app.getPath('userData'), 'tools');
   const SET_FILE = path.join(app.getPath('userData'), 'downloads.json');
   const bin = n => path.join(TOOLS, n + (IS_WIN ? '.exe' : ''));
-  const UA = { 'User-Agent': 'Soranix-Downloads' };
+  const UA = { 'User-Agent': 'songnhac-Downloads' };
   const YT_REL = 'https://github.com/yt-dlp/yt-dlp/releases/latest/download/';
   const YT_ASSET = IS_WIN ? 'yt-dlp.exe' : IS_MAC ? 'yt-dlp_macos' : 'yt-dlp_linux';
   const FF_REL = 'https://github.com/yt-dlp/FFmpeg-Builds/releases/download/latest/';
@@ -38,9 +38,9 @@ module.exports = function setupDownloads({ ipcMain, app, shell, getWin, scLogin 
   const send = m => { const w = getWin(); if (w && !w.isDestroyed()) w.webContents.send('dl-event', m); };
 
   // ---------------------------------------------------------------- settings
-  // (portable mode, main.js: everything stays in Soranix's own "data" folder)
-  const PORTABLE = process.env.SORANIX_PORTABLE === '1';
-  const DEF = { folder: PORTABLE ? path.join(app.getPath('userData'), 'Downloads') : path.join(app.getPath('music'), 'Soranix'), format: 'm4a', m3u: true, original: true };
+  // (portable mode, main.js: everything stays in Sóng Nhạc's own "data" folder)
+  const PORTABLE = process.env.SONGNHAC_PORTABLE === '1';
+  const DEF = { folder: PORTABLE ? path.join(app.getPath('userData'), 'Downloads') : path.join(app.getPath('music'), 'Sóng Nhạc'), format: 'm4a', m3u: true, original: true };
   const tmpDir = () => {
     if (!PORTABLE) return os.tmpdir();
     fs.mkdirSync(app.getPath('temp'), { recursive: true, mode: 0o700 });
@@ -194,7 +194,7 @@ module.exports = function setupDownloads({ ipcMain, app, shell, getWin, scLogin 
     job.scCookies = null;
     const tok = await scLogin().catch(() => null);
     if (!tok || !/^[\w.\-~+/=]+$/.test(tok)) return null;
-    job.scDir = fs.mkdtempSync(path.join(tmpDir(), 'soranix-sc-'));
+    job.scDir = fs.mkdtempSync(path.join(tmpDir(), 'songnhac-sc-'));
     const f = path.join(job.scDir, 'cookies.txt');
     fs.writeFileSync(f, '# Netscape HTTP Cookie File\n.soundcloud.com\tTRUE\t/\tTRUE\t' + (Math.floor(Date.now() / 1000) + 86400) + '\toauth_token\t' + tok + '\n', { mode: 0o600 });
     return (job.scCookies = f);
@@ -242,7 +242,7 @@ module.exports = function setupDownloads({ ipcMain, app, shell, getWin, scLogin 
     // already in the folder (with an original file: in any of the kinds it can be)
     const there = (original ? [ext, ...ORIGINAL_EXTS] : [ext]).map(e => base + '.' + e).find(f => fs.existsSync(path.join(job.dir, f)));
     if (there) { job.files[i] = { file: there, it }; return say({ state: 'exists', file: there }); }
-    const work = fs.mkdtempSync(path.join(tmpDir(), 'soranix-dl-'));
+    const work = fs.mkdtempSync(path.join(tmpDir(), 'songnhac-dl-'));
     try {
       say({ state: 'downloading', pct: 0 });
       // SoundCloud sends MP3 (128 kbps) or Opus; AAC where it has it. The best of those, so an

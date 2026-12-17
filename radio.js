@@ -1,4 +1,4 @@
-/* Soranix: Radio Browser (https://www.radio-browser.info/) online radio in mint-teal (#2EE6A8).
+/* Sóng Nhạc: Radio Browser (https://www.radio-browser.info/) online radio in mint-teal (#2EE6A8).
    Reuses SC_LOCAL's <audio> element and hls.js so live MP3/AAC/OGG/HLS radio streams play directly
    without needing an account or external browser. Loaded after plex.js. */
 const rbApi = (fn, ...args) => window.desktop.rbapi(fn, args);

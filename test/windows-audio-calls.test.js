@@ -18,7 +18,7 @@ function load(t, koffi, threads) {
 const base = { pointer: x => x, proto: () => 'proto', out: x => x, struct: () => ({}) };
 
 // ---------------------------------------------------------------- the sound service
-const ME = 'C:\\Soranix\\Soranix.exe';
+const ME = 'C:\\songnhac\\songnhac.exe';
 function soundService() {
   const w = { apps: [], open: 0, opened: 0, handles: 0, device: true, fail: false, sets: 0 };
   // a Windows object: its table of functions, counted until it's released
@@ -47,17 +47,17 @@ function soundThread(t, apps) {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1e6 });
   const w = soundService(); w.apps = apps;
   const port = new EventEmitter();
-  load(t, w.koffi, { isMainThread: false, workerData: { soranixSound: true, me: ME }, parentPort: port, Worker: class {} });
+  load(t, w.koffi, { isMainThread: false, workerData: { songnhacSound: true, me: ME }, parentPort: port, Worker: class {} });
   w.say = m => port.emit('message', m);
   w.pass = ms => { for (let i = 0; i < ms; i += 50) t.mock.timers.tick(50); };
   return w;
 }
 const close = (a, b) => a.forEach((x, i) => assert.ok(Math.abs(x - b[i]) < 0.002, `${a} instead of ${b}`));
-const me = () => ({ pid: 1, exe: 'c:\\soranix\\SORANIX.EXE', vol: [1, 1], peak: 0.5 });
-const other = () => ({ pid: 2, exe: 'C:\\Other\\Soranix.exe', vol: [1, 1], peak: 0.5 });
+const me = () => ({ pid: 1, exe: 'c:\\songnhac\\SONGNHAC.EXE', vol: [1, 1], peak: 0.5 });
+const other = () => ({ pid: 2, exe: 'C:\\Other\\songnhac.exe', vol: [1, 1], peak: 0.5 });
 const discord = peak => ({ pid: 3, exe: 'C:\\Discord\\Discord.exe', vol: [1, 1], peak });
 
-test('balance: only Soranix\'s own sound, also when it starts playing later; nothing is kept open', t => {
+test('balance: only Sóng Nhạc\'s own sound, also when it starts playing later; nothing is kept open', t => {
   const mine = me(), copy = other(), mono = { ...me(), pid: 4, vol: [1] }, w = soundThread(t, [copy, mono]);
   w.say({ pan: -40 }); w.pass(100);
   w.apps.push(mine); w.pass(1100);

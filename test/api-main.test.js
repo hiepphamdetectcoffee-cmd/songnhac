@@ -133,7 +133,7 @@ test('no page, a page that doesn\'t answer, and an answer from another window', 
 // ---------------------------------------------------------------- Settings > Local API
 
 function settings(t, { saved, port = 0 } = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'soranix-api-')), file = path.join(dir, 'api.json'), copied = [];
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'songnhac-api-')), file = path.join(dir, 'api.json'), copied = [];
   if (saved !== undefined) fs.writeFileSync(file, saved);
   const f = fakePage((_id, c, _v, answer) => answer(c === 'status' ? { status: { state: 'stopped' } } : {}));
   const api = register(f.ipc, { getPath: () => dir, getVersion: () => '1.2.3' }, { page: () => f.page, copy: s => copied.push(s), port });
@@ -162,7 +162,7 @@ test('MCP: what to paste in each agent, with the token, copied by main.js', asyn
     assert.ok(!JSON.stringify(r).includes(token), 'the page never sees it');
     assert.ok(s.copied.at(-1).includes(on.mcp) && s.copied.at(-1).includes('Bearer ' + token), agent);
   }
-  assert.equal(s.copied[0], `claude mcp add --transport http soranix ${on.mcp} --header "Authorization: Bearer ${token}"`);
+  assert.equal(s.copied[0], `claude mcp add --transport http songnhac ${on.mcp} --header "Authorization: Bearer ${token}"`);
   const n = s.copied.length;
   for (const agent of ['nope', 'toString', '__proto__', '']) await s.set('copy-mcp:' + agent);
   assert.equal(s.copied.length, n, 'an agent we don\'t know: nothing copied');

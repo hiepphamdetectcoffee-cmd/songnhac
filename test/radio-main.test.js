@@ -36,7 +36,7 @@ function radioBrowser(routes) {
 test.afterEach(() => { globalThis.fetch = realFetch; });
 
 function radio() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'soranix-radio-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'songnhac-radio-'));
   let handler;
   register({ handle: (name, fn) => { if (name === 'rbapi') handler = fn; } }, { getPath: () => dir });
   return { call: (fn, ...args) => handler(null, fn, args), dir };
@@ -107,7 +107,7 @@ test('nowPlaying: the song read from the station\'s own stream', async () => {
     await playing(rb, s);
     assert.deepEqual(await rb.call('nowPlaying', 'st-1'), { artist: 'Nina Simone', title: 'Feeling Good' });
     assert.equal(s.asked[0]['icy-metadata'], '1', 'asked for the titles');
-    assert.match(s.asked[0]['user-agent'], /^Soranix\//, 'as Soranix (some stations send no titles to other names)');
+    assert.match(s.asked[0]['user-agent'], /^songnhac\//, 'as Sóng Nhạc (some stations send no titles to other names)');
   } finally { s.close(); }
 });
 
@@ -132,8 +132,8 @@ test('nowPlaying: a station that sends only its name, or no titles at all, has n
   } finally { named.close(); silent.close(); }
 });
 
-test('nowPlaying: titles only for some players\' names: Soranix\'s gets them', async () => {
-  const s = await station({ onlyFor: 'Soranix/' });
+test('nowPlaying: titles only for some players\' names: Sóng Nhạc\'s gets them', async () => {
+  const s = await station({ onlyFor: 'songnhac/' });
   try {
     const rb = radio(); await playing(rb, s);
     assert.equal((await rb.call('nowPlaying', 'st-1')).title, 'Feeling Good');
@@ -162,7 +162,7 @@ test('stream: the station\'s address (its click address first), as a track', asy
   assert.equal(s.hls, false);
   assert.equal(s.track.title, 'Jazz FM');
   assert.equal(s.track.dur, 0, 'live: no length');
-  assert.match(asked[0].headers['User-Agent'], /^Soranix\//);
+  assert.match(asked[0].headers['User-Agent'], /^songnhac\//);
 });
 
 test('stream: a station with no web address can\'t be played', async () => {

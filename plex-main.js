@@ -1,18 +1,18 @@
-/* Soranix: Plex Media Server (music libraries), the background part.
+/* Sóng Nhạc: Plex Media Server (music libraries), the background part.
    Connects either via Plex.tv PIN sign-in (auto-discovering your servers) or directly with a
    Server URL + X-Plex-Token. Answers come back in the same shapes as Navidrome / SoundCloud,
    so the player, equalizer, visualizer, playlists, and MilkDrop treat it like any other service.
-   Credentials are kept in plex.json in Soranix's settings folder (encrypted with safeStorage). */
+   Credentials are kept in plex.json in Sóng Nhạc's settings folder (encrypted with safeStorage). */
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { safeStorage, shell } = require('electron');
 
-const PRODUCT = 'Soranix';
+const PRODUCT = 'songnhac';
 const VERSION = (() => { try { return require('./package.json').version; } catch { return '1.0.0'; } })();
 let fileFor = async () => { throw new Error('Plex is not connected'); };
 
-// The server's music libraries (its libraries of type "artist") and the one Soranix uses: the
+// The server's music libraries (its libraries of type "artist") and the one Sóng Nhạc uses: the
 // one picked in the library window while it's still there, otherwise the first (issue #91)
 function chooseSection(dirs, savedId) {
   const music = (dirs || []).filter(d => d.type === 'artist');
@@ -57,9 +57,9 @@ function register(ipcMain, app) {
       Accept: 'application/json',
       'X-Plex-Product': PRODUCT,
       'X-Plex-Version': VERSION,
-      'X-Plex-Client-Identifier': clientId || load()?.clientId || 'soranix-desktop',
+      'X-Plex-Client-Identifier': clientId || load()?.clientId || 'songnhac-desktop',
       'X-Plex-Platform': process.platform === 'win32' ? 'Windows' : process.platform === 'darwin' ? 'macOS' : 'Linux',
-      'X-Plex-Device': 'Soranix Desktop',
+      'X-Plex-Device': 'songnhac Desktop',
     };
     if (token) h['X-Plex-Token'] = token;
     return h;

@@ -1,4 +1,4 @@
-// Mac and Linux versions of what Soranix does with small helpers or the registry on Windows:
+// Mac and Linux versions of what Sóng Nhạc does with small helpers or the registry on Windows:
 // balance, lowering the music while someone talks, spotify: links and updates.
 // main.js loads this file only on Mac and Linux, so the Windows app doesn't include it.
 const { app } = require('electron');
@@ -12,7 +12,7 @@ const run = (cmd, args, opts = {}) => new Promise((res, rej) => execFile(cmd, ar
 const quiet = p => p.catch(() => '');
 
 // ---------------------------------------------------------------- balance and ducking
-// Windows changes Soranix's volume in its mixer; here eq-frame.js does it, where the music plays.
+// Windows changes Sóng Nhạc's volume in its mixer; here eq-frame.js does it, where the music plays.
 // setMix(left, right, seconds) is given by main.js.
 let setMix = () => {};
 let pan = 0, duck = 0, talking = false, voiceAt = 0, timer = 0, scanAt = 0;
@@ -73,11 +73,11 @@ async function voiceScan() {
   for (const [id, p] of ears) if (!live.has(id)) { p.kill(); ears.delete(id); }
 }
 
-// ---------------------------------------------------------------- spotify: links open in Soranix
+// ---------------------------------------------------------------- spotify: links open in Sóng Nhạc
 // what opened them before is kept and put back when it's turned off
 const SP_SAVE = path.join(app.getPath('userData'), 'spotify-links.json');
-const SP_TYPE = 'x-scheme-handler/spotify', SP_DESKTOP = 'soranix-links.desktop';
-const launcher = (name, args, more = []) => ['[Desktop Entry]', 'Type=Application', 'Name=' + name, 'Icon=soranix',
+const SP_TYPE = 'x-scheme-handler/spotify', SP_DESKTOP = 'songnhac-links.desktop';
+const launcher = (name, args, more = []) => ['[Desktop Entry]', 'Type=Application', 'Name=' + name, 'Icon=songnhac',
   'Exec=' + [process.env.APPIMAGE || process.execPath, ...args].map(a => (/^[\w%@+=:,./-]+$/.test(a) ? a : `"${a}"`)).join(' '), ...more, ''].join('\n');
 const ownArgs = () => [...(app.isPackaged ? [] : [__dirname]), ...(app.commandLine.hasSwitch('no-sandbox') ? ['--no-sandbox'] : []), '--ozone-platform=x11'];
 async function spotifyLinks(on) {
@@ -92,7 +92,7 @@ async function spotifyLinks(on) {
   if (on) {
     if (now && now !== SP_DESKTOP) fs.writeFileSync(SP_SAVE, JSON.stringify({ prev: now }));
     fs.mkdirSync(apps, { recursive: true });
-    fs.writeFileSync(file, launcher('Soranix', [...ownArgs(), '%u'], ['NoDisplay=true', `MimeType=${SP_TYPE};`]));
+    fs.writeFileSync(file, launcher('Sóng Nhạc', [...ownArgs(), '%u'], ['NoDisplay=true', `MimeType=${SP_TYPE};`]));
     try { await run('xdg-mime', ['default', SP_DESKTOP, SP_TYPE]); }
     catch (e) { return { on: false, error: e.message }; }
     return { on: (await quiet(run('xdg-mime', ['query', 'default', SP_TYPE]))).trim() === SP_DESKTOP };
@@ -108,11 +108,11 @@ async function spotifyLinks(on) {
 if (IS_MAC) app.whenReady().then(() => { if (!fs.existsSync(SP_SAVE) && app.isDefaultProtocolClient('spotify')) app.removeAsDefaultProtocolClient('spotify'); });
 
 // ---------------------------------------------------------------- open when the computer starts (Linux)
-const AUTOSTART = path.join(app.getPath('appData'), 'autostart', 'soranix.desktop');
+const AUTOSTART = path.join(app.getPath('appData'), 'autostart', 'songnhac.desktop');
 function setLogin(on) {
   if (!on) return fs.rmSync(AUTOSTART, { force: true });
   fs.mkdirSync(path.dirname(AUTOSTART), { recursive: true });
-  fs.writeFileSync(AUTOSTART, launcher('Soranix', [...ownArgs(), '--tray']));
+  fs.writeFileSync(AUTOSTART, launcher('Sóng Nhạc', [...ownArgs(), '--tray']));
 }
 const loginOn = () => fs.existsSync(AUTOSTART);
 
@@ -122,14 +122,14 @@ function pickAsset(assets) {
   const end = IS_MAC ? `-${process.arch}.dmg` : process.env.APPIMAGE ? '.AppImage' : '.deb';
   return (assets || []).find(a => a.name.endsWith(end) && /^sha256:[0-9a-f]{64}$/i.test(a.digest || ''));
 }
-// installs the downloaded (and checked) file; Soranix is started again afterwards by main.js
+// installs the downloaded (and checked) file; Sóng Nhạc is started again afterwards by main.js
 async function install(file) {
   if (IS_MAC) {
     const dest = process.execPath.replace(/\/Contents\/MacOS\/[^/]+$/, '');
-    if (!dest.endsWith('.app') || /^\/Volumes\/|\/AppTranslocation\//.test(dest)) throw new Error('move Soranix to the Applications folder first');
+    if (!dest.endsWith('.app') || /^\/Volumes\/|\/AppTranslocation\//.test(dest)) throw new Error('move Sóng Nhạc to the Applications folder first');
     const mount = fs.mkdtempSync(path.join(path.dirname(file), 'dmg-'));
     await run('hdiutil', ['attach', '-nobrowse', '-readonly', '-mountpoint', mount, file]);
-    try { fs.rmSync(dest + '.new', { recursive: true, force: true }); await run('ditto', [path.join(mount, 'Soranix.app'), dest + '.new']); }
+    try { fs.rmSync(dest + '.new', { recursive: true, force: true }); await run('ditto', [path.join(mount, 'songnhac.app'), dest + '.new']); }
     finally { await quiet(run('hdiutil', ['detach', '-force', mount])); }
     fs.rmSync(dest + '.old', { recursive: true, force: true });
     fs.renameSync(dest, dest + '.old');

@@ -789,7 +789,7 @@ function setSpotifyFreeMode(on) {
 }
 
 async function startSpotifyFreeLogin() {
-  if (!window.desktop?.spw) return loginError('Spotify Free requires the Soranix desktop app.');
+  if (!window.desktop?.spw) return loginError('Spotify Free requires the Sóng Nhạc desktop app.');
   const btn = $('#b-login-free');
   loginError('');
   if (btn) { btn.disabled = true; btn.textContent = 'Checking Spotify session...'; }

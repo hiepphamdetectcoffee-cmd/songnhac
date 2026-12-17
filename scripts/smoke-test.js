@@ -1,4 +1,4 @@
-// Used by .github/workflows/build-mac-linux.yml and build-windows.yml: starts a built Soranix and
+// Used by .github/workflows/build-mac-linux.yml and build-windows.yml: starts a built Sóng Nhạc and
 // checks that the player page really loads (a running process isn't enough: a missing file can
 // stop it before that).
 //   node scripts/smoke-test.js <name> <program> [its arguments]
@@ -12,7 +12,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 const problems = [];
 let log = '';
 
-const child = spawn(exe, args, { env: { ...process.env, SORANIX_DEBUG: '1' }, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
+const child = spawn(exe, args, { env: { ...process.env, SONGNHAC_DEBUG: '1' }, detached: true, stdio: ['ignore', 'pipe', 'pipe'] });
 for (const s of [child.stdout, child.stderr]) s.on('data', d => { log += d; });
 let exited = null;
 child.on('error', e => { exited = e.message; });
@@ -74,7 +74,7 @@ async function page(url) {
     const s = await fetch(ORIGIN + f).then(r => r.status).catch(e => e.message);
     if (s !== 200) problems.push(`${f}: ${s}`);
   }
-  if (exited !== null) problems.push('Soranix closed by itself: ' + exited);
+  if (exited !== null) problems.push('Sóng Nhạc closed by itself: ' + exited);
   for (const l of log.split('\n')) if (/UnhandledPromiseRejection|Cannot find module|Uncaught Exception|JavaScript error occurred/i.test(l)) problems.push(l.trim());
 
   console.log('----- app output\n' + log);

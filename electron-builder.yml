@@ -1,10 +1,11 @@
 # Mac and Linux packages (the Windows exe + MSI still come from build.js and installer\build-msi.ps1).
-#   npx electron-builder@26.18.0 --mac   -> dist/Soranix-<version>-arm64.dmg and -x64.dmg (run on a Mac)
-#   npx electron-builder@26.18.0 --linux -> dist/Soranix-<version>.AppImage and soranix_<version>_amd64.deb
+#   npx electron-builder@26.18.0 --mac   -> dist/songnhac-<version>-arm64.dmg and -x64.dmg (run on a Mac)
+#   npx electron-builder@26.18.0 --linux -> dist/songnhac-<version>.AppImage and songnhac_<version>_amd64.deb
 # GitHub Actions does both: .github/workflows/build-mac-linux.yml
-appId: com.soranix.app
-productName: Soranix
-copyright: ""
+appId: com.songnhac.app
+productName: Sóng Nhạc
+executableName: songnhac
+copyright: Copyright (c) 2026 mixooo and Soranix contributors
 
 # castLabs Electron (with Widevine, so Spotify can play), same version as package.json
 electronVersion: 45.2.1+wvcus
@@ -24,6 +25,7 @@ files:
   - index.html
   - style.css
   - manifest.json
+  - LICENSE
   - locales/**
   - package.json
   - icons/*.png
@@ -50,31 +52,34 @@ mac:
     name: Spotify links
     schemes: [spotify]
   extendInfo:
-    NSAudioCaptureUsageDescription: Soranix checks how loud voice chat apps are, to lower the music while someone talks. Nothing is recorded.
+    NSAudioCaptureUsageDescription: Sóng Nhạc checks how loud voice chat apps are, to lower the music while someone talks. Nothing is recorded.
 
 dmg:
-  artifactName: Soranix-${version}-${arch}.dmg
+  artifactName: songnhac-${version}-${arch}.dmg
 
 linux:
   icon: icons/icon-512.png
   category: AudioVideo
-  executableName: soranix
+  syncDesktopName: true
   # the see-through, click-through windows need X11 (XWayland on Wayland desktops)
   executableArgs: ["--ozone-platform=x11"]
-  synopsis: Classic-style desktop player for your Spotify account
-  maintainer: Soranix
+  synopsis: Trình phát nhạc kiểu cổ điển cho máy tính
+  maintainer: Sóng Nhạc
   # the icon's right-click menu (like the buttons under the taskbar preview on Windows)
   desktop:
     desktopActions:
       PlayPause:
         Name: Play / Pause
-        Exec: soranix --ozone-platform=x11 --cmd=toggle
+        Name[vi]: Phát / Tạm dừng
+        Exec: songnhac --ozone-platform=x11 --cmd=toggle
       Next:
         Name: Next
-        Exec: soranix --ozone-platform=x11 --cmd=next
+        Name[vi]: Bài tiếp theo
+        Exec: songnhac --ozone-platform=x11 --cmd=next
       Previous:
         Name: Previous
-        Exec: soranix --ozone-platform=x11 --cmd=prev
+        Name[vi]: Bài trước
+        Exec: songnhac --ozone-platform=x11 --cmd=prev
   target:
     - target: AppImage
       arch: [x64]
@@ -82,7 +87,7 @@ linux:
       arch: [x64]
 
 appImage:
-  artifactName: Soranix-${version}-x86_64.AppImage
+  artifactName: songnhac-${version}-x86_64.AppImage
 
 deb:
   packageCategory: sound

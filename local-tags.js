@@ -1,5 +1,5 @@
 // Lightweight zero-dependency audio tag, cover, bitrate, sample-rate, and lyrics reader
-// for Soranix Local Player. Supports MP3 (ID3v2 + MPEG frame header), FLAC, M4A/MP4,
+// for Sóng Nhạc Local Player. Supports MP3 (ID3v2 + MPEG frame header), FLAC, M4A/MP4,
 // OGG/Opus, and WAV. Falls back to filename parsing when tags are absent.
 'use strict';
 const fs = require('fs');

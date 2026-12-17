@@ -1,9 +1,11 @@
 {
-  "name": "soranix",
+  "name": "songnhac",
+  "productName": "Sóng Nhạc",
+  "desktopName": "songnhac.desktop",
   "version": "1.0.349",
   "private": true,
   "license": "MIT",
-  "description": "Classic-style desktop player for your Spotify account",
+  "description": "Trình phát nhạc kiểu cổ điển cho máy tính",
   "main": "main.js",
   "scripts": {
     "start": "electron .",

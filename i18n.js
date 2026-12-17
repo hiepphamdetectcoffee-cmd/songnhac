@@ -1,6 +1,7 @@
-/* Soranix internationalization. English is the source language and fallback. */
+/* Sóng Nhạc internationalization. English is the source language and fallback. */
 (() => {
   const STORAGE_KEY = 'spotamp.language';
+  const DEFAULT_LANGUAGE = 'vi';
   let languageNames = { en: 'English' };
   let supported = new Set(['en']);
   const normalizeLanguageCode = code => String(code || 'en').trim().replace(/_/g, '-').toLowerCase();
@@ -18,8 +19,8 @@
   let language = (() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      return normalizeLanguageCode(saved || navigator.language || 'en');
-    } catch { return 'en'; }
+      return normalizeLanguageCode(saved || DEFAULT_LANGUAGE);
+    } catch { return DEFAULT_LANGUAGE; }
   })();
   let applying = false;
   let ready = Promise.resolve();
@@ -141,7 +142,7 @@
     try { await window.desktop?.setLanguage?.(next); } catch {}
     document.documentElement.lang = next;
     visit(document.body);
-    document.dispatchEvent(new CustomEvent('soranix-language-change', { detail: { language: next } }));
+    document.dispatchEvent(new CustomEvent('songnhac-language-change', { detail: { language: next } }));
     return true;
   }
   const api = {
@@ -157,7 +158,7 @@
     .then(async names => {
       languageNames = Object.fromEntries(Object.entries({ en: 'English', ...names }).map(([code, name]) => [normalizeLanguageCode(code), name]));
       supported = new Set(Object.keys(languageNames));
-      language = resolveLanguageCode(language) || resolveLanguageCode(navigator.language) || 'en';
+      language = resolveLanguageCode(language) || resolveLanguageCode(DEFAULT_LANGUAGE) || 'en';
       const selected = language;
       if (selected === 'en') { dict = {}; capturedValues = {}; }
       else {

@@ -1,5 +1,5 @@
-/* Soranix: TuneIn radio (live stations and podcasts) in teal (#14D8CC).
-   Works like Plex / Navidrome mode: Soranix plays the station's stream itself in SC_LOCAL's
+/* Sóng Nhạc: TuneIn radio (live stations and podcasts) in teal (#14D8CC).
+   Works like Plex / Navidrome mode: Sóng Nhạc plays the station's stream itself in SC_LOCAL's
    <audio> element (hls.js for HLS stations), so the equalizer, visualizer and MilkDrop work when the
    station allows it; tunein-main.js asks TuneIn's directory. No account: Favorites stay on this PC.
    Loaded after plex.js. */
